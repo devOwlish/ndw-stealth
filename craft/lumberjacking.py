@@ -1,0 +1,111 @@
+from py_stealth import *
+from helpers.config import get_character_config
+from helpers.general import (
+    log,
+    disconnect,
+    cancel_targets,
+    move,
+    handle_death,
+    init,
+    drop_here,
+    GLOBAL_DELAY
+)
+from helpers.gathering import find_tiles
+from helpers.items import ensure_equipped
+from helpers.types import TREE_TILES, HATCHET, LOGS
+from helpers.containers import put_into_bank
+from datetime import datetime as dt
+
+
+NEXT_TILE_MESSAGES = [
+    "too far",
+    "You stop",
+    "reach that",
+    "does not seem to exist",
+    "not enough",
+    "broke"
+]
+
+JOURNAL_TIMEOUT_MS = 10 * 60 * 1000
+WEIGHT_MARGIN = 20
+
+# def grab_from_container(type: int, color: int, qty: int, container: int) -> bool:
+#     if FindTypeEx(type, color, container) and FindQuantity() >= qty:
+#         Grab(FindItem(), qty)
+#         Wait(1000)
+#         log("Got item from bank")
+#         return True
+#     log("Failed to get item from bank", "ERROR")
+#     return False
+
+
+def harvest(tile: tuple[int, int, int, int]) -> bool:
+    log(f"Harvesting tile at {tile}")
+
+    started = dt.now()
+    cancel_targets()
+
+    UseObject(ObjAtLayer(LhandLayer()))
+    if not WaitForTarget(GLOBAL_DELAY):
+        log("Failed to get target for")
+        return False
+
+    WaitTargetTile(*tile)
+    return WaitJournalLine(started, "|".join(NEXT_TILE_MESSAGES), JOURNAL_TIMEOUT_MS)
+
+
+def handle_overweight(x, y: int) -> bool:
+    threshold = MaxWeight() - WEIGHT_MARGIN
+
+    if Weight() < threshold:
+        return True
+
+    while Weight() >= threshold:
+        log(f"Dropping excessive logs: {Weight()}/{MaxWeight()}")
+        FindTypeEx(LOGS, 0x0000, Backpack())
+        drop_here(FindItem(), quantity=10)
+
+    log("Weight limit reached, heading to bank")
+    if not move(x, y, 0):
+        log("Failed to reach bank")
+        return False
+
+    return put_into_bank(LOGS)
+
+
+def run(config: dict) -> None:
+    for point in config["points"]:
+        if not move(*point):
+            log(f"Failed to reach point {point}")
+            continue
+
+        for tile in find_tiles(TREE_TILES, 20):
+            handle_death()
+
+            if not ensure_equipped(HATCHET):
+                log("No hatchet to continue lumberjacking")
+                exit(1)
+
+            if not handle_overweight(*config["bank"]):
+                log("Failed to handle overweight situation")
+                exit(1)
+
+            if not move(tile[1], tile[2]):
+                log(f"Failed to reach tile {tile}, moving to next one")
+                continue
+
+            if not harvest(tile):
+                log(f"Failed to harvest {tile}, moving to next one")
+                continue
+
+
+if __name__ == "__main__":
+    init()
+
+    config = get_character_config()
+    if not move(*config["starting_point"], accuracy=0):
+        log("Failed to reach starting point")
+        exit(1)
+
+    while True:
+        run(config)
