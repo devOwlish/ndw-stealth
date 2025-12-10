@@ -23,7 +23,9 @@ from py_stealth import (
     GetY,
     FindItem,
     Ground,
-    Backpack
+    Backpack,
+    GetName,
+    GetFoundList
 )
 
 
@@ -81,3 +83,9 @@ def stack_on_ground(type, color: int) -> None:
         MoveItems(Backpack(), type, color, ground_item, 0, 0, 0, 1000)
     else:
         DropHere(pack_item)
+
+
+def statistics_from_container(type: int, container: int = 0) -> None:
+    if FindType(type, container):
+        for item in GetFoundList():
+            log(f"There's {FindQuantity(item)} of {GetName(item)} in the container")

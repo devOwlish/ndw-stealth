@@ -7,8 +7,10 @@ from helpers.general import (
     hungry,
     GLOBAL_DELAY
 )
-from helpers.types import BANDAGE
+from helpers.types import BANDAGE, ORE
 from datetime import datetime, timedelta
+
+POINT = [2567, 484]
 
 
 def heal():
@@ -44,4 +46,16 @@ if __name__ == "__main__":
                 heal()
                 log(f"Hostile target down")
                 Wait(1000)
-        move(2567, 485)
+
+            if FindType(0x2006, Ground()):
+                corpse = FindItem()
+                log("Found a corpse, looting")
+                UseObject(corpse)
+                Wait(GLOBAL_DELAY)
+                if FindType(ORE, corpse):
+                    for item in GetFoundList():
+                        Grab(item, 100)
+                        Wait(GLOBAL_DELAY)
+                Ignore(corpse)
+                log("Finished looting corpse")
+                move(*POINT, 0)

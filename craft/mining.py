@@ -10,11 +10,11 @@ from helpers.general import (
     GLOBAL_DELAY
 )
 from helpers.gathering import find_tiles
-from helpers.items import ensure_equipped, stack_on_ground, drop_here
-from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, INGOT
+from helpers.items import ensure_equipped, stack_on_ground, drop_here, statistics_from_container
+from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, INGOT, TINKER_TOOL
 from helpers.skills import arms_lore
+from helpers.craft import tinker_item, TINKER_TOOLS_GUMP_BUTTON, TINKERING_GUMP_SERIAL, PICKAXE_GUMP_BUTTON
 from helpers.boat import enter_boat, exit_boat
-from datetime import datetime as dt
 
 
 NEXT_TILE_MESSAGES = [
@@ -34,21 +34,13 @@ JOURNAL_TIMEOUT_MS = 10 * 60 * 1000
 WEIGHT_MARGIN = 40
 SMELT_MARGIN = 60
 GRAB_MARGIN = 20
-
-# def grab_from_container(type: int, color: int, qty: int, container: int) -> bool:
-#     if FindTypeEx(type, color, container) and FindQuantity() >= qty:
-#         Grab(FindItem(), qty)
-#         Wait(1000)
-#         log("Got item from bank")
-#         return True
-#     log("Failed to get item from bank", "ERROR")
-#     return False
+TOOLS_TO_KEEP = 3
 
 
 def harvest(tile: tuple[int, int, int, int]) -> bool:
     log(f"Harvesting tile at {tile}")
 
-    started = dt.now()
+    started = GetNow()
     cancel_targets()
 
     UseObject(ObjAtLayer(RhandLayer()))
@@ -97,11 +89,34 @@ def unload_to_boat(boat: dict) -> bool:
         stack_on_ground(INGOT, GetColor(FindItem()))
 
     hungry(1, Ground())
+
+    if not restock(TINKER_TOOL, TINKER_TOOLS_GUMP_BUTTON):
+        log("Failed to restock tinker tools")
+        return False
+
+    if not restock(PICKAXE, PICKAXE_GUMP_BUTTON):
+        log("Failed to restock pickaxes")
+        return False
+
+    statistics_from_container(INGOT, Ground())
     log("Unloaded all ingots to the boat")
 
     if not exit_boat(*boat["outside"], boat["plank"]):
         log("Failed to exit the boat")
         return False
+
+    return True
+
+
+def restock(type, gump_button: int) -> bool:
+    count = Count(type)
+    if count >= TOOLS_TO_KEEP:
+        return True
+
+    log(f"Restocking {type}, current count: {count}")
+    for _ in range(TOOLS_TO_KEEP - count):
+        tinker_item(TINKERING_GUMP_SERIAL, gump_button)
+        Wait(GLOBAL_DELAY)
 
     return True
 
@@ -147,6 +162,11 @@ def grab_ore():
             log("Overweight, cannot grab more ore")
             return
 
+        if GetColor(FindItem()) == 0x05D7:
+            log("Found ore of unexpected color, skipping")
+            Ignore(FindItem())
+            continue
+
         Grab(FindItem(), 10)
         Wait(GLOBAL_DELAY)
         log("Grabbed ore from ground")
@@ -158,10 +178,8 @@ def smelt(config: dict) -> bool:
         return False
 
     while FindType(ORE, Backpack()):
-        UseObject(FindItem())
-        if not WaitForTarget(GLOBAL_DELAY):
-            log("Failed to get target for smelting")
-
+        UseObject(FindItem()))
+        WaitForTarget(2 * GLOBAL_DELAY)
         WaitTargetObject(config["forge"])
         Wait(GLOBAL_DELAY)
     log("Smelted ore into ingots")
@@ -171,7 +189,7 @@ def smelt(config: dict) -> bool:
 if __name__ == "__main__":
     init()
 
-    config = get_character_config()
+    config= get_character_config()
 
     if not move(*config["starting_point"], accuracy=0):
         log("Failed to reach starting point")
