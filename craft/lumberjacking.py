@@ -2,18 +2,18 @@ from py_stealth import *
 from helpers.config import get_character_config
 from helpers.general import (
     log,
-    disconnect,
     cancel_targets,
     move,
     handle_death,
     init,
-    drop_here,
+    hungry,
     GLOBAL_DELAY
 )
 from helpers.gathering import find_tiles
-from helpers.items import ensure_equipped
-from helpers.types import TREE_TILES, HATCHET, LOGS
-from helpers.containers import put_into_bank
+from helpers.items import ensure_equipped, stack_on_ground, drop_here
+from helpers.types import TREE_TILES, HATCHET, LOGS, DAGGER
+from helpers.skills import arms_lore
+from helpers.boat import enter_boat, exit_boat
 from datetime import datetime as dt
 
 
@@ -23,6 +23,8 @@ NEXT_TILE_MESSAGES = [
     "reach that",
     "does not seem to exist",
     "not enough",
+    "together",
+    "cannot be used",
     "broke"
 ]
 
@@ -54,7 +56,7 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
     return WaitJournalLine(started, "|".join(NEXT_TILE_MESSAGES), JOURNAL_TIMEOUT_MS)
 
 
-def handle_overweight(x, y: int) -> bool:
+def handle_overweight(boat: dict) -> bool:
     threshold = MaxWeight() - WEIGHT_MARGIN
 
     if Weight() < threshold:
@@ -65,12 +67,34 @@ def handle_overweight(x, y: int) -> bool:
         FindTypeEx(LOGS, 0x0000, Backpack())
         drop_here(FindItem(), quantity=10)
 
-    log("Weight limit reached, heading to bank")
-    if not move(x, y, 0):
-        log("Failed to reach bank")
+    log("Weight limit reached, heading to the boat")
+    if not move(boat["outside"][0], boat["outside"][1], 0):
+        log("Failed to reach the boat")
         return False
 
-    return put_into_bank(LOGS)
+    return unload_to_boat(boat)
+
+
+def unload_to_boat(boat: dict) -> bool:
+    if not move(boat["outside"][0], boat["outside"][1], 0):
+        log("Failed to reach outside of the boat")
+        return False
+
+    if not enter_boat(*boat["inside"], boat["plank"]):
+        log("Failed to enter the boat")
+        return False
+
+    while FindType(LOGS):
+        stack_on_ground(LOGS, GetColor(FindItem()))
+
+    hungry(1, Ground())
+    log("Unloaded all logs to the boat")
+
+    if not exit_boat(*boat["outside"], boat["plank"]):
+        log("Failed to exit the boat")
+        return False
+
+    return True
 
 
 def run(config: dict) -> None:
@@ -86,9 +110,11 @@ def run(config: dict) -> None:
                 log("No hatchet to continue lumberjacking")
                 exit(1)
 
-            if not handle_overweight(*config["bank"]):
+            if not handle_overweight(config["boat"]):
                 log("Failed to handle overweight situation")
                 exit(1)
+
+            arms_lore(DAGGER)
 
             if not move(tile[1], tile[2]):
                 log(f"Failed to reach tile {tile}, moving to next one")
@@ -103,6 +129,7 @@ if __name__ == "__main__":
     init()
 
     config = get_character_config()
+
     if not move(*config["starting_point"], accuracy=0):
         log("Failed to reach starting point")
         exit(1)

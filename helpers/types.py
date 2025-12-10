@@ -1,7 +1,14 @@
 # Tools
 HATCHET: int = 0x0F43
+DAGGER: int = 0x0F51
+PICKAXE: int = 0x0E85
 # Resources
 LOGS: int = 0x1BDD
+ORE: int = 0x19B9
+KINDLING: int = 0x0DE1
+COOKED_STEAK: int = 0x097B
+BANDAGE: int = 0x0E21
+INGOT: int = 0x1BF2
 # Tiles
 TREE_TILES: list[int] = [
     3230, 3272, 3274, 3275,
@@ -14,3 +21,4 @@ TREE_TILES: list[int] = [
     3391, 3392, 3394, 3395,
     3417, 3440, 3460
 ]
+CAVE_TILES = range(1339, 1358)

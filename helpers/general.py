@@ -11,14 +11,19 @@ from py_stealth import (
     Dead,
     SetWarMode,
     GetStam,
-    Drop,
     GetX,
     GetY,
-    GetZ,
     ClearSystemJournal,
-    Self
+    Self,
+    Connected,
+    GetNow,
+    UOSay,
+    InJournalBetweenTimes,
+    UseObject,
+    FindType,
+    FindCount
 )
-
+from .types import COOKED_STEAK
 import inspect
 
 GLOBAL_DELAY: int = 2000
@@ -41,11 +46,6 @@ def cancel_targets() -> None:
         CancelTarget()
         Wait(GLOBAL_DELAY)
     CancelWaitTarget()
-
-
-def drop_here(item_id: int, quantity: int = 1) -> None:
-    Drop(item_id, quantity, GetX(Self()), GetY(Self()), GetZ(Self()))
-    Wait(delay_ms=GLOBAL_DELAY)
 
 
 def move(x, y: int, accuracy: int = 1) -> bool:
@@ -77,3 +77,59 @@ def init():
     SetARStatus(True)
     SetPauseScriptOnDisconnectStatus(False)
     SetWarMode(False)
+
+
+def hungry(needed_level: int, container: int) -> None:
+    if not Connected():
+        return
+
+    if not (0 <= needed_level <= 10):
+        return
+
+    hunger_msgs = [
+        'You are absolutely stuffed!',
+        'You are stuffed',
+        'hungry at all',
+        'You are a little hungry',
+        'You are somewhat hungry',
+        'You are REALLY hungry',
+        'Your stomash hurts',
+        'Your stomash hurts and you feel dizzy',
+        'You are starving',
+        'You are almost dying of hunger',
+        'You are DYING of hunger...'
+    ]
+
+    time_say_hungry = GetNow()
+    UOSay('.hungry')
+    Wait(GLOBAL_DELAY)
+
+    current_level = None
+
+    for _ in range(100):
+        for level, text in enumerate(hunger_msgs):
+            if InJournalBetweenTimes(text, time_say_hungry, GetNow()) >= 0:
+                current_level = level
+                break
+        if current_level is not None:
+            break
+        Wait(GLOBAL_DELAY / 5)
+
+    if current_level is None:
+        AddToSystemJournal(
+            'Error with Hungry: Lag? Connection error? Something else?')
+        return
+
+    difference = current_level - needed_level
+
+    FindType(COOKED_STEAK, container)
+
+    if difference > 0 and FindCount() > 0:
+        for _ in range(difference):
+            food_id = FindType(COOKED_STEAK, container)
+            if food_id:
+                UseObject(food_id)
+            Wait(GLOBAL_DELAY)
+
+    if FindType(COOKED_STEAK, container) == 0:
+        AddToSystemJournal('No Food')

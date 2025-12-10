@@ -6,7 +6,24 @@ from py_stealth import (
     Equipt,
     Disarm,
     GetType,
-    Wait
+    Wait,
+    FindTypeEx,
+    FindType,
+    FindFullQuantity,
+    FindCount,
+    Ignore,
+    IgnoreReset,
+    FindQuantity,
+    MoveItems,
+    DropHere,
+    Drop,
+    GetZ,
+    GetX,
+    Self,
+    GetY,
+    FindItem,
+    Ground,
+    Backpack
 )
 
 
@@ -34,3 +51,33 @@ def ensure_equipped(type: int, layer: int = LhandLayer()) -> bool:
     log(f"Item equipped, items left in backpack: {Count(type)}")
 
     return True
+
+
+def drop_here(item_id: int, quantity: int = 1) -> None:
+    Drop(item_id, quantity, GetX(Self()), GetY(Self()), GetZ(Self()))
+    Wait(delay_ms=GLOBAL_DELAY)
+
+
+def stack_on_ground(type, color: int) -> None:
+    pack_item = 0
+    ground_item = 0
+    FindType(type, Backpack())
+    if FindFullQuantity() > 0:
+        pack_item = FindItem()
+    FindType(type, Ground())
+    if FindFullQuantity() > 0:
+        IgnoreReset()
+    while True:
+        FindTypeEx(type, color, Ground(), False)
+        if FindCount() > 0:
+            if FindQuantity() > 55000:
+                Ignore(FindItem())
+            else:
+                ground_item = FindItem()
+        FindTypeEx(type, color, Ground(), False)
+        if FindCount() == 0 or ground_item != 0:
+            break
+    if (pack_item != 0) and (ground_item != 0):
+        MoveItems(Backpack(), type, color, ground_item, 0, 0, 0, 1000)
+    else:
+        DropHere(pack_item)
