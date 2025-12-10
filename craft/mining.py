@@ -25,8 +25,7 @@ NEXT_TILE_MESSAGES = [
     "not enough",
     "no more ore",
     "together",
-    "cannot see",
-    "cannot be used",
+    "cannot",
     "broke"
 ]
 
@@ -115,7 +114,7 @@ def restock(type, gump_button: int) -> bool:
 
     log(f"Restocking {type}, current count: {count}")
     for _ in range(TOOLS_TO_KEEP - count):
-        tinker_item(TINKERING_GUMP_SERIAL, gump_button)
+        tinker_item(Self(), gump_button)
         Wait(GLOBAL_DELAY)
 
     return True
@@ -127,7 +126,7 @@ def run(config: dict) -> None:
             log(f"Failed to reach point {point}")
             continue
 
-        for tile in find_tiles(CAVE_TILES, 7):
+        for tile in find_tiles(CAVE_TILES, 5):
             handle_death()
 
             if not ensure_equipped(PICKAXE, RhandLayer()):
@@ -137,11 +136,9 @@ def run(config: dict) -> None:
             if config["smelt"]["enabled"] and overweight(SMELT_MARGIN):
                 if not smelt(config["smelt"]):
                     log("Failed to smelt ore")
-                    exit(1)
 
             if not handle_overweight(config["boat"]):
                 log("Failed to handle overweight situation")
-                exit(1)
 
             arms_lore(DAGGER)
 
@@ -157,19 +154,23 @@ def run(config: dict) -> None:
 
 
 def grab_ore():
-    while FindType(ORE, Ground()):
+    if not FindType(ORE, Ground()):
+        return
+
+    for item in GetFoundList():
         if overweight(GRAB_MARGIN):
             log("Overweight, cannot grab more ore")
             return
 
-        if GetColor(FindItem()) == 0x05D7:
+        if GetColor(item) == 0x05D7:
             log("Found ore of unexpected color, skipping")
-            Ignore(FindItem())
+            Ignore(item)
             continue
 
-        Grab(FindItem(), 10)
-        Wait(GLOBAL_DELAY)
-        log("Grabbed ore from ground")
+        if IsObjectExists(item):
+            Grab(item, 10)
+            Wait(GLOBAL_DELAY)
+            log("Grabbed ore from ground")
 
 
 def smelt(config: dict) -> bool:
@@ -178,7 +179,7 @@ def smelt(config: dict) -> bool:
         return False
 
     while FindType(ORE, Backpack()):
-        UseObject(FindItem()))
+        UseObject(FindItem())
         WaitForTarget(2 * GLOBAL_DELAY)
         WaitTargetObject(config["forge"])
         Wait(GLOBAL_DELAY)
@@ -189,11 +190,10 @@ def smelt(config: dict) -> bool:
 if __name__ == "__main__":
     init()
 
-    config= get_character_config()
+    config = get_character_config()
 
     if not move(*config["starting_point"], accuracy=0):
         log("Failed to reach starting point")
-        exit(1)
 
     while True:
         run(config)

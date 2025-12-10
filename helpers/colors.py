@@ -1,0 +1,1 @@
+COPPER: int = 0x07DF

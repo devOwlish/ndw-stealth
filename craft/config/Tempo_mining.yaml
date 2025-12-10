@@ -1,0 +1,17 @@
+# [x,y]
+starting_point: [2558, 504]
+
+# [x,y]
+points:
+  - [2574, 480]
+  - [2560, 494]
+
+smelt:
+  enabled: true
+  point: [2572, 474]
+  forge: 0x6AE2FBB0
+
+boat:
+  plank: 0x670426FB
+  outside: [2533, 535]
+  inside: [2537, 535]

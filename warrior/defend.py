@@ -27,7 +27,7 @@ def heal():
 
 if __name__ == "__main__":
     init()
-    SetFindDistance(10)
+    SetFindDistance(20)
     last_eat = datetime.now()
     hungry(1, Backpack())
     while not Dead():
@@ -35,27 +35,30 @@ if __name__ == "__main__":
             hungry(1, Backpack())
             last_eat = datetime.now()
 
-        for notoriety in [3, 4, 6]:
-            while FindNotoriety(0xFFFF, notoriety):
-                log(f"Found hostile target: {GetName(FindItem())}")
-                while IsObjectExists(FindItem()):
-                    NewMoveXY(GetX(FindItem()), GetY(
-                        FindItem()), True, 1, False)
-                    Attack(FindItem())
-                    Wait(100)
-                heal()
-                log(f"Hostile target down")
-                Wait(1000)
+        if FindNotoriety(0xFFFF, 6):
+            log(f"Found hostile target: {GetName(FindItem())}")
+            while IsObjectExists(FindItem()):
+                NewMoveXY(GetX(FindItem()), GetY(
+                    FindItem()), True, 1, False)
+                Attack(FindItem())
+                Wait(100)
+            heal()
+            log(f"Hostile target down")
+            Wait(1000)
 
-            if FindType(0x2006, Ground()):
-                corpse = FindItem()
-                log("Found a corpse, looting")
-                UseObject(corpse)
-                Wait(GLOBAL_DELAY)
-                if FindType(ORE, corpse):
-                    for item in GetFoundList():
-                        Grab(item, 100)
-                        Wait(GLOBAL_DELAY)
-                Ignore(corpse)
-                log("Finished looting corpse")
-                move(*POINT, 0)
+            # if FindType(0x2006, Ground()):
+            #     corpse = FindItem()
+            #     log("Found a corpse, looting")
+            #     UseObject(corpse)
+            #     Wait(GLOBAL_DELAY)
+            #     if FindType(ORE, corpse):
+            #         if GetColor(FindItem()) == 0x05D7:
+            #             log("Found ore of unexpected color in corpse, skipping")
+            #             Ignore(FindItem())
+
+            #         for item in GetFoundList():
+            #             Grab(item, 100)
+            #             Wait(GLOBAL_DELAY)
+            #     Ignore(corpse)
+            #     log("Finished looting corpse")
+            move(*POINT, 0)
