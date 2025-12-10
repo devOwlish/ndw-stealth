@@ -25,13 +25,15 @@ NEXT_TILE_MESSAGES = [
     "not enough",
     "no more ore",
     "together",
+    "cannot see",
     "cannot be used",
     "broke"
 ]
 
 JOURNAL_TIMEOUT_MS = 10 * 60 * 1000
-WEIGHT_MARGIN = 60
-SMELT_WEIGHT_MARGIN = 20
+WEIGHT_MARGIN = 40
+SMELT_MARGIN = 60
+GRAB_MARGIN = 20
 
 # def grab_from_container(type: int, color: int, qty: int, container: int) -> bool:
 #     if FindTypeEx(type, color, container) and FindQuantity() >= qty:
@@ -55,7 +57,10 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
         return False
 
     WaitTargetTile(*tile)
-    return WaitJournalLine(started, "|".join(NEXT_TILE_MESSAGES), JOURNAL_TIMEOUT_MS)
+    res = WaitJournalLine(started, "|".join(
+        NEXT_TILE_MESSAGES), JOURNAL_TIMEOUT_MS)
+    Wait(GLOBAL_DELAY)
+    return res
 
 
 def overweight(margin: int) -> bool:
@@ -114,6 +119,11 @@ def run(config: dict) -> None:
                 log("No pickaxes to continue mining")
                 exit(1)
 
+            if config["smelt"]["enabled"] and overweight(SMELT_MARGIN):
+                if not smelt(config["smelt"]):
+                    log("Failed to smelt ore")
+                    exit(1)
+
             if not handle_overweight(config["boat"]):
                 log("Failed to handle overweight situation")
                 exit(1)
@@ -130,15 +140,10 @@ def run(config: dict) -> None:
 
             grab_ore()
 
-            if config["smelt"]["enabled"] and overweight(SMELT_WEIGHT_MARGIN):
-                if not smelt(config["smelt"]):
-                    log("Failed to smelt ore")
-                    exit(1)
-
 
 def grab_ore():
     while FindType(ORE, Ground()):
-        if overweight(WEIGHT_MARGIN):
+        if overweight(GRAB_MARGIN):
             log("Overweight, cannot grab more ore")
             return
 
@@ -156,7 +161,6 @@ def smelt(config: dict) -> bool:
         UseObject(FindItem())
         if not WaitForTarget(GLOBAL_DELAY):
             log("Failed to get target for smelting")
-            return False
 
         WaitTargetObject(config["forge"])
         Wait(GLOBAL_DELAY)

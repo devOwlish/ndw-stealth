@@ -41,11 +41,11 @@ def ensure_equipped(type: int, layer: int = LhandLayer()) -> bool:
         log(message="No more items left in backpack")
         return False
 
-    if not Equipt(LhandLayer(), type):
+    if not Equipt(layer, type):
         log("Failed to equip item")
         return False
 
-    while ObjAtLayer(LhandLayer()) == 0:
+    while ObjAtLayer(layer) == 0:
         Wait(GLOBAL_DELAY)
 
     log(f"Item equipped, items left in backpack: {Count(type)}")
