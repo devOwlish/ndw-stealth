@@ -12,8 +12,10 @@ from helpers.craft import tinker_item_color
 
 MATERIAL = INGOT
 MATERIAL_COLOR = COPPER
+# CRAFTED_ITEM = 0x0A27
 CRAFTED_ITEM = LOCKPICK
 STACK = True
+TRASH_CAN = 0x670426FD
 
 
 def ensure_tools():
@@ -26,12 +28,14 @@ if __name__ == "__main__":
         if not FindTypeEx(MATERIAL, MATERIAL_COLOR, Ground()):
             log("No material left")
             exit(1)
-
         log(f"Material left: {FindFullQuantity()}")
 
-        if STACK:
-            while FindTypeEx(CRAFTED_ITEM, MATERIAL_COLOR, Backpack()):
+        while FindTypeEx(CRAFTED_ITEM, MATERIAL_COLOR, Backpack()):
+            if STACK:
                 stack_on_ground(CRAFTED_ITEM, MATERIAL_COLOR)
+            else:
+                MoveItem(FindItem(), 1, TRASH_CAN, 0, 0, 0)
+                Wait(100)
 
         hungry(1, Ground())
         ensure_tools()

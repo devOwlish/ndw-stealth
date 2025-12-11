@@ -35,6 +35,5 @@ def tinker_item_color(gump_button: int, resource: int, color: int) -> bool:
     wait_for_gump(Self(), gump_button)
     WaitJournalLine(
         started, "You create|You destroy", 10 * GLOBAL_DELAY)
-    Wait(GLOBAL_DELAY)
 
     return True
