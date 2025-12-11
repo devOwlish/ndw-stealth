@@ -1,0 +1,40 @@
+from py_stealth import *
+from helpers.general import (
+    log,
+    cancel_targets,
+    GLOBAL_DELAY
+)
+from helpers.types import LOGS, INGOT, TINKER_TOOL, LOCKPICK
+from helpers.colors import COPPER
+from helpers.general import hungry
+from helpers.items import stack_on_ground
+from helpers.craft import tinker_item_color
+
+MATERIAL = INGOT
+MATERIAL_COLOR = COPPER
+CRAFTED_ITEM = LOCKPICK
+STACK = True
+
+
+def ensure_tools():
+    while Count(TINKER_TOOL) < 3:
+        tinker_item_color(TINKER_TOOL, INGOT, COPPER)
+
+
+if __name__ == "__main__":
+    while not Dead():
+        if not FindTypeEx(MATERIAL, MATERIAL_COLOR, Ground()):
+            log("No material left")
+            exit(1)
+
+        log(f"Material left: {FindFullQuantity()}")
+
+        if STACK:
+            while FindTypeEx(CRAFTED_ITEM, MATERIAL_COLOR, Backpack()):
+                stack_on_ground(CRAFTED_ITEM, MATERIAL_COLOR)
+
+        hungry(1, Ground())
+        ensure_tools()
+
+        for _ in range(10):
+            tinker_item_color(CRAFTED_ITEM, MATERIAL, MATERIAL_COLOR)
