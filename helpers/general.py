@@ -21,6 +21,7 @@ from py_stealth import (
     InJournalBetweenTimes,
     UseObject,
     FindType,
+    GetStam,
     FindCount
 )
 from .types import COOKED_STEAK
@@ -52,6 +53,10 @@ def move(x, y: int, accuracy: int = 1) -> bool:
     if GetX(Self()) == x and GetY(Self()) == y:
         log(f"Already at {x}, {y}")
         return True
+
+    while not Dead() and GetStam(Self()) < 20:
+        Wait(GLOBAL_DELAY)
+        log(f"Waiting to recover stamina before moving: {GetStam(Self())}/20")
 
     res = NewMoveXY(x, y, True, accuracy, True)
     Wait(GLOBAL_DELAY)

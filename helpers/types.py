@@ -3,6 +3,7 @@ HATCHET: int = 0x0F43
 DAGGER: int = 0x0F51
 PICKAXE: int = 0x0E85
 TINKER_TOOL: int = 0x1EB9
+LOCKPICK: int = 0x14FB
 # Resources
 LOGS: int = 0x1BDD
 ORE: int = 0x19B9

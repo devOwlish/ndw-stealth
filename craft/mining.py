@@ -13,7 +13,7 @@ from helpers.gathering import find_tiles
 from helpers.items import ensure_equipped, stack_on_ground, drop_here, statistics_from_container
 from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, INGOT, TINKER_TOOL
 from helpers.skills import arms_lore
-from helpers.craft import tinker_item, TINKER_TOOLS_GUMP_BUTTON, TINKERING_GUMP_SERIAL, PICKAXE_GUMP_BUTTON
+from helpers.craft import tinker_item, TINKER_TOOLS_GUMP_BUTTON, PICKAXE_GUMP_BUTTON
 from helpers.boat import enter_boat, exit_boat
 
 
@@ -63,9 +63,10 @@ def handle_overweight(boat: dict) -> bool:
         return True
 
     while overweight(WEIGHT_MARGIN):
-        log(f"Dropping excessive ingots: {Weight()}/{MaxWeight()}")
-        FindTypeEx(INGOT, 0x07DF, Backpack())
-        drop_here(FindItem(), quantity=10)
+        for type in [INGOT, ORE]:
+            log(f"Dropping excessive {hex(type)}s: {Weight()}/{MaxWeight()}")
+            FindTypeEx(type, 0x07DF, Backpack())
+            drop_here(FindItem(), quantity=10)
 
     log("Weight limit reached, heading to the boat")
     if not move(boat["outside"][0], boat["outside"][1], 0):
@@ -114,7 +115,7 @@ def restock(type, gump_button: int) -> bool:
 
     log(f"Restocking {type}, current count: {count}")
     for _ in range(TOOLS_TO_KEEP - count):
-        tinker_item(Self(), gump_button)
+        tinker_item(gump_button)
         Wait(GLOBAL_DELAY)
 
     return True
