@@ -11,6 +11,7 @@ KINDLING: int = 0x0DE1
 COOKED_STEAK: int = 0x097B
 BANDAGE: int = 0x0E21
 INGOT: int = 0x1BF2
+BLANK_SCROLL: int = 0x0E34
 # Tiles
 TREE_TILES: list[int] = [
     3230, 3272, 3274, 3275,

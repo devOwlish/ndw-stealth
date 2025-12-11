@@ -4,16 +4,16 @@ from helpers.general import (
     cancel_targets,
     GLOBAL_DELAY
 )
-from helpers.types import LOGS, INGOT, TINKER_TOOL, LOCKPICK
+from helpers.types import LOGS, INGOT, TINKER_TOOL, LOCKPICK, BLANK_SCROLL
 from helpers.colors import COPPER
 from helpers.general import hungry
 from helpers.items import stack_on_ground
 from helpers.craft import tinker_item_color
 
-MATERIAL = INGOT
-MATERIAL_COLOR = COPPER
+MATERIAL = LOGS
+MATERIAL_COLOR = 0x0000
 # CRAFTED_ITEM = 0x0A27
-CRAFTED_ITEM = LOCKPICK
+CRAFTED_ITEM = BLANK_SCROLL
 STACK = True
 TRASH_CAN = 0x670426FD
 
