@@ -5,7 +5,7 @@ var t : Integer;
 {$Include 'all.inc'}
 
 Begin
-  Enemy := $0029AEF0; {ИД объекта на чем качаем}
+  Enemy := $00829697; {ИД объекта на чем качаем}
   SetARStatus(true);
   hungry(1,backpack);
   clearjournal;
@@ -17,6 +17,7 @@ Begin
             begin
               if TargetPresent then CancelTarget;
               CheckSave;
+              NewMoveXY(GetX(enemy), GetY(enemy), True, 1, True);
               UseSkill('Evaluating Intelligence');
               WaitTargetObject(enemy);
               Wait(10000);
