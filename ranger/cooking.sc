@@ -4,7 +4,7 @@ const
 RawFishSteaks = $097A;
 FishSteaks    = $097B;
 AmountToDrop  = 100; { влияет на частоту проверки сытости, по достижению амаунта - будет сбрасывать готовую еду на пол }
-SteaksAmount  = 3;  {possible values: 1, 3, 4, 6, 9, 12, 15}
+SteaksAmount  = 4;  {possible values: 1, 3, 4, 6, 9, 12, 15}
 
 useTracking   = true;
 useCamping    = true;
@@ -21,7 +21,7 @@ If GetQuantity(FindType(RawFishSteaks,BackPack)) < SteaksAmount Then
   If FindType(RawFishSteaks,Ground) > 0 Then
     begin
     Grab (FindItem, 300);
-    wait (500)
+    wait (500);
     CheckLag (10000);
     FindType(RawFishSteaks,Ground);
     AddToSystemJournal('Raw fishsteaks left: '+IntToStr(FindFullQuantity));
@@ -29,7 +29,7 @@ If GetQuantity(FindType(RawFishSteaks,BackPack)) < SteaksAmount Then
   else
     begin
     AddToSystemJournal('Run out of raw fish');
-    wait (600000)
+    wait (600000);
     end;
   end;
 end;
@@ -39,7 +39,7 @@ begin
   While FindType(FishSteaks,backpack) > AmountToDrop Do
     begin
     Stack(FishSteaks,$0000);
-    wait(500)
+    wait(500);
     checklag (10000);
     FindType(FishSteaks,Ground);
     AddToSystemJournal('Already cooked fishsteaks: '+IntToStr(FindFullQuantity));
