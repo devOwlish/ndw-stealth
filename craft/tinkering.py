@@ -10,7 +10,7 @@ from helpers.general import hungry
 from helpers.items import stack_on_ground
 from helpers.craft import tinker_item_color
 
-MATERIAL = LOGS
+MATERIAL = INGOT
 MATERIAL_COLOR = COPPER
 CRAFTED_ITEM = LOCKPICK
 STACK = True
