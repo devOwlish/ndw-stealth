@@ -2,64 +2,43 @@ from py_stealth import *
 from helpers.general import (
     log,
     cancel_targets,
-    GLOBAL_DELAY
+    hungry,
 )
 from helpers.types import LOGS
-from helpers.containers import withdraw_stackable_from_bank
+from helpers.craft import craft_item
 from datetime import datetime as dt
 
+TRASH: int = 0x674B56EC
+TOOL: int = 0x10E5
+TO_CRAFT: int = 0x13B3
 
-def ensure_stackable_amount(type: int, quantity: int, color: int = 0xFFFF) -> bool:
-    FindTypeEx(type, color, Backpack(), False)
-    if FindFullQuantity() >= quantity:
-        return True
-
-    log(f"Not enough items in backpack: {FindFullQuantity()} < {quantity}")
-
-    return withdraw_stackable_from_bank(type, quantity, color)
-
-
-def find_gump(gump_id):
-    for _gump in range(0, GetGumpsCount()):
-
-        if GetGumpSerial(_gump) == gump_id:
-            log("match")
-            return True
-    return False
+# 0x0F64 -> Torch 20 - 40
+# 0x13B3 -> Club 40 - 52
+# 0x1B7A -> Wooden Shield 52 - 70
+#
 
 
-def wait_for_gump(button):
-    _try = 0
-    while not find_gump(0x8222e6):
-        _try += 1
-        Wait(500)
-        if _try > 30:
-            print("wat_for_gump timeout")
-            return
-
-    WaitGump(button)
+def item_report():
+    if FindType(LOGS, Ground()):
+        log(f"{GetTooltip(FindItem())} left on the ground")
 
 
 if __name__ == "__main__":
-    # 3940 0x10E5 -> Torch
-    # 5043 0x13B3 -> Club
-    # 7034 0x1B7A -> Wooden Shield
-    while True:
-        if not ensure_stackable_amount(LOGS, 50):
-            log("Failed to ensure logs in backpack")
+    log(f"Crafting {hex(TO_CRAFT)}")
+    while not Dead():
+        if not FindType(LOGS, Ground()):
+            log("No more logs left")
             exit(1)
 
         now = dt.now()
         cancel_targets()
-        WaitTargetType(LOGS)
-        UseType(0x10E5, 0xFFFF)
+        craft_item(TOOL, TO_CRAFT, LOGS, 0x0000)
 
-        wait_for_gump(7034)
-        WaitJournalLine(now, "You made|You create|You destroy", 15000)
+        if FindType(TO_CRAFT, Backpack()) and FindCount() >= 10:
+            hungry(1, Ground())
+            item_report()
+            while FindType(TO_CRAFT, Backpack()):
+                MoveItem(FindItem(), -1, TRASH, 0, 0, 0)
+                Wait(100)
 
-        if FindType(0x1B7A, Backpack()) and FindCount() >= 10:
-            while FindType(0x1B7A, Backpack()):
-                MoveItem(FindItem(), -1, 0x7A930C11, 0, 0, 0)
-
-        print("Done batch")
-        Wait(1000)
+        Wait(100)

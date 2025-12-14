@@ -21,17 +21,17 @@ TINKER_TOOLS_GUMP_BUTTON = 7865
 
 
 def tinker_item(gump_button: int) -> bool:
-    return tinker_item_color(gump_button, INGOT, COPPER)
+    return craft_item(TINKER_TOOL, gump_button, INGOT, COPPER)
 
 
-def tinker_item_color(gump_button: int, resource: int, color: int) -> bool:
+def craft_item(tool: int, gump_button: int, resource: int, color: int) -> bool:
     if not FindTypeEx(resource, color, Ground(), False):
         log(f"No {hex(color)} {hex(resource)} on the ground to tinker")
         return False
 
     started = GetNow()
     WaitTargetObject(FindItem())
-    UseType(TINKER_TOOL, 0xFFFF)
+    UseType(tool, 0xFFFF)
     wait_for_gump(Self(), gump_button)
     WaitJournalLine(
         started, "You create|You destroy", 10 * GLOBAL_DELAY)

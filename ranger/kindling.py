@@ -6,9 +6,9 @@ from helpers.general import (
     move,
     handle_death,
     init,
-    drop_here,
     GLOBAL_DELAY
 )
+from helpers.items import drop_here
 from helpers.types import KINDLING, DAGGER
 from helpers.containers import put_into_bank
 from datetime import datetime as dt
