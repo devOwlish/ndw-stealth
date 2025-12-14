@@ -24,7 +24,6 @@ if __name__ == "__main__":
         WaitJournalLine(started, "You contact|You are already|You fail", 10000)
 
         if InJournalBetweenTimes("You contact|You are already", started, GetNow()) > 0:
-            log("Casting Dispel on self")
             WaitTargetSelf()
             Cast("Dispel")
             Wait(15000)
