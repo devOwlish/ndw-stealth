@@ -5,7 +5,6 @@ from helpers.general import (
     init
 )
 from helpers.types import SHAFT, FEATHER, ARROW
-from helpers.colors import COPPER
 from helpers.general import hungry
 from helpers.items import stack_on_ground
 
@@ -18,7 +17,7 @@ def item_report(type: int):
 def ensure_resources():
     for resource in [SHAFT, FEATHER]:
         if not FindType(resource, Ground()):
-            log(f"No {hex(resource)} on the ground to craft bows")
+            log(f"No {hex(resource)} on the ground to craft arrows")
             exit(1)
 
         ground_resource = FindItem()
