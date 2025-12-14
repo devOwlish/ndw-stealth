@@ -4,7 +4,7 @@ const
 RawFishSteaks = $097A;
 FishSteaks    = $097B;
 AmountToDrop  = 100; { влияет на частоту проверки сытости, по достижению амаунта - будет сбрасывать готовую еду на пол }
-SteaksAmount  = 4;  {possible values: 1, 3, 4(67), 6(90), 9, 12, 15}
+SteaksAmount  = 9;  {possible values: 1, 3, 4(67), 6(90), 9(115), 12, 15}
 
 
 useTracking   = true;
