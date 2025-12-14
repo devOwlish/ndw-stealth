@@ -25,7 +25,9 @@ from py_stealth import (
     Ground,
     Backpack,
     GetName,
+    Grab,
     GetFoundList,
+    GetTooltip,
     GetQuantity
 )
 
@@ -90,3 +92,18 @@ def statistics_from_container(type: int, container: int = 0) -> None:
     if FindType(type, container):
         for item in GetFoundList():
             log(f"There's {GetQuantity(item)} of {GetName(item)} in the container")
+
+
+def ensure_item_from_ground(type: int, quantity: int = 1) -> bool:
+    if not FindType(type, Ground()):
+        log(f"No {hex(type)} on the ground to craft bows")
+        return False
+
+    ground_resource = FindItem()
+
+    if not FindType(type, Backpack()):
+        Grab(ground_resource, quantity)
+        log(f"{GetTooltip(ground_resource)} left on the ground")
+        Wait(200)
+
+    return True

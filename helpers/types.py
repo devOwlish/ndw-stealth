@@ -16,6 +16,10 @@ SHAFT: int = 0x1BD4
 FEATHER: int = 0x1BD1
 #
 ARROW: int = 0x0F3F
+# Reagents
+MANDRAKE_ROOT: int = 0x0F86
+SULFUROUS_ASH: int = 0x0F8C
+GARLIC: int = 0x0F84
 # Tiles
 TREE_TILES: list[int] = [
     3230, 3272, 3274, 3275,
