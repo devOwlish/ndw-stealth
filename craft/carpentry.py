@@ -10,12 +10,13 @@ from datetime import datetime as dt
 
 TRASH: int = 0x674B56EC
 TOOL: int = 0x10E5
-TO_CRAFT: int = 0x13B3
+TO_CRAFT: int = 0x0E81
 
 # 0x0F64 -> Torch 20 - 40
 # 0x13B3 -> Club 40 - 52
-# 0x1B7A -> Wooden Shield 52 - 70
-#
+# 0x1B7A -> Wooden Shield 52 - 65
+# 0x0E8A -> Quarter Staff 65 - 78
+# 0x0E81 -> Shephed's Crook 78 - ...
 
 
 def item_report():
