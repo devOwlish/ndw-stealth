@@ -13,7 +13,7 @@ if __name__ == "__main__":
                 exit(1)
 
         if Mana() < MaxMana() - 30:
-            hungry(1, Backpack())
+            hungry(1, Ground())
             while Mana() < MaxMana():
                 UseSkill("Meditation")
                 Wait(delay_ms=10000)
