@@ -63,7 +63,7 @@ def handle_overweight(boat: dict) -> bool:
         return True
 
     while overweight(WEIGHT_MARGIN):
-        for type in [INGOT, ORE]:
+        for type in [ORE, INGOT]:
             log(f"Dropping excessive {hex(type)}s: {Weight()}/{MaxWeight()}")
             FindTypeEx(type, 0x07DF, Backpack())
             drop_here(FindItem(), quantity=10)
