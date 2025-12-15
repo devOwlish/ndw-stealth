@@ -1,5 +1,5 @@
 from py_stealth import *
-from helpers.general import log, init
+from helpers.general import hungry, init
 from helpers.items import stack_on_ground, statistics_from_container
 from helpers.skills import arms_lore
 from helpers.types import SHEEP_UNCUT, DAGGER, WOOL
@@ -20,5 +20,6 @@ if __name__ == "__main__":
             stack_on_ground(WOOL, 0x0000)
             Wait(2000)
             statistics_from_container(WOOL)
+            hungry(1, Ground())
 
         arms_lore(DAGGER, delay=10000)
