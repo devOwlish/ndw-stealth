@@ -13,6 +13,7 @@ BANDAGE: int = 0x0E21
 INGOT: int = 0x1BF2
 BLANK_SCROLL: int = 0x0E34
 SHAFT: int = 0x1BD4
+WOOL: int = 0x0DF8
 FEATHER: int = 0x1BD1
 #
 ARROW: int = 0x0F3F
@@ -20,6 +21,8 @@ ARROW: int = 0x0F3F
 MANDRAKE_ROOT: int = 0x0F86
 SULFUROUS_ASH: int = 0x0F8C
 GARLIC: int = 0x0F84
+# Mobiles
+SHEEP_UNCUT: int = 0x00CF
 # Tiles
 TREE_TILES: list[int] = [
     3230, 3272, 3274, 3275,
