@@ -13,6 +13,7 @@ from py_stealth import (
     GetStam,
     GetX,
     GetY,
+    SetFindDistance,
     ClearSystemJournal,
     Self,
     Connected,
@@ -124,7 +125,6 @@ def hungry(needed_level: int, container: int) -> None:
         return
 
     difference = current_level - needed_level
-
     FindType(COOKED_STEAK, container)
 
     if difference > 0 and FindCount() > 0:

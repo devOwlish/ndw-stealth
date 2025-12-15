@@ -86,6 +86,7 @@ def unload_to_boat(boat: dict) -> bool:
     while FindType(ORE):
         stack_on_ground(ORE, GetColor(FindItem()))
 
+    SetFindDistance(3)
     hungry(1, Ground())
 
     if not restock(TINKER_TOOL):
@@ -107,7 +108,6 @@ def unload_to_boat(boat: dict) -> bool:
 
 
 def restock(type: int) -> bool:
-    SetFindDistance(3)
     count = Count(type)
     if count >= TOOLS_TO_KEEP:
         return True
