@@ -107,6 +107,7 @@ def unload_to_boat(boat: dict) -> bool:
 
 
 def restock(type: int) -> bool:
+    SetFindDistance(3)
     count = Count(type)
     if count >= TOOLS_TO_KEEP:
         return True
@@ -139,7 +140,7 @@ def run(config: dict) -> None:
 
             if GetNow() - lore_time > timedelta(seconds=10):
                 lore_time = GetNow()
-                arms_lore(DAGGER, 100)
+                arms_lore(DAGGER, 1000)
 
             if not move(tile[1], tile[2]):
                 log(f"Failed to reach tile {tile}, moving to next one")
@@ -153,6 +154,7 @@ def run(config: dict) -> None:
 
 
 def grab_ore():
+    SetFindDistance(1)
     while FindType(ORE, Ground()):
         item = FindItem()
 
@@ -165,7 +167,7 @@ def grab_ore():
             Ignore(item)
             continue
 
-        if IsObjectExists(item):
+        if IsObjectExists(item) and InLos():
             Grab(item, 10)
             Wait(100)
             log("Grabbed ore from ground")
