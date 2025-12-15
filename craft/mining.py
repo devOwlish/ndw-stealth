@@ -58,15 +58,19 @@ def overweight(margin: int) -> bool:
     return Weight() >= MaxWeight() - margin
 
 
-def handle_overweight(boat: dict) -> bool:
-    if not overweight(WEIGHT_MARGIN):
-        return True
-
+def drop_ore():
     while overweight(WEIGHT_MARGIN):
         for type in [ORE, INGOT]:
             log(f"Dropping excessive {hex(type)}s: {Weight()}/{MaxWeight()}")
             FindTypeEx(type, 0x07DF, Backpack())
             drop_here(FindItem(), quantity=10)
+
+
+def handle_overweight(boat: dict) -> bool:
+    if not overweight(WEIGHT_MARGIN):
+        return True
+
+    drop_ore()
 
     log("Weight limit reached, heading to the boat")
     if not move(boat["outside"][0], boat["outside"][1], 0):
@@ -128,6 +132,7 @@ def run(config: dict) -> None:
             continue
 
         for tile in find_tiles(CAVE_TILES, 5):
+            drop_ore()
             handle_death()
 
             if not ensure_equipped(PICKAXE, RhandLayer()):
