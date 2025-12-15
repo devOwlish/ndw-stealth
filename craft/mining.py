@@ -155,10 +155,9 @@ def run(config: dict) -> None:
 
 
 def grab_ore():
-    if not FindType(ORE, Ground()):
-        return
+    while FindType(ORE, Ground()):
+        item = FindItem()
 
-    for item in GetFoundList():
         if overweight(GRAB_MARGIN):
             log("Overweight, cannot grab more ore")
             return
