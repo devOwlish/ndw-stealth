@@ -9,7 +9,7 @@ from py_stealth import (
     Step
 )
 
-BOAT_ATTEMPTS = 15
+BOAT_ATTEMPTS = 50
 
 
 def enter_boat(x, y, plank: int) -> bool:
