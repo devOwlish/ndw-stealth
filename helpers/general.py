@@ -58,9 +58,7 @@ def move(x, y: int, accuracy: int = 1) -> bool:
         Wait(GLOBAL_DELAY)
         log(f"Waiting to recover stamina before moving: {GetStam(Self())}/20")
 
-    res = NewMoveXY(x, y, True, accuracy, True)
-    Wait(GLOBAL_DELAY)
-    return res
+    return NewMoveXY(x, y, True, accuracy, True)
 
 
 def handle_death():

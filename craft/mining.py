@@ -1,3 +1,4 @@
+import datetime
 from py_stealth import *
 from helpers.config import get_character_config
 from helpers.general import (
@@ -15,6 +16,7 @@ from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, TINKER_TOOL
 from helpers.skills import arms_lore
 from helpers.craft import tinker_item
 from helpers.boat import enter_boat, exit_boat
+from datetime import timedelta
 
 
 NEXT_TILE_MESSAGES = [
@@ -48,7 +50,6 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
     WaitTargetTile(*tile)
     res = WaitJournalLine(started, "|".join(
         NEXT_TILE_MESSAGES), JOURNAL_TIMEOUT_MS)
-    Wait(GLOBAL_DELAY)
     return res
 
 
@@ -119,6 +120,8 @@ def restock(type: int) -> bool:
 
 
 def run(config: dict) -> None:
+    lore_time = GetNow()
+
     for point in config["points"]:
         if not move(*point):
             log(f"Failed to reach point {point}")
@@ -134,7 +137,9 @@ def run(config: dict) -> None:
             if not handle_overweight(config["boat"]):
                 log("Failed to handle overweight situation")
 
-            arms_lore(DAGGER)
+            if GetNow() - lore_time > timedelta(seconds=10):
+                lore_time = GetNow()
+                arms_lore(DAGGER, 100)
 
             if not move(tile[1], tile[2]):
                 log(f"Failed to reach tile {tile}, moving to next one")
@@ -162,7 +167,7 @@ def grab_ore():
 
         if IsObjectExists(item):
             Grab(item, 10)
-            Wait(GLOBAL_DELAY)
+            Wait(100)
             log("Grabbed ore from ground")
 
 

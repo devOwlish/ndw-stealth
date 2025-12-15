@@ -5,13 +5,14 @@ from py_stealth import (
     FindType,
     FindItem
 )
-from .general import GLOBAL_DELAY
+from .general import cancel_targets
 
 
-def arms_lore(target: int) -> None:
+def arms_lore(target: int, delay: int = 10000) -> None:
     if not FindType(target):
         return
 
+    cancel_targets()
     WaitTargetObject(FindItem())
     UseSkill("Arms Lore")
-    Wait(2 * GLOBAL_DELAY)
+    Wait(delay)
