@@ -91,7 +91,7 @@ def stack_on_ground(type, color: int) -> None:
 def statistics_from_container(type: int, container: int = 0) -> None:
     if FindType(type, container):
         for item in GetFoundList():
-            log(f"There's {GetQuantity(item)} of {GetName(item)} in the container")
+            log(f"There's {GetTooltip(item)} in the container")
 
 
 def ensure_item_from_ground(type: int, quantity: int = 1) -> bool:

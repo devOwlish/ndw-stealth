@@ -11,9 +11,9 @@ from helpers.general import (
 )
 from helpers.gathering import find_tiles
 from helpers.items import ensure_equipped, stack_on_ground, drop_here, statistics_from_container
-from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, INGOT, TINKER_TOOL
+from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, TINKER_TOOL
 from helpers.skills import arms_lore
-from helpers.craft import tinker_item, TINKER_TOOLS_GUMP_BUTTON, PICKAXE_GUMP_BUTTON
+from helpers.craft import tinker_item
 from helpers.boat import enter_boat, exit_boat
 
 
@@ -92,8 +92,8 @@ def unload_to_boat(boat: dict) -> bool:
         log("Failed to restock pickaxes")
         return False
 
-    statistics_from_container(INGOT, Ground())
-    log("Unloaded all ingots to the boat")
+    statistics_from_container(ORE, Ground())
+    log("Unloaded all ore to the boat")
 
     if not exit_boat(*boat["outside"], boat["plank"]):
         log("Failed to exit the boat")
@@ -162,29 +162,6 @@ def grab_ore():
             Grab(item, 10)
             Wait(GLOBAL_DELAY)
             log("Grabbed ore from ground")
-
-
-def smelt(config: dict) -> bool:
-    if not move(*config["point"], 0):
-        log("Failed to reach smelting point")
-        return False
-
-    while FindType(ORE, Backpack()):
-        UseObject(FindItem())
-        WaitForTarget(2 * GLOBAL_DELAY)
-        WaitTargetObject(config["forge"])
-        Wait(GLOBAL_DELAY)
-    log("Smelted ore into ingots")
-
-    while Weight() < MaxWeight() - WEIGHT_MARGIN:
-        if not FindType(INGOT, Ground()):
-            break
-
-        Grab(FindItem(), 10)
-        Wait(GLOBAL_DELAY)
-        log("Grabbed ingots from ground")
-
-    return True
 
 
 if __name__ == "__main__":
