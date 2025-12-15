@@ -21,6 +21,8 @@ from py_stealth import (
     UOSay,
     InJournalBetweenTimes,
     UseObject,
+    SetMoveThroughNPC,
+    SetMoveCheckStamina,
     FindType,
     GetStam,
     FindCount
@@ -81,6 +83,8 @@ def init():
     SetARStatus(True)
     SetPauseScriptOnDisconnectStatus(False)
     SetWarMode(False)
+    SetMoveThroughNPC(True)
+    SetMoveCheckStamina(True)
 
 
 def hungry(needed_level: int, container: int) -> None:
