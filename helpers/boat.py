@@ -33,14 +33,14 @@ def exit_boat(x, y, plank: int) -> bool:
     attempt = 0
     while not move(x, y):
         UseObject(plank)
-        Wait(GLOBAL_DELAY/2)
-        Step(CalcDir(
-            GetX(Self()),
-            GetY(Self()),
-            x,
-            y
-        ), False)
-        Wait(GLOBAL_DELAY/2)
+        Wait(100)
+        for _ in range(2):
+            Step(CalcDir(
+                GetX(Self()),
+                GetY(Self()),
+                x,
+                y
+            ), False)
 
         attempt += 1
         log(f"Trying to exit boat, attempt {attempt}")
