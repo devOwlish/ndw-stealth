@@ -26,6 +26,7 @@ NEXT_TILE_MESSAGES = [
     "does not seem to exist",
     "not enough",
     "no more ore",
+    "must wait",
     "together",
     "cannot",
     "broke"
