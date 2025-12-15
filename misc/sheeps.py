@@ -10,7 +10,7 @@ if __name__ == "__main__":
     init()
     while not Dead() and Connected():
         while FindType(SHEEP_UNCUT, Ground()):
-            NewMoveXY(GetX(FindItem()), GetY(FindItem()), True, 1, False, True)
+            NewMoveXY(GetX(FindItem()), GetY(FindItem()), True, False, True)
             WaitTargetObject(FindItem())
             UseType(DAGGER, 0xFFFF)
             Wait(2000)
