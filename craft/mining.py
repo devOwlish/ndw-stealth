@@ -11,9 +11,9 @@ from helpers.general import (
 )
 from helpers.gathering import find_tiles
 from helpers.items import ensure_equipped, stack_on_ground, drop_here, statistics_from_container
-from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, INGOT, TINKER_TOOL
+from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, TINKER_TOOL
 from helpers.skills import arms_lore
-from helpers.craft import tinker_item, TINKER_TOOLS_GUMP_BUTTON, PICKAXE_GUMP_BUTTON
+from helpers.craft import tinker_item
 from helpers.boat import enter_boat, exit_boat
 
 
@@ -31,8 +31,6 @@ NEXT_TILE_MESSAGES = [
 
 JOURNAL_TIMEOUT_MS = 10 * 60 * 1000
 WEIGHT_MARGIN = 40
-SMELT_MARGIN = 60
-GRAB_MARGIN = 20
 TOOLS_TO_KEEP = 3
 
 
@@ -54,23 +52,18 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
     return res
 
 
-def overweight(margin: int) -> bool:
-    return Weight() >= MaxWeight() - margin
-
-
-def drop_ore():
-    while overweight(WEIGHT_MARGIN):
-        for type in [ORE, INGOT]:
-            log(f"Dropping excessive {hex(type)}s: {Weight()}/{MaxWeight()}")
-            FindTypeEx(type, 0x07DF, Backpack())
-            drop_here(FindItem(), quantity=10)
+def overweight() -> bool:
+    return Weight() >= MaxWeight() - WEIGHT_MARGIN
 
 
 def handle_overweight(boat: dict) -> bool:
-    if not overweight(WEIGHT_MARGIN):
+    if not overweight():
         return True
 
-    drop_ore()
+    while overweight():
+        log(f"Dropping excessive ore: {Weight()}/{MaxWeight()}")
+        FindTypeEx(ORE, 0x07DF, Backpack())
+        drop_here(FindItem(), quantity=10)
 
     log("Weight limit reached, heading to the boat")
     if not move(boat["outside"][0], boat["outside"][1], 0):
@@ -89,21 +82,21 @@ def unload_to_boat(boat: dict) -> bool:
         log("Failed to enter the boat")
         return False
 
-    while FindType(INGOT):
-        stack_on_ground(INGOT, GetColor(FindItem()))
+    while FindType(ORE):
+        stack_on_ground(ORE, GetColor(FindItem()))
 
     hungry(1, Ground())
 
-    if not restock(TINKER_TOOL, TINKER_TOOLS_GUMP_BUTTON):
+    if not restock(TINKER_TOOL):
         log("Failed to restock tinker tools")
         return False
 
-    if not restock(PICKAXE, PICKAXE_GUMP_BUTTON):
+    if not restock(PICKAXE):
         log("Failed to restock pickaxes")
         return False
 
-    statistics_from_container(INGOT, Ground())
-    log("Unloaded all ingots to the boat")
+    statistics_from_container(ORE, Ground())
+    log("Unloaded all ore to the boat")
 
     if not exit_boat(*boat["outside"], boat["plank"]):
         log("Failed to exit the boat")
@@ -112,14 +105,14 @@ def unload_to_boat(boat: dict) -> bool:
     return True
 
 
-def restock(type, gump_button: int) -> bool:
+def restock(type: int) -> bool:
     count = Count(type)
     if count >= TOOLS_TO_KEEP:
         return True
 
     log(f"Restocking {type}, current count: {count}")
     for _ in range(TOOLS_TO_KEEP - count):
-        tinker_item(gump_button)
+        tinker_item(type)
         Wait(GLOBAL_DELAY)
 
     return True
@@ -132,16 +125,11 @@ def run(config: dict) -> None:
             continue
 
         for tile in find_tiles(CAVE_TILES, 5):
-            drop_ore()
             handle_death()
 
             if not ensure_equipped(PICKAXE, RhandLayer()):
                 log("No pickaxes to continue mining")
                 exit(1)
-
-            if config["smelt"]["enabled"] and overweight(SMELT_MARGIN):
-                if not smelt(config["smelt"]):
-                    log("Failed to smelt ore")
 
             if not handle_overweight(config["boat"]):
                 log("Failed to handle overweight situation")
@@ -163,7 +151,7 @@ def grab_ore():
     while FindType(ORE, Ground()):
         item = FindItem()
 
-        if overweight(GRAB_MARGIN):
+        if overweight():
             log("Overweight, cannot grab more ore")
             return
 
@@ -176,29 +164,6 @@ def grab_ore():
             Grab(item, 10)
             Wait(GLOBAL_DELAY)
             log("Grabbed ore from ground")
-
-
-def smelt(config: dict) -> bool:
-    if not move(*config["point"], 0):
-        log("Failed to reach smelting point")
-        return False
-
-    while FindType(ORE, Backpack()):
-        UseObject(FindItem())
-        WaitForTarget(2 * GLOBAL_DELAY)
-        WaitTargetObject(config["forge"])
-        Wait(GLOBAL_DELAY)
-    log("Smelted ore into ingots")
-
-    while Weight() < MaxWeight() - WEIGHT_MARGIN:
-        if not FindType(INGOT, Ground()):
-            break
-
-        Grab(FindItem(), 10)
-        Wait(GLOBAL_DELAY)
-        log("Grabbed ingots from ground")
-
-    return True
 
 
 if __name__ == "__main__":
