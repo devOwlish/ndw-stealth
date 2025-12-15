@@ -31,7 +31,7 @@ NEXT_TILE_MESSAGES = [
     "broke"
 ]
 
-JOURNAL_TIMEOUT_MS = 10 * 60 * 1000
+JOURNAL_TIMEOUT_MS = 2 * 60 * 1000
 WEIGHT_MARGIN = 40
 TOOLS_TO_KEEP = 3
 
@@ -167,7 +167,7 @@ def grab_ore():
             Ignore(item)
             continue
 
-        if IsObjectExists(item) and InLos():
+        if IsObjectExists(item):
             Grab(item, 10)
             Wait(100)
             log("Grabbed ore from ground")
