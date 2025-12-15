@@ -184,6 +184,15 @@ def smelt(config: dict) -> bool:
         WaitTargetObject(config["forge"])
         Wait(GLOBAL_DELAY)
     log("Smelted ore into ingots")
+
+    while Weight() < MaxWeight() - WEIGHT_MARGIN:
+        if not FindType(INGOT, Ground()):
+            break
+
+        Grab(FindItem(), 10)
+        Wait(GLOBAL_DELAY)
+        log("Grabbed ingots from ground")
+
     return True
 
 
