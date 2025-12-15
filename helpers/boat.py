@@ -41,6 +41,7 @@ def exit_boat(x, y, plank: int) -> bool:
                 x,
                 y
             ), False)
+            Wait(200)
 
         attempt += 1
         log(f"Trying to exit boat, attempt {attempt}")
