@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 POINT = [2605, 324]
 
 if __name__ == "__main__":
+    SetFindDistance(5)
     init()
     last_eat = datetime.now()
 
