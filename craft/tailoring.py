@@ -10,10 +10,12 @@ from helpers.items import stack_on_ground
 from datetime import datetime as dt
 
 TRASH: int = 0x674B56EC
-TO_CRAFT: int = 0x1F01
+TO_CRAFT: int = 0x1FFD
 
 # 0x1F7B -> Doublet 50 - 60
-# 0x1F01 -> Plain Dress 60 -
+# 0x1F01 -> Plain Dress 60 - 70
+# 0x1FFD -> Surcoat 70 - 80
+# Fancy Dress 80 - ...
 
 
 def item_report():
