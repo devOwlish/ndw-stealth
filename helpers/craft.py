@@ -34,6 +34,6 @@ def craft_item(tool: int, gump_button: int, resource: int, color: int) -> bool:
     UseType(tool, 0xFFFF)
     wait_for_gump(Self(), gump_button)
     WaitJournalLine(
-        started, "You create|You destroy", 10 * GLOBAL_DELAY)
+        started, "You create|You destroy|You failed", 10 * GLOBAL_DELAY)
 
     return True
