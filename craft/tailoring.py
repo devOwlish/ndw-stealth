@@ -30,7 +30,6 @@ if __name__ == "__main__":
             log("No more cloth left")
             exit(1)
 
-        now = dt.now()
         cancel_targets()
         craft_item(SEWING_KIT, TO_CRAFT, CLOTH, 0x0000)
 

@@ -6,6 +6,8 @@ TINKER_TOOL: int = 0x1EB9
 LOCKPICK: int = 0x14FB
 SEWING_KIT: int = 0x0F9D
 SCISSORS: int = 0x0F9E
+SMITHS_HAMMER: int = 0x13E3
+FORGE: int = 0x0FB1
 # Resources
 LOGS: int = 0x1BDD
 ORE: int = 0x19B9
