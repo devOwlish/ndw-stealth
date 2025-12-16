@@ -10,11 +10,12 @@ from helpers.gumps import wait_for_gump
 from helpers.items import stack_on_ground, ensure_equipped
 from datetime import datetime as dt
 
-TO_CRAFT: int = 0x1411
+TO_CRAFT: int = 0x1415
 COLOR: int = COPPER
 
 # 0x1412 -> Playe Helm 72 - 80
 # 0x1411 -> Plate Legs 80 - 90
+# 0x1415 -> Plate Chest 90 - ...
 
 
 def craft_item(gump_button: int, resource: int, color: int) -> bool:
