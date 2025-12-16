@@ -16,10 +16,6 @@ from .types import INGOT, TINKER_TOOL
 from .colors import COPPER
 
 
-PICKAXE_GUMP_BUTTON = 3717
-TINKER_TOOLS_GUMP_BUTTON = 7865
-
-
 def tinker_item(gump_button: int) -> bool:
     return craft_item(TINKER_TOOL, gump_button, INGOT, COPPER)
 
