@@ -1,0 +1,46 @@
+from py_stealth import *
+from helpers.general import (
+    log,
+    cancel_targets,
+    hungry,
+)
+from helpers.types import SEWING_KIT, CLOTH, SCISSORS
+from helpers.craft import craft_item
+from helpers.items import stack_on_ground
+from datetime import datetime as dt
+
+TRASH: int = 0x674B56EC
+TO_CRAFT: int = 0x1F7B
+
+#
+#
+
+
+def item_report():
+    if FindType(CLOTH, Ground()):
+        log(f"{GetTooltip(FindItem())} left on the ground")
+
+
+if __name__ == "__main__":
+    log(f"Crafting {hex(TO_CRAFT)}")
+    while not Dead():
+        if not FindType(CLOTH, Ground()):
+            log("No more cloth left")
+            exit(1)
+
+        now = dt.now()
+        cancel_targets()
+        craft_item(SEWING_KIT, TO_CRAFT, CLOTH, 0x0000)
+
+        if FindType(TO_CRAFT, Backpack()) and FindCount() >= 10:
+            hungry(1, Ground())
+
+            item_report()
+            while FindType(TO_CRAFT, Backpack()):
+                WaitTargetObject(FindItem())
+                UseType(SCISSORS, 0xFFFF)
+                Wait(1000)
+
+            stack_on_ground(CLOTH, 0x0000)
+
+        Wait(100)

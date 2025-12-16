@@ -4,6 +4,8 @@ DAGGER: int = 0x0F51
 PICKAXE: int = 0x0E85
 TINKER_TOOL: int = 0x1EB9
 LOCKPICK: int = 0x14FB
+SEWING_KIT: int = 0x0F9D
+SCISSORS: int = 0x0F9E
 # Resources
 LOGS: int = 0x1BDD
 ORE: int = 0x19B9
@@ -15,6 +17,7 @@ BLANK_SCROLL: int = 0x0E34
 SHAFT: int = 0x1BD4
 WOOL: int = 0x0DF8
 FEATHER: int = 0x1BD1
+CLOTH: int = 0x1766
 #
 ARROW: int = 0x0F3F
 # Reagents
