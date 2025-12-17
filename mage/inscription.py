@@ -14,7 +14,7 @@ from py_stealth import *
 # CIRCLE: int = 7
 # SCROLL: int = 0x1F4E
 
-REAGENTS: list[int] = [GARLIC, BLACK_PEARL, SULFUROUS_ASH]
+REAGENTS: list[int] = [MANDRAKE_ROOT, SULFUROUS_ASH, GARLIC]
 SPELL: str = "Dispel"
 CIRCLE: int = 6
 SCROLL: int = 0x1F55
