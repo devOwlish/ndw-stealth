@@ -10,12 +10,36 @@ from helpers.gumps import wait_for_gump
 from helpers.items import stack_on_ground, ensure_equipped
 from datetime import datetime as dt
 
-TO_CRAFT: int = 0x1415
+target["item"]: int = 0x1415
 COLOR: int = COPPER
 
-# 0x1412 -> Plate Helm 72 - 80
-# 0x1411 -> Plate Legs 80 - 90
-# 0x1415 -> Plate Chest 90 - ...
+
+def get_craft_item() -> dict[]:
+    skill = GetSkillCurrentValue("Blacksmithy")
+    item = {}
+
+    log(f"Current Blacksmithy skill: {skill}")
+    rules = [
+        (36, {"item": 123,   "color": COPPER, "name": "Mace"}),
+        (45, {"item": 123,   "color": COPPER, "name": "Cutlass"}),
+        (51, {"item": 124,   "color": COPPER, "name": "Scimtar"}),
+        (56, {"item": 125,   "color": COPPER, "name": "Kryss"}),
+        (65, {"item": 126,   "color": COPPER, "name": "Katana"}),
+        (75, {"item": 126,   "color": COPPER, "name": "Short spear"}),
+        (85, {"item": 0x1412, "color": COPPER, "name": "Plate helm"}),
+        (95, {"item": 0x1411, "color": COPPER, "name": "Plate legs"}),
+        (float("inf"), {"item": 0x1415,
+         "color": COPPER, "name": "Plate chest"}),
+    ]
+
+    for upper, result in rules:
+        if skill < upper:
+            item = result
+            break
+
+    log(f"Will craft: {item['name']}")
+
+    return item
 
 
 def craft_item(gump_button: int, resource: int, color: int) -> bool:
@@ -39,8 +63,8 @@ def item_report():
 
 
 if __name__ == "__main__":
-    log(GetSkillCurrentValue("Blacksmithy"))
-    log(f"Crafting {hex(TO_CRAFT)}")
+    target = get_craft_item()
+
     if not FindType(FORGE, Ground()):
         log("No forge found on the ground")
         exit(1)
@@ -48,25 +72,26 @@ if __name__ == "__main__":
     forge = FindItem()
 
     while not Dead():
-        if not FindTypeEx(INGOT, COLOR, Ground()):
+        if not FindTypeEx(INGOT, target["color"], Ground()):
             log("No more ingots left")
             exit(1)
 
         ensure_equipped(SMITHS_HAMMER, RhandLayer())
         cancel_targets()
-        craft_item(TO_CRAFT, INGOT, COLOR)
+        craft_item(target["item"], INGOT, target["color"])
 
-        if FindType(TO_CRAFT, Backpack()) and FindCount() >= 10:
+        if FindType(target["item"], Backpack()) and FindCount() >= 10:
             hungry(1, Ground())
 
-            while FindType(TO_CRAFT, Backpack()):
+            while FindType(target["item"], Backpack()):
                 started = GetNow()
                 WaitTargetObject(FindItem())
                 UseObject(forge)
                 WaitJournalLine(
                     started, "You manage|You fail", 5 * 2000)
 
-            stack_on_ground(INGOT, COLOR)
+            stack_on_ground(INGOT, target["color"])
             item_report()
+            target = get_craft_item()
 
         Wait(100)
