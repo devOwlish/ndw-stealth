@@ -10,9 +10,6 @@ from helpers.gumps import wait_for_gump
 from helpers.items import stack_on_ground, ensure_equipped
 from datetime import datetime as dt
 
-target["item"]: int = 0x1415
-COLOR: int = COPPER
-
 
 def get_craft_item() -> dict[]:
     skill = GetSkillCurrentValue("Blacksmithy")
