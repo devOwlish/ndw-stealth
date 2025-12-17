@@ -72,13 +72,13 @@ if __name__ == "__main__":
     forge = FindItem()
 
     while not Dead():
+        while FindTypeEx(INGOT, target["color"], Ground()) and FindFullQuantity() < 50:
+            Grab(FindItem(), FindFullQuantity())
+            Wait(1000)
+
         if not FindTypeEx(INGOT, target["color"], Ground()):
             log("No more ingots left")
             exit(1)
-
-        if FindFullQuantity() < 100:
-            Grab(FindItem(), FindFullQuantity())
-            Wait(1000)
 
         ensure_equipped(SMITHS_HAMMER, RhandLayer())
         cancel_targets()
