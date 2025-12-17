@@ -11,7 +11,7 @@ from helpers.items import stack_on_ground, ensure_equipped
 from datetime import datetime as dt
 
 
-def get_craft_item() -> dict[]:
+def get_craft_item() -> dict:
     skill = GetSkillCurrentValue("Blacksmithy")
     item = {}
 
