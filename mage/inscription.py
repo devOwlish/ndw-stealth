@@ -13,7 +13,7 @@ SCROLL: int = 0x1F4C
 def target_object(object: int) -> bool:
     cancel_targets()
     if not WaitForTarget(5000):
-        log(f"Failed to use skill {SPELL}")
+        log(f"WaitForTarget has timed out")
         Wait(delay_ms=1000)
         return False
 
@@ -36,6 +36,7 @@ if __name__ == "__main__":
             while Mana() < MaxMana():
                 UseSkill("Meditation")
                 Wait(delay_ms=5000)
+            Wait(5000)
 
         started = GetNow()
         UseSkill("Inscription")
