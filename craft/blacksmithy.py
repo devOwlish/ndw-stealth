@@ -54,8 +54,8 @@ def craft_item(gump_button: int, resource: int, color: int) -> bool:
     return True
 
 
-def item_report():
-    if FindTypeEx(INGOT, COLOR, Ground()):
+def item_report(color: int):
+    if FindTypeEx(INGOT, color, Ground()):
         log(f"{GetTooltip(FindItem())} left on the ground")
 
 
@@ -88,7 +88,7 @@ if __name__ == "__main__":
                     started, "You manage|You fail", 5 * 2000)
 
             stack_on_ground(INGOT, target["color"])
-            item_report()
+            item_report(target["color"])
             target = get_craft_item()
 
         Wait(100)
