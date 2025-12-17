@@ -17,7 +17,7 @@ def get_craft_item() -> dict:
 
     log(f"Current Blacksmithy skill: {skill}")
     rules = [
-        (36, {"item": 123,   "color": COPPER, "name": "Mace"}),
+        (36, {"item": 0x0F5C,   "color": COPPER, "name": "Mace"}),
         (45, {"item": 123,   "color": COPPER, "name": "Cutlass"}),
         (51, {"item": 124,   "color": COPPER, "name": "Scimtar"}),
         (56, {"item": 125,   "color": COPPER, "name": "Kryss"}),
