@@ -17,12 +17,12 @@ def get_craft_item() -> dict:
 
     log(f"Current Blacksmithy skill: {skill}")
     rules = [
-        (36, {"item": 0x0F5C,   "color": COPPER, "name": "Mace"}),
-        (45, {"item": 0x1440,   "color": COPPER, "name": "Cutlass"}),
-        (51, {"item": 0x13B5,   "color": COPPER, "name": "Scimtar"}),
-        (56, {"item": 0x1401,   "color": COPPER, "name": "Kryss"}),
-        (65, {"item": 0x13FE,   "color": COPPER, "name": "Katana"}),
-        (75, {"item": 0x1402,   "color": COPPER, "name": "Short spear"}),
+        (36, {"item": 0x0F5C, "color": COPPER, "name": "Mace"}),
+        (45, {"item": 0x1440, "color": COPPER, "name": "Cutlass"}),
+        (51, {"item": 0x13B5, "color": COPPER, "name": "Scimtar"}),
+        (56, {"item": 0x1401, "color": COPPER, "name": "Kryss"}),
+        (65, {"item": 0x13FE, "color": COPPER, "name": "Katana"}),
+        (75, {"item": 0x1402, "color": COPPER, "name": "Short spear"}),
         (85, {"item": 0x1412, "color": COPPER, "name": "Plate helm"}),
         (95, {"item": 0x1411, "color": COPPER, "name": "Plate legs"}),
         (110, {"item": 0x1415, "color": COPPER, "name": "Plate chest"}),
