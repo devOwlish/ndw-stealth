@@ -20,7 +20,7 @@ def get_craft_item() -> dict:
         (36, {"item": 0x0F5C,   "color": COPPER, "name": "Mace"}),
         (45, {"item": 0x1440,   "color": COPPER, "name": "Cutlass"}),
         (51, {"item": 0x13B5,   "color": COPPER, "name": "Scimtar"}),
-        (56, {"item": 125,   "color": COPPER, "name": "Kryss"}),
+        (56, {"item": 0x1401,   "color": COPPER, "name": "Kryss"}),
         (65, {"item": 126,   "color": COPPER, "name": "Katana"}),
         (75, {"item": 126,   "color": COPPER, "name": "Short spear"}),
         (85, {"item": 0x1412, "color": COPPER, "name": "Plate helm"}),
