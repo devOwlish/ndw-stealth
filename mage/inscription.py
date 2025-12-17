@@ -9,15 +9,15 @@ from py_stealth import *
 # CIRCLE: int = 4
 # SCROLL: int = 0x1F4C
 #
-REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, SULFUROUS_ASH]
-SPELL: str = "Gate Travel"
-CIRCLE: int = 7
-SCROLL: int = 0x1F4E
+# REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, SULFUROUS_ASH]
+# SPELL: str = "Gate Travel"
+# CIRCLE: int = 7
+# SCROLL: int = 0x1F4E
 
-# REAGENTS: list[int] = [MANDRAKE_ROOT, SULFUROUS_ASH, GARLIC]
-# SPELL: str = "Dispel"
-# CIRCLE: int = 6
-# SCROLL: int = 0x1F55
+REAGENTS: list[int] = [MANDRAKE_ROOT, SULFUROUS_ASH, GARLIC]
+SPELL: str = "Dispel"
+CIRCLE: int = 6
+SCROLL: int = 0x1F55
 
 
 def target_object(object: int) -> bool:
