@@ -25,7 +25,7 @@ def get_craft_item() -> dict:
         (75, {"item": 126,   "color": COPPER, "name": "Short spear"}),
         (85, {"item": 0x1412, "color": COPPER, "name": "Plate helm"}),
         (95, {"item": 0x1411, "color": COPPER, "name": "Plate legs"}),
-        (120, {"item": 0x1415, "color": COPPER, "name": "Plate chest"}),
+        (110, {"item": 0x1415, "color": COPPER, "name": "Plate chest"}),
     ]
 
     for upper, result in rules:
