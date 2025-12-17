@@ -18,7 +18,7 @@ def get_craft_item() -> dict:
     log(f"Current Blacksmithy skill: {skill}")
     rules = [
         (36, {"item": 0x0F5C,   "color": COPPER, "name": "Mace"}),
-        (45, {"item": 123,   "color": COPPER, "name": "Cutlass"}),
+        (45, {"item": 0x1440,   "color": COPPER, "name": "Cutlass"}),
         (51, {"item": 124,   "color": COPPER, "name": "Scimtar"}),
         (56, {"item": 125,   "color": COPPER, "name": "Kryss"}),
         (65, {"item": 126,   "color": COPPER, "name": "Katana"}),
@@ -72,10 +72,6 @@ if __name__ == "__main__":
     forge = FindItem()
 
     while not Dead():
-        if FindTypeEx(INGOT, target["color"], Ground()) and FindQuantity() < 50:
-            Grab(FindItem(), FindFullQuantity())
-            Wait(1000)
-
         if not FindTypeEx(INGOT, target["color"], Ground()):
             log("No more ingots left")
             exit(1)
