@@ -39,6 +39,7 @@ def item_report():
 
 
 if __name__ == "__main__":
+    log(GetSkillCurrentValue("Blacksmithy"))
     log(f"Crafting {hex(TO_CRAFT)}")
     if not FindType(FORGE, Ground()):
         log("No forge found on the ground")
