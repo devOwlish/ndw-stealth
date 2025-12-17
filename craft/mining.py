@@ -37,6 +37,13 @@ WEIGHT_MARGIN = 40
 TOOLS_TO_KEEP = 3
 
 
+def get_max_weight() -> int:
+    if MaxWeight() > 400:
+        return 400
+
+    return MaxWeight()
+
+
 def harvest(tile: tuple[int, int, int, int]) -> bool:
     log(f"Harvesting tile at {tile}")
 
@@ -55,7 +62,7 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
 
 
 def overweight() -> bool:
-    return Weight() >= MaxWeight() - WEIGHT_MARGIN
+    return Weight() >= get_max_weight() - WEIGHT_MARGIN
 
 
 def handle_overweight(boat: dict) -> bool:
@@ -63,7 +70,7 @@ def handle_overweight(boat: dict) -> bool:
         return True
 
     while overweight():
-        log(f"Dropping excessive ore: {Weight()}/{MaxWeight()}")
+        log(f"Dropping excessive ore: {Weight()}/{get_max_weight()}")
         FindTypeEx(ORE, 0x07DF, Backpack())
         drop_here(FindItem(), quantity=10)
 
