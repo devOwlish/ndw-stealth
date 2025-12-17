@@ -25,8 +25,7 @@ def get_craft_item() -> dict:
         (75, {"item": 126,   "color": COPPER, "name": "Short spear"}),
         (85, {"item": 0x1412, "color": COPPER, "name": "Plate helm"}),
         (95, {"item": 0x1411, "color": COPPER, "name": "Plate legs"}),
-        (float("inf"), {"item": 0x1415,
-         "color": COPPER, "name": "Plate chest"}),
+        (120, {"item": 0x1415, "color": COPPER, "name": "Plate chest"}),
     ]
 
     for upper, result in rules:
@@ -34,7 +33,11 @@ def get_craft_item() -> dict:
             item = result
             break
 
-    log(f"Will craft: {item['name']}")
+    if not item:
+        log("Skill limit reached")
+        exit(1)
+
+    log(f"Crafting: {item['name']}, color: {hex(item['color'])}")
 
     return item
 
