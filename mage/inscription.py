@@ -1,7 +1,7 @@
 from helpers.general import hungry, init
 from helpers.items import ensure_item_from_ground, stack_on_ground
 from helpers.general import log, cancel_targets
-from helpers.types import MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS, SULFUROUS_ASH, BLANK_SCROLL, SPELLBOOK
+from helpers.types import GARLIC, MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS, SULFUROUS_ASH, BLANK_SCROLL, SPELLBOOK
 from py_stealth import *
 
 # REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS]
@@ -9,9 +9,14 @@ from py_stealth import *
 # CIRCLE: int = 4
 # SCROLL: int = 0x1F4C
 #
-REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, SULFUROUS_ASH]
-SPELL: str = "Gate Travel"
-CIRCLE: int = 7
+# REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, SULFUROUS_ASH]
+# SPELL: str = "Gate Travel"
+# CIRCLE: int = 7
+# SCROLL: int = 0x1F4E
+
+REAGENTS: list[int] = [GARLIC, BLACK_PEARL, SULFUROUS_ASH]
+SPELL: str = "Dispel"
+CIRCLE: int = 6
 SCROLL: int = 0x1F4E
 
 
