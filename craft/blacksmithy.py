@@ -13,7 +13,7 @@ from datetime import datetime as dt
 TO_CRAFT: int = 0x1415
 COLOR: int = COPPER
 
-# 0x1412 -> Playe Helm 72 - 80
+# 0x1412 -> Plate Helm 72 - 80
 # 0x1411 -> Plate Legs 80 - 90
 # 0x1415 -> Plate Chest 90 - ...
 
@@ -55,7 +55,7 @@ if __name__ == "__main__":
         cancel_targets()
         craft_item(TO_CRAFT, INGOT, COLOR)
 
-        if FindType(TO_CRAFT, Backpack()) and FindCount() >= 20:
+        if FindType(TO_CRAFT, Backpack()) and FindCount() >= 10:
             hungry(1, Ground())
 
             while FindType(TO_CRAFT, Backpack()):
