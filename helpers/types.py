@@ -8,6 +8,8 @@ SEWING_KIT: int = 0x0F9D
 SCISSORS: int = 0x0F9E
 SMITHS_HAMMER: int = 0x13E3
 FORGE: int = 0x0FB1
+LOOM: int = 0x105F
+SPINNING_WHEEL: int = 0x1019
 # Resources
 LOGS: int = 0x1BDD
 ORE: int = 0x19B9
@@ -20,6 +22,8 @@ SHAFT: int = 0x1BD4
 WOOL: int = 0x0DF8
 FEATHER: int = 0x1BD1
 CLOTH: int = 0x1766
+YARN: int = 0x0E1F
+BOLT_OF_CLOTH: int = 0x0F95
 #
 ARROW: int = 0x0F3F
 # Reagents

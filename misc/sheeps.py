@@ -1,11 +1,28 @@
 from py_stealth import *
-from helpers.general import hungry, init
+from helpers.general import hungry, init, cancel_targets
 from helpers.items import stack_on_ground, statistics_from_container
 from helpers.skills import arms_lore
-from helpers.types import SHEEP_UNCUT, DAGGER, WOOL
+from helpers.types import SHEEP_UNCUT, DAGGER, WOOL, SPINNING_WHEEL, LOOM, YARN, BOLT_OF_CLOTH
 from datetime import datetime, timedelta
 
-POINT = [2605, 324]
+POINT = [2601, 324]
+
+
+def process_wool():
+    if FindType(WOOL, Backpack()):
+        started = GetNow()
+        cancel_targets()
+        WaitTargetObject(FindType(SPINNING_WHEEL, Ground()))
+        WaitJournalLine(started, "You spin", 20 * 1000)
+
+
+def process_yarn():
+    if FindType(YARN, Backpack()) and FindCount() >= 5:
+        started = GetNow()
+        cancel_targets()
+        WaitTargetObject(FindType(LOOM, Ground()))
+        WaitJournalLine(started, "You use", 20 * 1000)
+
 
 if __name__ == "__main__":
     SetFindDistance(5)
@@ -21,9 +38,11 @@ if __name__ == "__main__":
 
         if Count(WOOL) > 0:
             NewMoveXY(POINT[0], POINT[1], True, 1, False)
-            stack_on_ground(WOOL, 0x0000)
+            process_wool()
+            process_yarn()
+            stack_on_ground(BOLT_OF_CLOTH, 0x0000)
             Wait(2000)
-            statistics_from_container(WOOL)
+            statistics_from_container(BOLT_OF_CLOTH)
 
         arms_lore(DAGGER, delay=10000)
 
