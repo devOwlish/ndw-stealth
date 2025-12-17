@@ -19,7 +19,7 @@ def get_craft_item() -> dict:
     rules = [
         (36, {"item": 0x0F5C,   "color": COPPER, "name": "Mace"}),
         (45, {"item": 0x1440,   "color": COPPER, "name": "Cutlass"}),
-        (51, {"item": 124,   "color": COPPER, "name": "Scimtar"}),
+        (51, {"item": 0x13B5,   "color": COPPER, "name": "Scimtar"}),
         (56, {"item": 125,   "color": COPPER, "name": "Kryss"}),
         (65, {"item": 126,   "color": COPPER, "name": "Katana"}),
         (75, {"item": 126,   "color": COPPER, "name": "Short spear"}),
