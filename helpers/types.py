@@ -10,6 +10,7 @@ SMITHS_HAMMER: int = 0x13E3
 FORGE: int = 0x0FB1
 LOOM: int = 0x105F
 SPINNING_WHEEL: int = 0x1019
+SPELLBOOK: int = 0x0EFA
 # Resources
 LOGS: int = 0x1BDD
 ORE: int = 0x19B9
@@ -30,6 +31,8 @@ ARROW: int = 0x0F3F
 MANDRAKE_ROOT: int = 0x0F86
 SULFUROUS_ASH: int = 0x0F8C
 GARLIC: int = 0x0F84
+BLACK_PEARL: int = 0x0F7A
+BLOOD_MOSS: int = 0x0F7B
 # Mobiles
 SHEEP_UNCUT: int = 0x00CF
 # Tiles

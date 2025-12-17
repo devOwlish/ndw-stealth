@@ -1,0 +1,54 @@
+from helpers.general import hungry, init
+from helpers.items import ensure_item_from_ground, stack_on_ground
+from helpers.general import log, cancel_targets
+from helpers.types import MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS, BLANK_SCROLL, SPELLBOOK
+from py_stealth import *
+
+REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS]
+SPELL: str = "Recall"
+CIRCLE: int = 4
+SCROLL: int = 0x1F4C
+
+
+def target_object(object: int) -> bool:
+    cancel_targets()
+    if not WaitForTarget(5000):
+        log(f"Failed to use skill {SPELL}")
+        Wait(delay_ms=1000)
+        return False
+
+    TargetToObject(object)
+    return True
+
+
+if __name__ == "__main__":
+    init()
+    CancelMenu()
+    AutoMenu('Select a Circle', f'Circle {CIRCLE} Spells')
+    AutoMenu('Select a Spell', SPELL)
+    while not Dead():
+        for reagent in REAGENTS + [BLANK_SCROLL]:
+            if not ensure_item_from_ground(reagent, 100):
+                exit(1)
+
+        if Mana() < MaxMana() - 30:
+            hungry(1, Ground())
+            while Mana() < MaxMana():
+                UseSkill("Meditation")
+                Wait(delay_ms=10000)
+
+        started = GetNow()
+        UseSkill("Inscription")
+
+        if not target_object(FindType(BLANK_SCROLL, Backpack())):
+            log("Failed to target blank scroll")
+            continue
+
+        if not target_object(FindType(SPELLBOOK, Backpack())):
+            log("Failed to target self")
+            continue
+
+        WaitJournalLine(started, "You fail|You create", 10000)
+
+        if FindType(SCROLL, Backpack()):
+            stack_on_ground(SCROLL, 0x0000)
