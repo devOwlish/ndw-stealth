@@ -9,18 +9,20 @@ POINT = [2601, 324]
 
 
 def process_wool():
-    if FindType(WOOL, Backpack()):
+    while FindType(WOOL, Backpack()):
         started = GetNow()
         cancel_targets()
         WaitTargetObject(FindType(SPINNING_WHEEL, Ground()))
+        UseType(WOOL, 0xFFFF)
         WaitJournalLine(started, "You spin", 20 * 1000)
 
 
 def process_yarn():
-    if FindType(YARN, Backpack()) and FindCount() >= 5:
+    while FindType(YARN, Backpack()) and FindCount() >= 5:
         started = GetNow()
         cancel_targets()
         WaitTargetObject(FindType(LOOM, Ground()))
+        UseType(YARN, 0xFFFF)
         WaitJournalLine(started, "You use", 20 * 1000)
 
 
