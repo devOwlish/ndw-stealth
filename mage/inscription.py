@@ -17,7 +17,7 @@ from py_stealth import *
 REAGENTS: list[int] = [GARLIC, BLACK_PEARL, SULFUROUS_ASH]
 SPELL: str = "Dispel"
 CIRCLE: int = 6
-SCROLL: int = 0x1F4E
+SCROLL: int = 0x1F55
 
 
 def target_object(object: int) -> bool:
