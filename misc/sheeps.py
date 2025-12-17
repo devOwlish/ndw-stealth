@@ -18,7 +18,7 @@ def process_wool():
 
 
 def process_yarn():
-    while FindType(YARN, Backpack()) and FindCount() >= 5:
+    while FindType(YARN, Backpack()) and FindFullQuantity() >= 5:
         started = GetNow()
         cancel_targets()
         WaitTargetObject(FindType(LOOM, Ground()))
