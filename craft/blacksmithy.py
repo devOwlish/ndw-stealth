@@ -72,7 +72,7 @@ if __name__ == "__main__":
     forge = FindItem()
 
     while not Dead():
-        while FindTypeEx(INGOT, target["color"], Ground()) and FindQuantity() < 50:
+        if FindTypeEx(INGOT, target["color"], Ground()) and FindQuantity() < 50:
             Grab(FindItem(), FindFullQuantity())
             Wait(1000)
 
