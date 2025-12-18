@@ -20,4 +20,5 @@ def find_tiles(tiles: list[int], radius: int) -> set[int, int, int, int]:
         tiles_coordinates += GetLandTilesArray(
             min_x, min_y, max_x, max_y, WorldNum(), [tile])
     log(f"Found {str(len(tiles_coordinates))} tiles")
+    log(f"Tiles: {tiles_coordinates}")
     return tiles_coordinates
