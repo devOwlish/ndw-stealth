@@ -11,11 +11,12 @@ from helpers.general import (
 )
 from helpers.gathering import find_tiles
 from helpers.items import ensure_equipped, stack_on_ground, drop_here
-from helpers.types import TREE_TILES, HATCHET, LOGS, DAGGER
+from helpers.types import TREE_TILES, HATCHET, LOGS, DAGGER, TINKER_TOOL
 from helpers.skills import arms_lore
 from helpers.boat import enter_boat, exit_boat
 from datetime import datetime as dt
 
+TOOLS_TO_KEEP = 3
 
 NEXT_TILE_MESSAGES = [
     "too far",
@@ -30,15 +31,6 @@ NEXT_TILE_MESSAGES = [
 
 JOURNAL_TIMEOUT_MS = 10 * 60 * 1000
 WEIGHT_MARGIN = 20
-
-# def grab_from_container(type: int, color: int, qty: int, container: int) -> bool:
-#     if FindTypeEx(type, color, container) and FindQuantity() >= qty:
-#         Grab(FindItem(), qty)
-#         Wait(1000)
-#         log("Got item from bank")
-#         return True
-#     log("Failed to get item from bank", "ERROR")
-#     return False
 
 
 def harvest(tile: tuple[int, int, int, int]) -> bool:
@@ -75,6 +67,19 @@ def handle_overweight(boat: dict) -> bool:
     return unload_to_boat(boat)
 
 
+def restock(type: int) -> bool:
+    count = Count(type)
+    if count >= TOOLS_TO_KEEP:
+        return True
+
+    log(f"Restocking {type}, current count: {count}")
+    for _ in range(TOOLS_TO_KEEP - count):
+        tinker_item(type)
+        Wait(GLOBAL_DELAY)
+
+    return True
+
+
 def unload_to_boat(boat: dict) -> bool:
     if not move(boat["outside"][0], boat["outside"][1], 0):
         log("Failed to reach outside of the boat")
@@ -89,6 +94,14 @@ def unload_to_boat(boat: dict) -> bool:
 
     hungry(1, Ground())
     log("Unloaded all logs to the boat")
+
+    if not restock(TINKER_TOOL):
+        log("Failed to restock tinker tools")
+        return False
+
+    if not restock(HATCHET):
+        log("Failed to restock pickaxes")
+        return False
 
     if not exit_boat(*boat["outside"], boat["plank"]):
         log("Failed to exit the boat")
