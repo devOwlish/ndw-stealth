@@ -9,7 +9,7 @@ from helpers.craft import craft_item
 from datetime import datetime as dt
 
 TRASH: int = 0x674B56EC
-TOOL: int = 0x1028
+TOOL: int = 0x10E5
 RESOURCE: int = BOARDS
 
 
