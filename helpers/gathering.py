@@ -15,7 +15,6 @@ def find_tiles(tiles: list[int], radius: int) -> set[int, int, int, int]:
     tiles_coordinates = []
     for tile in tiles:
         tiles_coordinates += GetStaticTilesArray(
-            min_x, min_y, max_x, max_y, WorldNum(), 0xFFFF)
-        log(tiles_coordinates)
+            min_x, min_y, max_x, max_y, WorldNum(), tile)
     log(f"Found {str(len(tiles_coordinates))} tiles")
     return tiles_coordinates
