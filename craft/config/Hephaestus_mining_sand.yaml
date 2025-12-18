@@ -1,0 +1,12 @@
+# [x,y]
+starting_point: [1621, 3513]
+
+# [x,y]
+points:
+  - [1617, 3525]
+  - [1634, 3521]
+
+boat:
+  plank: 0x676F8558
+  outside: [1626, 3509]
+  inside: [1626, 3506]

@@ -25,6 +25,8 @@ FEATHER: int = 0x1BD1
 CLOTH: int = 0x1766
 YARN: int = 0x0E1F
 BOLT_OF_CLOTH: int = 0x0F95
+SAND: int = 0x0EED
+SULPHUR: int = 0x19B8
 #
 ARROW: int = 0x0F3F
 # Reagents
@@ -48,3 +50,25 @@ TREE_TILES: list[int] = [
     3417, 3440, 3460
 ]
 CAVE_TILES = range(1339, 1358)
+
+SAND_TILES = [
+    *range(22, 63),
+    *range(68, 76),
+    *range(286, 302),
+    402,
+    *range(424, 428),
+    *range(441, 466),
+    *range(642, 646),
+    *range(650, 658),
+    *range(821, 829),
+    *range(833, 837),
+    *range(845, 853),
+    *range(857, 861),
+    *range(951, 959),
+    *range(967, 971),
+    *range(1447, 1459),
+    *range(1611, 1619),
+    *range(1623, 1627),
+    *range(1635, 1643),
+    *range(1647, 1651),
+]

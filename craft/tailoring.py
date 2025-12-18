@@ -41,6 +41,13 @@ def item_report():
         log(f"{GetTooltip(FindItem())} left on the ground")
 
 
+def check_tools():
+    for tool in [SEWING_KIT, SCISSORS]:
+        if not FindType(tool, Backpack()):
+            log(f"No {hex(tool)} in backpack to craft")
+            exit(1)
+
+
 if __name__ == "__main__":
     target = get_craft_item()
     while not Dead():
