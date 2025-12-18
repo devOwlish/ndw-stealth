@@ -156,10 +156,6 @@ def run(config: dict) -> None:
 
 
 if __name__ == "__main__":
-    log(
-        GetCell(GetX(Self()), GetY(Self()), WorldNum())
-    )
-    exit(1)
     init()
 
     config = get_character_config()
