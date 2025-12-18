@@ -13,6 +13,7 @@ from helpers.gathering import find_tiles
 from helpers.items import ensure_equipped, stack_on_ground, drop_here
 from helpers.types import TREE_TILES, HATCHET, LOGS, DAGGER, TINKER_TOOL
 from helpers.skills import arms_lore
+from helpers.craft import tinker_item
 from helpers.boat import enter_boat, exit_boat
 from datetime import timedelta
 
