@@ -156,13 +156,6 @@ def run(config: dict) -> None:
 
 
 if __name__ == "__main__":
-    t = GetLandTilesArray(GetX(Self()), GetY(Self()), GetX(
-        Self())+1, GetY(Self())+1, WorldNum(), [23])
-
-    log(
-        log(f"Tiles: {[*t]}")
-    )
-    exit(1)
     init()
 
     config = get_character_config()
