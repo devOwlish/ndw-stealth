@@ -30,14 +30,14 @@ NEXT_TILE_MESSAGES = [
 ]
 #
 JOURNAL_TIMEOUT_MS = 10 * 60 * 1000
-WEIGHT_MARGIN = 40
+WEIGHT_MARGIN = 20
 
 
 def get_max_weight() -> int:
     if MaxWeight() > 400:
         return 400
 
-    return MaxWeight()-WEIGHT_MARGIN
+    return MaxWeight()
 
 
 def harvest(tile: tuple[int, int, int, int]) -> bool:
@@ -56,7 +56,7 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
 
 
 def handle_overweight(boat: dict) -> bool:
-    threshold = get_max_weight()
+    threshold = get_max_weight()-WEIGHT_MARGIN
 
     if Weight() < threshold:
         return True
