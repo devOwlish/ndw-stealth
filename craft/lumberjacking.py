@@ -10,7 +10,7 @@ from helpers.general import (
     GLOBAL_DELAY
 )
 from helpers.gathering import find_tiles
-from helpers.items import ensure_equipped, stack_on_ground, drop_here
+from helpers.items import ensure_equipped, stack_on_ground, drop_here, statistics_from_container
 from helpers.types import TREE_TILES, HATCHET, LOGS, DAGGER, TINKER_TOOL
 from helpers.skills import arms_lore
 from helpers.craft import tinker_item
@@ -101,6 +101,7 @@ def unload_to_boat(boat: dict) -> bool:
         stack_on_ground(LOGS, GetColor(FindItem()))
 
     hungry(1, Ground())
+    statistics_from_container(LOGS, Ground())
     log("Unloaded all logs to the boat")
 
     if not restock(TINKER_TOOL):
