@@ -75,10 +75,10 @@ def handle_overweight(boat: dict) -> bool:
     if not overweight():
         return True
 
-    while overweight():
-        log(f"Dropping excessive ore: {Weight()}/{get_max_weight()}")
-        FindTypeEx(ORE, 0x07DF, Backpack())
-        drop_here(FindItem(), quantity=10)
+    # while overweight():
+    #     log(f"Dropping excessive ore: {Weight()}/{get_max_weight()}")
+    #     FindTypeEx(ORE, 0x07DF, Backpack())
+    #     drop_here(FindItem(), quantity=10)
 
     log("Weight limit reached, heading to the boat")
     if not move(boat["outside"][0], boat["outside"][1], 0):
