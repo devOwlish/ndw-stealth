@@ -21,7 +21,7 @@ def get_craft_item() -> dict:
     rules = [
         (40, {"item": 0x0F64, "color": 0x0000, "name": "Torch"}),
         (52, {"item": 0x13B3, "color": 0x0000, "name": "Club"}),
-        (65, {"item": 0x1B7A, "color": 0x0000, "name": "Wooden Shield"}),
+        (60, {"item": 0x1B7A, "color": 0x0000, "name": "Wooden Shield"}),
         (78, {"item": 0x0E8A, "color": 0x0000, "name": "Quarter Staff"}),
         (100, {"item": 0x0E81, "color": 0x0000, "name": "Shepherd's Crook"}),
     ]
