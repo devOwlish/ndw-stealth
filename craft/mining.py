@@ -21,7 +21,7 @@ from datetime import timedelta
 
 IGNORE_ORE_COLORS = [
     COPPER,
-    0x0000,
+    # 0x0000,
     0x05D7  # Gem
 ]
 
