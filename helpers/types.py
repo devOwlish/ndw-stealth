@@ -13,6 +13,7 @@ SPINNING_WHEEL: int = 0x1019
 SPELLBOOK: int = 0x0EFA
 # Resources
 LOGS: int = 0x1BDD
+BOARDS: int = 0x1BD7
 ORE: int = 0x19B9
 KINDLING: int = 0x0DE1
 COOKED_STEAK: int = 0x097B

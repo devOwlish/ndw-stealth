@@ -4,19 +4,40 @@ from helpers.general import (
     cancel_targets,
     hungry,
 )
-from helpers.types import LOGS
+from helpers.types import LOGS, BOARDS
 from helpers.craft import craft_item
 from datetime import datetime as dt
 
 TRASH: int = 0x674B56EC
-TOOL: int = 0x10E5
-TO_CRAFT: int = 0x0E81
+TOOL: int = 0x1028
+RESOURCE: int = BOARDS
 
-# 0x0F64 -> Torch 20 - 40
-# 0x13B3 -> Club 40 - 52
-# 0x1B7A -> Wooden Shield 52 - 65
-# 0x0E8A -> Quarter Staff 65 - 78
-# 0x0E81 -> Shephed's Crook 78 - ...
+
+def get_craft_item() -> dict:
+    skill = GetSkillCurrentValue("Carpentry")
+    item = {}
+
+    log(f"Current Carpentry skill: {skill}")
+    rules = [
+        (40, {"item": 0x0F64, "color": 0x0000, "name": "Torch"}),
+        (52, {"item": 0x13B3, "color": 0x0000, "name": "Club"}),
+        (65, {"item": 0x1B7A, "color": 0x0000, "name": "Wooden Shield"}),
+        (78, {"item": 0x0E8A, "color": 0x0000, "name": "Quarter Staff"}),
+        (100, {"item": 0x0E81, "color": 0x0000, "name": "Shepherd's Crook"}),
+    ]
+
+    for upper, result in rules:
+        if skill < upper:
+            item = result
+            break
+
+    if not item:
+        log("Skill limit reached")
+        exit(1)
+
+    log(f"Crafting: {item['name']}, color: {hex(item['color'])}")
+
+    return item
 
 
 def item_report():
@@ -25,20 +46,21 @@ def item_report():
 
 
 if __name__ == "__main__":
-    log(f"Crafting {hex(TO_CRAFT)}")
+    target = get_craft_item()
+
     while not Dead():
-        if not FindType(LOGS, Ground()):
-            log("No more logs left")
+        if not FindType(RESOURCE, Ground()):
+            log("No more resources left")
             exit(1)
 
         now = dt.now()
         cancel_targets()
-        craft_item(TOOL, TO_CRAFT, LOGS, 0x0000)
+        craft_item(TOOL, target["item"], RESOURCE, target["color"])
 
-        if FindType(TO_CRAFT, Backpack()) and FindCount() >= 10:
+        if FindType(target["item"], Backpack()) and FindCount() >= 10:
             hungry(1, Ground())
             item_report()
-            while FindType(TO_CRAFT, Backpack()):
+            while FindType(target["item"], Backpack()):
                 MoveItem(FindItem(), -1, TRASH, 0, 0, 0)
                 Wait(100)
 
