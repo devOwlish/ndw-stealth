@@ -156,10 +156,10 @@ def run(config: dict) -> None:
 
 
 if __name__ == "__main__":
-    log(
-        t=GetLandTilesArray(GetX(Self()), GetY(Self()), GetX(
-            Self())+1, GetY(Self())+1, WorldNum(), [23])
+    t = GetLandTilesArray(GetX(Self()), GetY(Self()), GetX(
+        Self())+1, GetY(Self())+1, WorldNum(), [23])
 
+    log(
         log(f"Tiles: {t}")
     )
     exit(1)
