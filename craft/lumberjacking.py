@@ -14,7 +14,7 @@ from helpers.items import ensure_equipped, stack_on_ground, drop_here
 from helpers.types import TREE_TILES, HATCHET, LOGS, DAGGER, TINKER_TOOL
 from helpers.skills import arms_lore
 from helpers.boat import enter_boat, exit_boat
-from datetime import datetime as dt
+from datetime import timedelta
 
 TOOLS_TO_KEEP = 3
 
@@ -111,6 +111,7 @@ def unload_to_boat(boat: dict) -> bool:
 
 
 def run(config: dict) -> None:
+    lore_time = GetNow()
     for point in config["points"]:
         if not move(*point):
             log(f"Failed to reach point {point}")
@@ -127,7 +128,9 @@ def run(config: dict) -> None:
                 log("Failed to handle overweight situation")
                 exit(1)
 
-            arms_lore(DAGGER)
+            if GetNow() - lore_time > timedelta(seconds=10):
+                lore_time = GetNow()
+                arms_lore(DAGGER, 1000)
 
             if not move(tile[1], tile[2]):
                 log(f"Failed to reach tile {tile}, moving to next one")
