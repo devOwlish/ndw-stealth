@@ -19,7 +19,6 @@ def get_craft_item() -> dict:
         (60, {"item": 0x1F7B, "color": 0x0000, "name": "Doublet"}),
         (70, {"item": 0x1F01, "color": 0x0000, "name": "Plain Dress"}),
         (80, {"item": 0x1FFD, "color": 0x0000, "name": "Surcoat"}),
-        (90, {"item": 0x1EFF, "color": 0x0000, "name": "Fancy Dress"}),
         (110, {"item": 0x1EFF, "color": 0x0000, "name": "Fancy Dress"}),
     ]
 

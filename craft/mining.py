@@ -13,11 +13,17 @@ from helpers.general import (
 from helpers.gathering import find_tiles
 from helpers.items import ensure_equipped, stack_on_ground, drop_here, statistics_from_container
 from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, TINKER_TOOL
+from helpers.colors import COPPER
 from helpers.skills import arms_lore
 from helpers.craft import tinker_item
 from helpers.boat import enter_boat, exit_boat
 from datetime import timedelta
 
+IGNORE_ORE_COLORS = [
+    COPPER,
+    0x0000,
+    0x05D7  # Gem
+]
 
 NEXT_TILE_MESSAGES = [
     "too far",
@@ -170,15 +176,15 @@ def grab_ore():
             log("Overweight, cannot grab more ore")
             return
 
-        if GetColor(item) == 0x05D7:
-            log("Found ore of unexpected color, skipping")
+        if GetColor(item) in IGNORE_ORE_COLORS:
+            log(f"Ignoring {GetTooltip(item)} with color {hex(GetColor(item))}")
             Ignore(item)
             continue
 
         if IsObjectExists(item):
             Grab(item, 10)
             Wait(100)
-            log("Grabbed ore from ground")
+            log(f"Grabbed {GetTooltip(item)} from ground")
 
 
 if __name__ == "__main__":
