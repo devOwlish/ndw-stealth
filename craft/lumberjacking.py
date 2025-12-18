@@ -36,7 +36,7 @@ WEIGHT_MARGIN = 20
 def harvest(tile: tuple[int, int, int, int]) -> bool:
     log(f"Harvesting tile at {tile}")
 
-    started = dt.now()
+    started = GetNow()
     cancel_targets()
 
     UseObject(ObjAtLayer(LhandLayer()))
