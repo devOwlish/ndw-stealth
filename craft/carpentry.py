@@ -41,7 +41,7 @@ def get_craft_item() -> dict:
 
 
 def item_report():
-    if FindType(LOGS, Ground()):
+    if FindType(RESOURCE, Ground()):
         log(f"{GetTooltip(FindItem())} left on the ground")
 
 
