@@ -45,7 +45,8 @@ if __name__ == "__main__":
             hungry(1, Ground())
             while Mana() < MaxMana():
                 UseSkill("Meditation")
-                Wait(delay_ms=10000)
+                # Wait(delay_ms=10000)
+                Wait(2000)
 
         started = GetNow()
         UseSkill("Inscription")
