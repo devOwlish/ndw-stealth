@@ -9,13 +9,32 @@ from helpers.craft import craft_item
 from helpers.items import stack_on_ground
 from datetime import datetime as dt
 
-TRASH: int = 0x674B56EC
-TO_CRAFT: int = 0x1EFF
 
-# 0x1F7B -> Doublet 50 - 60
-# 0x1F01 -> Plain Dress 60 - 70
-# 0x1FFD -> Surcoat 70 - 80
-# 0x1EFF -> Fancy Dress 80 - ...
+def get_craft_item() -> dict:
+    skill = GetSkillCurrentValue("Tailoring")
+    item = {}
+
+    log(f"Current Tailoring skill: {skill}")
+    rules = [
+        (60, {"item": 0x1F7B, "color": 0x0000, "name": "Doublet"}),
+        (70, {"item": 0x1F01, "color": 0x0000, "name": "Plain Dress"}),
+        (80, {"item": 0x1FFD, "color": 0x0000, "name": "Surcoat"}),
+        (90, {"item": 0x1EFF, "color": 0x0000, "name": "Fancy Dress"}),
+        (110, {"item": 0x1EFF, "color": 0x0000, "name": "Fancy Dress"}),
+    ]
+
+    for upper, result in rules:
+        if skill < upper:
+            item = result
+            break
+
+    if not item:
+        log("Skill limit reached")
+        exit(1)
+
+    log(f"Crafting: {item['name']}, color: {hex(item['color'])}")
+
+    return item
 
 
 def item_report():
@@ -24,24 +43,25 @@ def item_report():
 
 
 if __name__ == "__main__":
-    log(f"Crafting {hex(TO_CRAFT)}")
+    target = get_craft_item()
     while not Dead():
         if not FindType(CLOTH, Ground()):
             log("No more cloth left")
             exit(1)
 
         cancel_targets()
-        craft_item(SEWING_KIT, TO_CRAFT, CLOTH, 0x0000)
+        craft_item(SEWING_KIT, target["item"], CLOTH, 0x0000)
 
-        if FindType(TO_CRAFT, Backpack()) and FindCount() >= 30:
+        if FindType(target["item"], Backpack()) and FindCount() >= 30:
             hungry(1, Ground())
 
-            while FindType(TO_CRAFT, Backpack()):
+            while FindType(target["item"], Backpack()):
                 WaitTargetObject(FindItem())
                 UseType(SCISSORS, 0xFFFF)
                 Wait(500)
 
             stack_on_ground(CLOTH, 0x0000)
+            target = get_craft_item()
             item_report()
 
         Wait(100)
