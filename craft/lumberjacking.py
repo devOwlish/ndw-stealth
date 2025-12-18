@@ -37,7 +37,7 @@ def get_max_weight() -> int:
     if MaxWeight() > 400:
         return 400
 
-    return MaxWeight()
+    return MaxWeight()-WEIGHT_MARGIN
 
 
 def harvest(tile: tuple[int, int, int, int]) -> bool:
@@ -56,7 +56,7 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
 
 
 def handle_overweight(boat: dict) -> bool:
-    threshold = Weight() >= get_max_weight() - WEIGHT_MARGIN
+    threshold = get_max_weight()
 
     if Weight() < threshold:
         return True
