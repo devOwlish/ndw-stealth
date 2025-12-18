@@ -33,6 +33,13 @@ JOURNAL_TIMEOUT_MS = 10 * 60 * 1000
 WEIGHT_MARGIN = 20
 
 
+def get_max_weight() -> int:
+    if MaxWeight() > 400:
+        return 400
+
+    return MaxWeight()
+
+
 def harvest(tile: tuple[int, int, int, int]) -> bool:
     log(f"Harvesting tile at {tile}")
 
@@ -49,7 +56,7 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
 
 
 def handle_overweight(boat: dict) -> bool:
-    threshold = MaxWeight() - WEIGHT_MARGIN
+    threshold = Weight() >= get_max_weight() - WEIGHT_MARGIN
 
     if Weight() < threshold:
         return True
