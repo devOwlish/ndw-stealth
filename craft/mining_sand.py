@@ -24,6 +24,7 @@ NEXT_TILE_MESSAGES = [
     "reach that",
     "does not seem to exist",
     "not enough",
+    "you fail to find",
     "no sand",
     "must wait",
     "together",

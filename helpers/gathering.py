@@ -22,5 +22,4 @@ def find_tiles(tiles: list[int], radius: int) -> set[int, int, int, int]:
             tiles_coordinates.append([land_tile.tile,
                                       land_tile.x, land_tile.y, land_tile.z])
     log(f"Found {str(len(tiles_coordinates))} tiles")
-    log(f"Tiles: {tiles_coordinates}")
     return tiles_coordinates
