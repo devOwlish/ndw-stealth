@@ -28,7 +28,7 @@ NEXT_TILE_MESSAGES = [
     "cannot be used",
     "broke"
 ]
-
+#
 JOURNAL_TIMEOUT_MS = 10 * 60 * 1000
 WEIGHT_MARGIN = 40
 
