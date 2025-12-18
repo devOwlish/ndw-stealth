@@ -182,9 +182,9 @@ def grab_ore():
             continue
 
         if IsObjectExists(item):
+            log(f"Grabbing {GetTooltip(item)} from ground")
             Grab(item, 10)
             Wait(100)
-            log(f"Grabbed {GetTooltip(item)} from ground")
 
 
 if __name__ == "__main__":
