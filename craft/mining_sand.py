@@ -160,7 +160,7 @@ if __name__ == "__main__":
         Self())+1, GetY(Self())+1, WorldNum(), [23])
 
     log(
-        log(f"Tiles: {t}")
+        log(f"Tiles: {[*t]}")
     )
     exit(1)
     init()
