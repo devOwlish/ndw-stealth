@@ -40,4 +40,4 @@ if __name__ == "__main__":
         ensure_tools()
 
         for _ in range(10):
-            craft_item(TINKER_TOOL, CRAFTED_ITEM, INGOT, COPPER)
+            craft_item(TINKER_TOOL, CRAFTED_ITEM, MATERIAL, MATERIAL_COLOR)
