@@ -10,7 +10,10 @@ from helpers.general import (
 from helpers.types import BANDAGE, ORE
 from datetime import datetime, timedelta
 
-POINT = [2567, 484]
+# Mine
+# POINT = [2567, 484]
+# Brigands
+POINT = [2517, 590]
 
 
 def heal():
