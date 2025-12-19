@@ -8,7 +8,7 @@ from helpers.types import LOGS, INGOT, TINKER_TOOL, LOCKPICK, BLANK_SCROLL, GLAS
 from helpers.colors import COPPER
 from helpers.general import hungry
 from helpers.items import stack_on_ground
-from helpers.craft import tinker_item_color
+from helpers.craft import craft_item
 
 MATERIAL = GLASS
 MATERIAL_COLOR = 0x0973
@@ -19,7 +19,7 @@ TRASH_CAN = 0x670426FD
 
 def ensure_tools():
     while Count(TINKER_TOOL) < 3:
-        tinker_item_color(TINKER_TOOL, INGOT, COPPER)
+        craft_item(TINKER_TOOL, TINKER_TOOL, INGOT, COPPER)
 
 
 if __name__ == "__main__":
@@ -29,9 +29,9 @@ if __name__ == "__main__":
             exit(1)
         log(f"Material left: {FindFullQuantity()}")
 
-        while FindTypeEx(CRAFTED_ITEM, MATERIAL_COLOR, Backpack()):
+        while FindType(CRAFTED_ITEM, Backpack()):
             if STACK:
-                stack_on_ground(CRAFTED_ITEM, MATERIAL_COLOR)
+                stack_on_ground(CRAFTED_ITEM, 0xFFFF)
             else:
                 MoveItem(FindItem(), 1, TRASH_CAN, 0, 0, 0)
                 Wait(100)
@@ -40,4 +40,4 @@ if __name__ == "__main__":
         ensure_tools()
 
         for _ in range(10):
-            tinker_item_color(CRAFTED_ITEM, MATERIAL, MATERIAL_COLOR)
+            craft_item(TINKER_TOOL, CRAFTED_ITEM, INGOT, COPPER)
