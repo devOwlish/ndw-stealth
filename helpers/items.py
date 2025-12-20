@@ -101,10 +101,7 @@ def ensure_item_from_ground(type: int, quantity: int = 1, threshold: int = 1) ->
 
     ground_resource = FindItem()
 
-    FindType(type, Backpack())
-    log(f"Found {FindCount()}/{threshold} of {GetTooltip(FindItem())} in backpack")
-
-    if not FindType(type, Backpack()) or FindCount() < threshold:
+    if not FindType(type, Backpack()) or FindFullQuantity() < threshold:
         log(f"{GetTooltip(ground_resource)} left on the ground")
         Grab(ground_resource, quantity)
         Wait(200)
