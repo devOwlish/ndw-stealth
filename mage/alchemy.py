@@ -26,7 +26,7 @@ if __name__ == "__main__":
         WaitTargetType(REAGENTS[0])
         WaitGump(0)
         UseType(HEATING_STANG, 0xFFFF)
-        Wait(1000)
+        Wait(delay_ms=5000)
 
         if FindType(TARGET_TYPE, Backpack()) and FindCount() > 20:
             stack_on_ground(TARGET_TYPE, 0xFFFF)
