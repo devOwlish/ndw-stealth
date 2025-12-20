@@ -89,6 +89,8 @@ def restock(type: int) -> bool:
 
 
 def unload_to_boat(boat: dict) -> bool:
+    SetFindDistance(3)
+
     if not move(boat["outside"][0], boat["outside"][1], 0):
         log("Failed to reach outside of the boat")
         return False
@@ -117,6 +119,13 @@ def unload_to_boat(boat: dict) -> bool:
         return False
 
     return True
+
+
+def check_hostiles() -> None:
+    SetFindDistance(15)
+    if FindNotoriety(0xFFFF, 6):
+        log(f"Found hostile target: {GetName(FindItem())}")
+        UOSay(".guards")
 
 
 def run(config: dict) -> None:
