@@ -14,7 +14,7 @@ EmptyBottleGrCnt = 10;  // emptyBtl grab
 UseKeg = false;          // false => bottles
 bottleless = $0F0E;      // potion type STR{0F09}, GP{0F0A} poison  GH{0F0C}
 Box = $6B29FB93;         // тут забей
-Trash = $0x6783DB49;    // тут надо задать ИД - куда будет дропать готовый кег
+Trash = $6783DB49;    // тут надо задать ИД - куда будет дропать готовый кег
 
 {----* End Setup *----}
 NameMenu = 'Make what?';
