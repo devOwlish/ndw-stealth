@@ -20,7 +20,6 @@ if __name__ == "__main__":
 
     while not Dead():
         CloseMenu()
-        CloseSimpleGump()
         if GetNow() - last_eat > timedelta(minutes=10):
             hungry(1, Ground())
             last_eat = GetNow()
