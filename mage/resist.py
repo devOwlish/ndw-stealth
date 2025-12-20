@@ -18,7 +18,7 @@ if __name__ == "__main__":
             hungry(1, Backpack())
             eat_timer = GetNow()
 
-        if GetNow() - spiritspeak_timer > timedelta(seconds=5):
+        if GetNow() - spiritspeak_timer > timedelta(seconds=10):
             UseSkill("Spirit Speak")
             spiritspeak_timer = GetNow()
 
