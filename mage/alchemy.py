@@ -25,12 +25,6 @@ if __name__ == "__main__":
             if not ensure_item_from_ground(reagent, 100):
                 exit(1)
 
-        if Mana() < 20:
-            hungry(1, Ground())
-            while Mana() < MaxMana():
-                UseSkill("Meditation")
-                Wait(delay_ms=10000)
-
         WaitTargetType(REAGENTS[0])
         WaitGump(0)
         UseType(HEATING_STANG, 0xFFFF)
