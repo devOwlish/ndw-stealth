@@ -66,7 +66,7 @@ def handle_overweight(boat: dict) -> bool:
     if Weight() < threshold:
         return True
 
-    if FindTypesArrayEx([LOGS], DROP, Backpack()):
+    if FindTypesArrayEx([LOGS], DROP, [Backpack()], False):
         log("Dropping unwanted items to reduce weight")
         DropHere(FindItem())
         Wait(1000)
