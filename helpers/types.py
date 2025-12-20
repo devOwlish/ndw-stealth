@@ -11,6 +11,7 @@ FORGE: int = 0x0FB1
 LOOM: int = 0x105F
 SPINNING_WHEEL: int = 0x1019
 SPELLBOOK: int = 0x0EFA
+HEATING_STANG: int = 0x1849
 # Resources
 LOGS: int = 0x1BDD
 BOARDS: int = 0x1BD7
@@ -38,6 +39,7 @@ SULFUROUS_ASH: int = 0x0F8C
 GARLIC: int = 0x0F84
 BLACK_PEARL: int = 0x0F7A
 BLOOD_MOSS: int = 0x0F7B
+NIGHTSHADE: int = 0x0F88
 # Mobiles
 SHEEP_UNCUT: int = 0x00CF
 # Tiles
