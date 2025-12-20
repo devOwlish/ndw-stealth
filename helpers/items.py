@@ -94,14 +94,14 @@ def statistics_from_container(type: int, container: int = 0) -> None:
             log(f"There's {GetTooltip(item)} in the container")
 
 
-def ensure_item_from_ground(type: int, quantity: int = 1) -> bool:
+def ensure_item_from_ground(type: int, quantity: int = 1, threshold: int = 1) -> bool:
     if not FindType(type, Ground()):
         log(f"No {hex(type)} on the ground")
         return False
 
     ground_resource = FindItem()
 
-    if not FindType(type, Backpack()):
+    if not FindType(type, Backpack()) or FindCount() < threshold:
         log(f"{GetTooltip(ground_resource)} left on the ground")
         Grab(ground_resource, quantity)
         Wait(200)
