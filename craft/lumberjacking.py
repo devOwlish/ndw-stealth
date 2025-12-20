@@ -70,6 +70,7 @@ def handle_overweight(boat: dict) -> bool:
         log("Dropping unwanted items to reduce weight")
         DropHere(FindItem())
         Wait(1000)
+
     # while Weight() >= threshold:
     #     log(f"Dropping excessive logs: {Weight()}/{MaxWeight()}")
     #     FindTypeEx(LOGS, 0x0000, Backpack())
