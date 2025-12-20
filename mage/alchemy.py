@@ -25,7 +25,7 @@ if __name__ == "__main__":
             last_eat = GetNow()
 
         for reagent in REAGENTS + [EMPTY_BOTTLE]:
-            if not ensure_item_from_ground(reagent, 100):
+            if not ensure_item_from_ground(reagent, 100, 100):
                 exit(1)
 
         WaitTargetType(REAGENTS[0])
