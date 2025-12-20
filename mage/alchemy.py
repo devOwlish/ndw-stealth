@@ -31,7 +31,7 @@ if __name__ == "__main__":
         WaitTargetType(REAGENTS[0])
         WaitGump(0)
         UseType(HEATING_STANG, 0xFFFF)
-        Wait(delay_ms=20000)
+        Wait(delay_ms=5000)
 
         while FindType(TARGET_TYPE, Backpack()):
             MoveItem(FindItem(), 1, TRASH_CAN, 0, 0, 0)
