@@ -6,7 +6,7 @@ from py_stealth import *
 from datetime import timedelta
 
 TARGET_TYPE: int = 0x0F0A
-TARGET_NAME: str = "a poison potion"
+TARGET_NAME: str = "a greater poison potion"
 REAGENTS: list[int] = [NIGHTSHADE]
 TRASH_CAN: int = 0x6783DB49
 
