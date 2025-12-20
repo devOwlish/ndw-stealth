@@ -14,8 +14,8 @@ if __name__ == "__main__":
     CancelMenu()
     AutoMenu("Make what", TARGET_NAME)
     init()
+    last_eat = GetNow()
 
-    last_eat = datetime.now()
     while not Dead():
         if GetNow() - last_eat > timedelta(minutes=10):
             hungry(1, Ground())
