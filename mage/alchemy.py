@@ -4,9 +4,10 @@ from helpers.general import log
 from helpers.types import NIGHTSHADE, EMPTY_BOTTLE, HEATING_STANG
 from py_stealth import *
 
-TARGET_TYPE = 0x0F0A
-TARGET_NAME = "a poison potion"
-REAGENTS = [NIGHTSHADE]
+TARGET_TYPE: int = 0x0F0A
+TARGET_NAME: str = "a poison potion"
+REAGENTS: list[int] = [NIGHTSHADE]
+TRASH_CAN: int = 0x6783DB49
 
 if __name__ == "__main__":
     CancelMenu()
@@ -28,5 +29,6 @@ if __name__ == "__main__":
         UseType(HEATING_STANG, 0xFFFF)
         Wait(delay_ms=5000)
 
-        if FindType(TARGET_TYPE, Backpack()) and FindCount() > 20:
-            stack_on_ground(TARGET_TYPE, 0xFFFF)
+        while FindType(TARGET_TYPE, Backpack()):
+            MoveItem(FindItem(), 1, TRASH_CAN, 0, 0, 0)
+            Wait(100)
