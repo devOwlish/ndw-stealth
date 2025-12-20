@@ -3,6 +3,7 @@ from helpers.items import ensure_item_from_ground, stack_on_ground
 from helpers.general import log
 from helpers.types import NIGHTSHADE, EMPTY_BOTTLE, HEATING_STANG
 from py_stealth import *
+from datetime import timedelta
 
 TARGET_TYPE: int = 0x0F0A
 TARGET_NAME: str = "a poison potion"
@@ -13,7 +14,13 @@ if __name__ == "__main__":
     CancelMenu()
     AutoMenu("Make what", TARGET_NAME)
     init()
+
+    last_eat = datetime.now()
     while not Dead():
+        if GetNow() - last_eat > timedelta(minutes=10):
+            hungry(1, Ground())
+            last_eat = GetNow()
+
         for reagent in REAGENTS + [EMPTY_BOTTLE]:
             if not ensure_item_from_ground(reagent, 100):
                 exit(1)
