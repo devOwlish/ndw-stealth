@@ -19,6 +19,10 @@ from datetime import timedelta
 
 TOOLS_TO_KEEP = 3
 
+DROP = [
+    0x0000
+]
+
 NEXT_TILE_MESSAGES = [
     "too far",
     "You stop",
@@ -62,10 +66,14 @@ def handle_overweight(boat: dict) -> bool:
     if Weight() < threshold:
         return True
 
-    while Weight() >= threshold:
-        log(f"Dropping excessive logs: {Weight()}/{MaxWeight()}")
-        FindTypeEx(LOGS, 0x0000, Backpack())
-        drop_here(FindItem(), quantity=10)
+    if FindTypesArrayEx([LOGS], DROP, Backpack()):
+        log("Dropping unwanted items to reduce weight")
+        DropHere(FindItem())
+        Wait(1000)
+    # while Weight() >= threshold:
+    #     log(f"Dropping excessive logs: {Weight()}/{MaxWeight()}")
+    #     FindTypeEx(LOGS, 0x0000, Backpack())
+    #     drop_here(FindItem(), quantity=10)
 
     log("Weight limit reached, heading to the boat")
     if not move(boat["outside"][0], boat["outside"][1], 0):
