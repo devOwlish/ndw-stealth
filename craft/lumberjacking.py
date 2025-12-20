@@ -45,6 +45,13 @@ def get_max_weight() -> int:
     return MaxWeight()
 
 
+def drop_logs() -> None:
+    if FindTypesArrayEx([LOGS], DROP, [Backpack()], False):
+        log("Dropping unwanted items to reduce weight")
+        DropHere(FindItem())
+        Wait(1000)
+
+
 def harvest(tile: tuple[int, int, int, int]) -> bool:
     log(f"Harvesting tile at {tile}")
 
@@ -65,11 +72,6 @@ def handle_overweight(boat: dict) -> bool:
 
     if Weight() < threshold:
         return True
-
-    if FindTypesArrayEx([LOGS], DROP, [Backpack()], False):
-        log("Dropping unwanted items to reduce weight")
-        DropHere(FindItem())
-        Wait(1000)
 
     # while Weight() >= threshold:
     #     log(f"Dropping excessive logs: {Weight()}/{MaxWeight()}")
@@ -99,6 +101,7 @@ def restock(type: int) -> bool:
 
 def unload_to_boat(boat: dict) -> bool:
     SetFindDistance(3)
+    drop_logs()
 
     if not move(boat["outside"][0], boat["outside"][1], 0):
         log("Failed to reach outside of the boat")
