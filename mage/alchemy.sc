@@ -7,7 +7,7 @@ counter : Integer;
 Const
 {---* Script Setup *---}
 
-NeedName = 'a deadly poison potion'; // тут указываем шо варим
+NeedName = 'a greater poison potion'; // тут указываем шо варим
 GrabCnt = 200; // кол-вл регов сколько грабать для варки
 //GrabCnt2 = 450;
 EmptyBottleGrCnt = 10;  // emptyBtl grab
