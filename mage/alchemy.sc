@@ -207,7 +207,6 @@ needreg[4] := DBones;
 end else begin
 AddToSystemJournal('Check configurations');
 wait(1000);
-FullDisconnect;
 end;
 end;
 end;
@@ -239,7 +238,6 @@ if flaconCnt > 0 then begin
 AddToSystemJournal('Found flacons: '+IntToStr(flaconCnt));
 end else begin
 AddToSystemJournal('Cant find clacons!');
-FullDisconnect;
 end;
 
 While (not Dead) do begin
@@ -273,7 +271,6 @@ if FindCount > 0 then begin
 HeatStand := finditem;
 end else begin
 AddToSystemJournal('Need more kepocinok');
-FullDisconnect;
 end;
 end;
 wait(500);
