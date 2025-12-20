@@ -101,7 +101,6 @@ def restock(type: int) -> bool:
 
 def unload_to_boat(boat: dict) -> bool:
     SetFindDistance(3)
-    drop_logs()
 
     if not move(boat["outside"][0], boat["outside"][1], 0):
         log("Failed to reach outside of the boat")
@@ -149,6 +148,7 @@ def run(config: dict) -> None:
 
         for tile in find_tiles(TREE_TILES, 20):
             handle_death()
+            drop_logs()
 
             if not ensure_equipped(HATCHET):
                 log("No hatchet to continue lumberjacking")
