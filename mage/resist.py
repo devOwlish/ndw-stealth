@@ -14,6 +14,7 @@ if __name__ == "__main__":
     eat_timer = GetNow()
     spiritspeak_timer = GetNow()
     while not Dead():
+        check_hp()
         if GetNow() - eat_timer > timedelta(minutes=10):
             hungry(1, Backpack())
             eat_timer = GetNow()
