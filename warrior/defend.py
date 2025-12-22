@@ -11,9 +11,9 @@ from helpers.types import BANDAGE, ORE
 from datetime import datetime, timedelta
 
 # Mine
-# POINT = [2567, 484]
+POINT = [2567, 484]
 # Brigands
-POINT = [2517, 590]
+# POINT = [2517, 590]
 
 
 def heal():
@@ -32,6 +32,7 @@ if __name__ == "__main__":
     init()
     SetFindDistance(20)
     last_eat = datetime.now()
+    move(*POINT, 0)
     hungry(1, Backpack())
     while not Dead():
         if datetime.now() - last_eat > timedelta(minutes=10):
@@ -49,19 +50,4 @@ if __name__ == "__main__":
             log(f"Hostile target down")
             Wait(1000)
 
-            # if FindType(0x2006, Ground()):
-            #     corpse = FindItem()
-            #     log("Found a corpse, looting")
-            #     UseObject(corpse)
-            #     Wait(GLOBAL_DELAY)
-            #     if FindType(ORE, corpse):
-            #         if GetColor(FindItem()) == 0x05D7:
-            #             log("Found ore of unexpected color in corpse, skipping")
-            #             Ignore(FindItem())
-
-            #         for item in GetFoundList():
-            #             Grab(item, 100)
-            #             Wait(GLOBAL_DELAY)
-            #     Ignore(corpse)
-            #     log("Finished looting corpse")
             move(*POINT, 0)
