@@ -19,7 +19,7 @@ if __name__ == "__main__":
     attack_timer = GetNow()
     while not Dead():
         check_hp()
-        if GetNow() - attack_timer > timedelta(seconds=5):
+        if GetNow() - attack_timer > timedelta(minutes=2):
             if FindType(PLAGUE_BEAST, Ground()):
                 for target in GetFoundList():
                     log(f"Attacking plague beast: {GetName(target)}")
