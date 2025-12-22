@@ -20,7 +20,7 @@ if __name__ == "__main__":
     SetFindDistance(20)
     while not Dead():
         check_hp()
-        if GetNow() - attack_timer > timedelta(minutes=2):
+        if GetNow() - attack_timer > timedelta(minutes=1):
             FindType(PLAGUE_BEAST, Ground())
             log(f"Found {len(GetFoundList())} plague beasts")
             for target in GetFoundList():
