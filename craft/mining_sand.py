@@ -86,7 +86,7 @@ def unload_to_boat(boat: dict) -> bool:
         log("Failed to enter the boat")
         return False
 
-    while FindType(SAND):
+    if FindType(SAND):
         stack_on_ground(SAND, GetColor(FindItem()))
     if FindType(SULPHUR):
         stack_on_ground(SULPHUR, GetColor(FindItem()))

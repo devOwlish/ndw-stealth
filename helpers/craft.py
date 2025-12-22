@@ -7,6 +7,7 @@ from py_stealth import (
     WaitJournalLine,
     FindItem,
     Self,
+    Count,
     Wait
 )
 
@@ -14,6 +15,13 @@ from .general import log, GLOBAL_DELAY
 from .gumps import wait_for_gump
 from .types import INGOT, TINKER_TOOL
 from .colors import COPPER
+
+
+def ensure_tools(tool: int) -> None:
+    while Count(TINKER_TOOL) < 3:
+        tinker_item(TINKER_TOOL)
+    while Count(tool) < 3:
+        tinker_item(tool)
 
 
 def tinker_item(gump_button: int) -> bool:
