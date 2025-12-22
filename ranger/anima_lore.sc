@@ -6,7 +6,7 @@ enemy : Cardinal;
 {$Include 'all.inc'}
 
 Begin
-Enemy := $0082A1CC; {Animal ID}
+Enemy := $00836D02; {Animal ID}
 SetARStatus(true);
 Finddistance := 2;
 hungry(1,backpack);
