@@ -17,6 +17,7 @@ if __name__ == "__main__":
     eat_timer = GetNow()
     spiritspeak_timer = GetNow()
     attack_timer = GetNow()
+    SetFindDistance(10)
     while not Dead():
         check_hp()
         if GetNow() - attack_timer > timedelta(minutes=2):
