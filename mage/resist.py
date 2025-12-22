@@ -24,7 +24,6 @@ if __name__ == "__main__":
             FindType(PLAGUE_BEAST, Ground())
             log(f"Found {len(GetFoundList())} plague beasts")
             for target in GetFoundList():
-                log(f"Attacking plague beast: {GetName(target)}")
                 Attack(target)
                 Wait(100)
             attack_timer = GetNow()
