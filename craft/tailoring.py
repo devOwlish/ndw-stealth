@@ -43,6 +43,7 @@ def item_report():
 
 if __name__ == "__main__":
     target = get_craft_item()
+    SetFindDistance(2)
     while not Dead():
         if not FindType(CLOTH, Ground()):
             log("No more cloth left")
