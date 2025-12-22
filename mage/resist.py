@@ -1,6 +1,9 @@
-from helpers.general import hungry, init
+from helpers.general import hungry, init, log
 from datetime import timedelta
 from py_stealth import *
+
+
+PLAGUE_BEAST: int = 0x0307
 
 
 def check_hp():
@@ -13,8 +16,17 @@ if __name__ == "__main__":
     init()
     eat_timer = GetNow()
     spiritspeak_timer = GetNow()
+    attack_timer = GetNow()
     while not Dead():
         check_hp()
+        if GetNow() - attack_timer > timedelta(seconds=5):
+            if FindType(PLAGUE_BEAST, Ground()):
+                for target in GetFoundList():
+                    log(f"Attacking plague beast: {GetName(target)}")
+                    Attack(target)
+                    Wait(100)
+                attack_timer = GetNow()
+
         if GetNow() - eat_timer > timedelta(minutes=10):
             hungry(1, Backpack())
             eat_timer = GetNow()
