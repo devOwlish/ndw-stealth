@@ -17,16 +17,17 @@ if __name__ == "__main__":
     eat_timer = GetNow()
     spiritspeak_timer = GetNow()
     attack_timer = GetNow()
-    SetFindDistance(10)
+    SetFindDistance(20)
     while not Dead():
         check_hp()
         if GetNow() - attack_timer > timedelta(minutes=2):
-            if FindType(PLAGUE_BEAST, Ground()):
-                for target in GetFoundList():
-                    log(f"Attacking plague beast: {GetName(target)}")
-                    Attack(target)
-                    Wait(100)
-                attack_timer = GetNow()
+            FindType(PLAGUE_BEAST, Ground())
+            log(f"Found {len(GetFoundList())} plague beasts")
+            for target in GetFoundList():
+                log(f"Attacking plague beast: {GetName(target)}")
+                Attack(target)
+                Wait(100)
+            attack_timer = GetNow()
 
         if GetNow() - eat_timer > timedelta(minutes=10):
             hungry(1, Backpack())
