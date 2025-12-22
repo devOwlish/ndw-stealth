@@ -5,7 +5,7 @@ from helpers.general import (
     hungry,
 )
 from helpers.types import SEWING_KIT, CLOTH, SCISSORS
-from helpers.craft import craft_item
+from helpers.craft import craft_item, ensure_tools
 from helpers.items import stack_on_ground
 from datetime import datetime as dt
 
@@ -41,19 +41,15 @@ def item_report():
         log(f"{GetTooltip(FindItem())} left on the ground")
 
 
-def check_tools():
-    for tool in [SEWING_KIT, SCISSORS]:
-        if not FindType(tool, Backpack()):
-            log(f"No {hex(tool)} in backpack to craft")
-            exit(1)
-
-
 if __name__ == "__main__":
     target = get_craft_item()
     while not Dead():
         if not FindType(CLOTH, Ground()):
             log("No more cloth left")
             exit(1)
+
+        for tool in [SEWING_KIT, SCISSORS]:
+            ensure_tools(tool)
 
         cancel_targets()
         craft_item(SEWING_KIT, target["item"], CLOTH, 0x0000)
