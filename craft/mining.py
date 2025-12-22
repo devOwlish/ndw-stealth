@@ -20,7 +20,7 @@ from helpers.boat import enter_boat, exit_boat
 from datetime import timedelta
 
 IGNORE_ORE_COLORS = [
-    COPPER,
+    # COPPER,
     # 0x0000,
     # 0x05D7  # Gem
 ]
@@ -75,10 +75,11 @@ def handle_overweight(boat: dict) -> bool:
     if not overweight():
         return True
 
-    # while overweight():
-    #     log(f"Dropping excessive ore: {Weight()}/{get_max_weight()}")
-    #     FindTypeEx(ORE, 0x07DF, Backpack())
-    #     drop_here(FindItem(), quantity=10)
+    if COPPER not in IGNORE_ORE_COLORS:
+        while overweight():
+            log(f"Dropping excessive ore: {Weight()}/{get_max_weight()}")
+            FindTypeEx(ORE, 0x07DF, Backpack())
+            drop_here(FindItem(), quantity=10)
 
     log("Weight limit reached, heading to the boat")
     if not move(boat["outside"][0], boat["outside"][1], 0):
