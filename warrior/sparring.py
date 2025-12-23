@@ -18,6 +18,7 @@ def verify_requirements(chest, weapon, shield: int) -> bool:
         log("No chest found to get items from")
         return False
 
+    log("Check found")
     UseObject(chest)
     Wait(500)
 
@@ -25,11 +26,13 @@ def verify_requirements(chest, weapon, shield: int) -> bool:
         log("No bandages found on the ground")
         return False
 
+    log(f"Bandages found: {FindFullQuantity()}")
+
     for item in [weapon, shield]:
         if not FindType(item, chest):
             log(f"No {hex(item)} found in the chest")
             return False
-
+        log(f"{FindCount()} {GetTooltip(FindItem())} found in the chest")
     return True
 
 
