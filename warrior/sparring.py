@@ -12,6 +12,10 @@ from helpers.items import ensure_equipped, ensure_item_from_ground
 from helpers.types import BANDAGE
 from datetime import datetime, timedelta
 
+CHEST = 0x13BF
+LEGGINGS = 0x13BE
+HELMET = 0x13BB
+
 
 def ensure_item_from_chest(item, chest: int) -> bool:
     if not FindType(item, Backpack()):
@@ -45,10 +49,11 @@ if __name__ == "__main__":
     init()
     config = get_character_config()
 
-    if not IsObjectExists(config["chest"]):
-        log("No chest found")
-        move(*config["escape_point"], 0)
-        exit(1)
+    for chest in [config["armor_chest"], config["weapon_chest"]]:
+        if not IsObjectExists(chest):
+            log("No chest found")
+            move(*config["escape_point"], 0)
+            exit(1)
 
     last_eat = datetime.now()
     move(*config["starting_point"], 0)
@@ -60,12 +65,20 @@ if __name__ == "__main__":
 
         ensure_item_from_ground(BANDAGE, 100)
         for item in [config["weapon"], config["shield"]]:
-            ensure_item_from_chest(item, config["chest"])
+            ensure_item_from_chest(item, config["weapon_chest"])
 
+        for item in [HELMET, CHEST, LEGGINGS]:
+            ensure_item_from_chest(item, config["armor_chest"])
+
+        ensure_equipped(HELMET, HatLayer())
+        ensure_equipped(CHEST, TorsoLayer())
+        ensure_equipped(LEGGINGS, LegsLayer())
         ensure_equipped(config["weapon"], RhandLayer())
         ensure_equipped(config["shield"], LhandLayer())
 
-        Attack(config["target"])
+        if IsObjectExists(config["target"]):
+            Attack(config["target"])
+
         current_hp = GetHP(Self())
         max_hp = GetMaxHP(Self())
 
