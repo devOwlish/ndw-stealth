@@ -65,15 +65,22 @@ if __name__ == "__main__":
         ensure_equipped(config["weapon"], RhandLayer())
         ensure_equipped(config["shield"], LhandLayer())
 
+        Attack(config["target"])
         current_hp = GetHP(Self())
         max_hp = GetMaxHP(Self())
 
-        log(f"Current HP: {current_hp}/{max_hp}")
-
         if current_hp < max_hp/100 * 30:
-            log("HP below 30%")
+            log(f"HP below 30% ({current_hp}/{max_hp}), retreating to heal")
             move(*config["escape_point"], 0)
             heal()
             move(*config["starting_point"], 0)
         elif current_hp < max_hp:
             heal()
+
+        Wait(500)
+
+    while Dead():
+        log("You are dead, waiting to respawn")
+        WaitGump(1)
+        UOSay(".fogivethee")
+        Wait(5000)
