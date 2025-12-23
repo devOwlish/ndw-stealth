@@ -71,10 +71,8 @@ if __name__ == "__main__":
             ensure_item_from_chest(item, config["armor_chest"])
 
         ensure_equipped(HELMET, HatLayer())
-        log("Hat ok")
         ensure_equipped(CHEST, TorsoLayer())
-        log("Chest ok")
-        ensure_equipped(LEGGINGS, LegsLayer())
+        ensure_equipped(LEGGINGS, layer=PantsLayer())
         log("Leggings ok")
         ensure_equipped(config["weapon"], RhandLayer())
         ensure_equipped(config["shield"], LhandLayer())
