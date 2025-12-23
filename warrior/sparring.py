@@ -73,10 +73,8 @@ if __name__ == "__main__":
         ensure_equipped(HELMET, HatLayer())
         ensure_equipped(CHEST, TorsoLayer())
         ensure_equipped(LEGGINGS, layer=PantsLayer())
-        log("Leggings ok")
         ensure_equipped(config["weapon"], RhandLayer())
         ensure_equipped(config["shield"], LhandLayer())
-        log("Weapon and shield ok")
 
         if IsObjectExists(config["target"]):
             Attack(config["target"])
