@@ -34,7 +34,7 @@ def verify_requirements(chest, weapon, shield: int) -> bool:
 
 
 def ensure_item_from_chest(item, chest: int) -> bool:
-    if not FindType(item, Backpack()):
+    if not FindType(item, chest):
         log(f"There are {FindCount()} {GetTooltip(FindItem())} left")
         Grab(FindType(item, chest), 1)
         Wait(500)
@@ -56,6 +56,7 @@ if __name__ == "__main__":
     init()
     config = get_character_config()
     last_eat = datetime.now()
+    move(*config["start_point"], 0)
     while not Dead():
         if datetime.now() - last_eat > timedelta(minutes=10):
             hungry(1, Ground())
