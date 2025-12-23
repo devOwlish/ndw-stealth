@@ -7,6 +7,7 @@ from helpers.general import (
 from helpers.types import INGOT, SMITHS_HAMMER, FORGE
 from helpers.colors import COPPER
 from helpers.gumps import wait_for_gump
+from helpers.craft import ensure_tools
 from helpers.items import stack_on_ground, ensure_equipped
 from datetime import datetime as dt
 
@@ -64,6 +65,7 @@ def item_report(color: int):
 
 
 if __name__ == "__main__":
+    SetFindDistance(2)
     target = get_craft_item()
 
     if not FindType(FORGE, Ground()):
@@ -77,6 +79,7 @@ if __name__ == "__main__":
             log("No more ingots left")
             exit(1)
 
+        ensure_tools(SMITHS_HAMMER)
         ensure_equipped(SMITHS_HAMMER, RhandLayer())
         cancel_targets()
         craft_item(target["item"], INGOT, target["color"])
