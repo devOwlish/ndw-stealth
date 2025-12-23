@@ -41,7 +41,7 @@ def heal():
         WaitTargetSelf()
         UseType(BANDAGE, 0xFFFF)
         WaitJournalLine(
-            started, "You fail|could not|the poison|full|You have healed|cured", GLOBAL_DELAY)
+            started, "You fail|could not|the poison|full|You have healed|cured", 2 * GLOBAL_DELAY)
 
 
 if __name__ == "__main__":
