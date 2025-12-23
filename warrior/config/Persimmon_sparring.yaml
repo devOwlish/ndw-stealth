@@ -1,0 +1,10 @@
+# [x,y]
+starting_point: [2089, 1278]
+
+# [x,y]
+escape_point: [2088, 1278]
+
+weapon: 0x1440
+shield: 0x1B78
+chest: 0x674B1EE4
+target: 0x0081DD3E
