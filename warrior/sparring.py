@@ -56,7 +56,7 @@ if __name__ == "__main__":
     init()
     config = get_character_config()
     last_eat = datetime.now()
-    move(*config["start_point"], 0)
+    move(*config["starting_point"], 0)
     while not Dead():
         if datetime.now() - last_eat > timedelta(minutes=10):
             hungry(1, Ground())
