@@ -34,14 +34,14 @@ def ensure_item_from_chest(item, chest: int) -> bool:
 
 
 def heal():
-    while GetHP(Self()) < GetMaxHP(Self()):
+    if GetHP(Self()) < GetMaxHP(Self()):
         started = GetNow()
         cancel_targets()
 
         WaitTargetSelf()
         UseType(BANDAGE, 0xFFFF)
         WaitJournalLine(
-            started, "You fail|could not|the poison|full|You have healed|cured", 5 * GLOBAL_DELAY)
+            started, "You fail|could not|the poison|full|You have healed|cured", GLOBAL_DELAY)
 
 
 if __name__ == "__main__":
@@ -63,7 +63,8 @@ if __name__ == "__main__":
             hungry(1, Ground())
             last_eat = datetime.now()
 
-        ensure_item_from_ground(BANDAGE, 100)
+        ensure_item_from_ground(BANDAGE, 100, 100)
+
         for item in [config["weapon"], config["shield"]]:
             ensure_item_from_chest(item, config["weapon_chest"])
 
