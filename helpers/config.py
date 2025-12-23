@@ -6,8 +6,7 @@ from pathlib import Path
 
 
 def get_character_config() -> object:
-    print(CharName())
-    character_name = CharName().split()[0]
+    character_name = CharName()
     caller = Path(inspect.stack()[1].filename).resolve()
     caller_path = caller.parent
     script_filename = caller.stem
