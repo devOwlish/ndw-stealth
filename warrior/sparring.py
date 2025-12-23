@@ -13,66 +13,50 @@ from helpers.types import BANDAGE
 from datetime import datetime, timedelta
 
 
-def verify_requirements(chest, weapon, shield: int) -> bool:
-    if not IsObjectExists(chest):
-        log("No chest found to get items from")
-        return False
+def ensure_item_from_chest(item, chest: int) -> bool:
+    if not FindType(item, Backpack()):
+        UseObject(chest)
+        Wait(500)
 
-    log("Check found")
-    UseObject(chest)
-    Wait(500)
-
-    if not FindType(BANDAGE, Ground()) or FindFullQuantity() < 100:
-        log("No bandages found on the ground")
-        return False
-
-    log(f"Bandages found: {FindFullQuantity()}")
-
-    for item in [weapon, shield]:
         if not FindType(item, chest):
             log(f"No {hex(item)} found in the chest")
             return False
-        log(f"{FindCount()} {GetTooltip(FindItem())} found in the chest")
-    return True
 
-
-def ensure_item_from_chest(item, chest: int) -> bool:
-    if not FindType(item, chest):
         log(f"There are {FindCount()} {GetTooltip(FindItem())} left")
         Grab(FindType(item, chest), 1)
         Wait(500)
 
+    return True
 
-def heal(escape_x, escape_y: int):
-    if GetHP(Self()) < GetMaxHP(Self()):
+
+def heal():
+    while GetHP(Self()) < GetMaxHP(Self()):
         started = GetNow()
         cancel_targets()
+
+        WaitTargetSelf()
         UseType(BANDAGE, 0xFFFF)
-        if WaitForTarget(GLOBAL_DELAY):
-            WaitTargetSelf()
-            WaitJournalLine(
-                started, "You fail|could not|the poison|full|You have healed|cured", 5 * GLOBAL_DELAY)
+        WaitJournalLine(
+            started, "You fail|could not|the poison|full|You have healed|cured", 5 * GLOBAL_DELAY)
 
 
 if __name__ == "__main__":
     SetFindDistance(2)
     init()
     config = get_character_config()
+
+    if not IsObjectExists(config["chest"]):
+        log("No chest found")
+        move(*config["escape_point"], 0)
+        exit(1)
+
     last_eat = datetime.now()
     move(*config["starting_point"], 0)
+
     while not Dead():
         if datetime.now() - last_eat > timedelta(minutes=10):
             hungry(1, Ground())
             last_eat = datetime.now()
-
-        if not verify_requirements(
-            chest=config["chest"],
-            weapon=config["weapon"],
-            shield=config["shield"],
-        ):
-            log("Requirements not met, exiting")
-            move(*config["escape_point"], 0)
-            exit(1)
 
         ensure_item_from_ground(BANDAGE, 100)
         for item in [config["weapon"], config["shield"]]:
@@ -80,3 +64,16 @@ if __name__ == "__main__":
 
         ensure_equipped(config["weapon"], RhandLayer())
         ensure_equipped(config["shield"], LhandLayer())
+
+        current_hp = GetHP(Self())
+        max_hp = GetMaxHP(Self())
+
+        log(f"Current HP: {current_hp}/{max_hp}")
+
+        if current_hp < max_hp/100 * 30:
+            log("HP below 30%")
+            move(*config["escape_point"], 0)
+            heal()
+            move(*config["starting_point"], 0)
+        elif current_hp < max_hp:
+            heal()

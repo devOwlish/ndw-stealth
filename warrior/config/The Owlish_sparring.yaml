@@ -7,3 +7,4 @@ escape_point: [2090, 1278]
 weapon: 0x1440
 shield: 0x1B78
 chest: 0x674B1EE4
+target: 0x00000000
