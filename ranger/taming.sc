@@ -83,8 +83,8 @@ SetARStatus(true);
 FindVertical:=40;
 Char[1]:='Ashe'; {Ник первого игрока }
 Char[2]:='Ecballium Elaterium'; {Ник второго игрока }
-Zver[1]:=$00836D02; {Айди животных }
-Zver[2]:=$00836D03; {Айди животных }
+Zver[1]:=$0081F2EE; {Айди животных }
+Zver[2]:=$0080BA45; {Айди животных }
 Case CharName Of
 Char[1] : First();
 Char[2] : Second();
