@@ -74,8 +74,9 @@ if __name__ == "__main__":
     move(*config["starting_point"], 0)
 
     while not Dead():
-        anatomy_timer = run_every(anatomy, 12, anatomy)
-        hungry_timer = run_every(hungry, 10 * 60, lambda: hungry(1, Ground()))
+        anatomy_timer = run_every(anatomy_timer, 12, anatomy)
+        hungry_timer = run_every(
+            hungry_timer, 10 * 60, lambda: hungry(1, Ground()))
 
         ensure_item_from_ground(BANDAGE, 100, 100)
 
