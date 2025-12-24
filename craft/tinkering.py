@@ -10,12 +10,13 @@ from helpers.general import hungry
 from helpers.items import stack_on_ground, statistics_from_container
 from helpers.craft import craft_item, ensure_tools
 
-# MATERIAL = GLASS
-# MATERIAL_COLOR = 0x0973
-# CRAFTED_ITEM = EMPTY_BOTTLE
-MATERIAL = INGOT
-MATERIAL_COLOR = COPPER
-CRAFTED_ITEM = LOCKPICK
+MATERIAL = GLASS
+MATERIAL_COLOR = 0x0973
+CRAFTED_ITEM = EMPTY_BOTTLE
+
+# MATERIAL = INGOT
+# MATERIAL_COLOR = COPPER
+# CRAFTED_ITEM = LOCKPICK
 
 STACK = True
 TRASH_CAN = 0x670426FD
