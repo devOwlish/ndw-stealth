@@ -66,7 +66,7 @@ if __name__ == "__main__":
             hungry(1, Ground())
             last_eat = GetNow()
 
-        if GetNow() - anatomy > timedelta(seconds=10):
+        if GetNow() - anatomy > timedelta(seconds=12):
             if IsObjectExists(config["target"]):
                 Attack(config["target"])
                 cancel_targets()
