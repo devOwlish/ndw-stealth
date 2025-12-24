@@ -18,39 +18,11 @@ HELMET = 0x13BB
 HEALING_THRESHOLD = 10
 
 
-def every(seconds: int = 0, minutes: int = 0):
-    interval = timedelta(
-        seconds=seconds or 0,
-        minutes=minutes or 0
-    )
-
-    def decorator(fn):
-        last_run = None
-
-        def wrapper(*args, **kwargs):
-            nonlocal last_run
-            now = datetime.now()
-
-            if last_run is None or now - last_run > interval:
-                fn(*args, **kwargs)
-                last_run = now
-
-        return wrapper
-    return decorator
-
-
-@every(seconds=12)
-def do_anatomy():
-    if IsObjectExists(config["target"]):
-        Attack(config["target"])
-        cancel_targets()
-        WaitTargetObject(config["target"])
-        UseSkill("Anatomy")
-
-
-@every(minutes=10)
-def do_hungry():
-    hungry(1, Ground())
+def run_every(last_run: datetime, seconds: int, action: callable) -> datetime:
+    if datetime.now() - last_run > timedelta(seconds=seconds) or last_run == None:
+        action()
+        return datetime.now()
+    return last_run
 
 
 def ensure_item_from_chest(item, chest: int) -> bool:
@@ -91,10 +63,23 @@ if __name__ == "__main__":
             move(*config["escape_point"], 0)
             exit(1)
 
+    last_eat = GetNow()
+    anatomy = GetNow()
     move(*config["starting_point"], 0)
-    do_anatomy()
-    do_hungry()
+
     while not Dead():
+        if GetNow() - last_eat > timedelta(minutes=10):
+            hungry(1, Ground())
+            last_eat = GetNow()
+
+        if GetNow() - anatomy > timedelta(seconds=12):
+            if IsObjectExists(config["target"]):
+                Attack(config["target"])
+                cancel_targets()
+                WaitTargetObject(config["target"])
+                UseSkill("Anatomy")
+                Wait(1000)
+            anatomy = GetNow()
 
         ensure_item_from_ground(BANDAGE, 100, 100)
 
