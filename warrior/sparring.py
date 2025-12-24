@@ -82,11 +82,12 @@ if __name__ == "__main__":
 
         if GetNow() - attack > timedelta(seconds=10):
             if IsObjectExists(config["target"]):
+                Attack(config["target"])
+                Wait(500)
                 cancel_targets()
                 WaitTargetObject(config["target"])
                 UseSkill("Anatomy")
-                Attack(config["target"])
-                Wait(1000)
+                Wait(500)
             attack = GetNow()
 
         current_hp = GetHP(Self())
