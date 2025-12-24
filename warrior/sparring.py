@@ -10,12 +10,27 @@ from helpers.general import (
 from helpers.config import get_character_config
 from helpers.items import ensure_equipped, ensure_item_from_ground
 from helpers.types import BANDAGE
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 CHEST = 0x13BF
 LEGGINGS = 0x13BE
 HELMET = 0x13BB
 HEALING_THRESHOLD = 10
+
+
+def run_every(last_run: datetime, seconds: int, action: callable) -> datetime:
+    if datetime.now() - last_run > timedelta(seconds=seconds) or last_run == None:
+        action()
+        return datetime.now()
+    return last_run
+
+
+def anatomy():
+    if IsObjectExists(config["target"]):
+        Attack(config["target"]),
+        cancel_targets(),
+        WaitTargetObject(config["target"]),
+        UseSkill("Anatomy"),
 
 
 def ensure_item_from_chest(item, chest: int) -> bool:
@@ -56,29 +71,11 @@ if __name__ == "__main__":
             move(*config["escape_point"], 0)
             exit(1)
 
-    last_eat = GetNow()
-    anatomy = GetNow()
-    attack = GetNow()
     move(*config["starting_point"], 0)
 
     while not Dead():
-        if GetNow() - last_eat > timedelta(minutes=10):
-            hungry(1, Ground())
-            last_eat = GetNow()
-
-        if GetNow() - anatomy > timedelta(seconds=12):
-            if IsObjectExists(config["target"]):
-                Attack(config["target"])
-                cancel_targets()
-                WaitTargetObject(config["target"])
-                UseSkill("Anatomy")
-                Wait(1000)
-            anatomy = GetNow()
-
-        if GetNow() - attack > timedelta(seconds=15):
-            if IsObjectExists(config["target"]):
-                Attack(config["target"])
-            attack = GetNow()
+        anatomy_timer = run_every(anatomy, 12, anatomy)
+        hungry_timer = run_every(hungry, 10 * 60, lambda: hungry(1, Ground()))
 
         ensure_item_from_ground(BANDAGE, 100, 100)
 
