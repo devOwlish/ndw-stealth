@@ -1,8 +1,8 @@
 # [x,y]
-starting_point: [2089, 1278]
+starting_point: [2084, 1279]
 
 # [x,y]
-escape_point: [2090, 1278]
+escape_point: [2080, 1279]
 
 # Cutlass
 # weapon: 0x1440

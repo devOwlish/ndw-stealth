@@ -1,8 +1,8 @@
 # [x,y]
-starting_point: [2088, 1278]
+starting_point: [2085, 1279]
 
 # [x,y]
-escape_point: [2085, 1278]
+escape_point: [2087, 1279]
 
 weapon: 0x1440
 shield: 0x1B78
