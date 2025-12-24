@@ -101,6 +101,7 @@ if __name__ == "__main__":
         Wait(500)
 
     while Dead():
+        SetWarMode(True)
         log("You are dead, waiting to respawn")
         WaitGump(1)
         UOSay(".fogivethee")
