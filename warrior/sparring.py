@@ -56,13 +56,14 @@ if __name__ == "__main__":
             move(*config["escape_point"], 0)
             exit(1)
 
-    last_eat = datetime.now()
+    last_eat = GetNow()
+    attack = GetNow()
     move(*config["starting_point"], 0)
 
     while not Dead():
-        if datetime.now() - last_eat > timedelta(minutes=10):
+        if GetNow() - last_eat > timedelta(minutes=10):
             hungry(1, Ground())
-            last_eat = datetime.now()
+            last_eat = GetNow()
 
         ensure_item_from_ground(BANDAGE, 100, 100)
 
@@ -78,8 +79,13 @@ if __name__ == "__main__":
         ensure_equipped(config["weapon"], RhandLayer())
         ensure_equipped(config["shield"], LhandLayer())
 
-        if IsObjectExists(config["target"]):
-            Attack(config["target"])
+        if GetNow() - attack > timedelta(seconds=10):
+            if IsObjectExists(config["target"]):
+                cancel_targets()
+                WaitTargetObject(config["target"])
+                UseSkill("Anatomy")
+                Attack(config["target"])
+            attack = GetNow()
 
         current_hp = GetHP(Self())
         max_hp = GetMaxHP(Self())
