@@ -15,6 +15,7 @@ from datetime import datetime, timedelta
 CHEST = 0x13BF
 LEGGINGS = 0x13BE
 HELMET = 0x13BB
+HEALING_THRESHOLD = 20
 
 
 def ensure_item_from_chest(item, chest: int) -> bool:
@@ -88,7 +89,7 @@ if __name__ == "__main__":
             move(*config["escape_point"], 0)
             heal()
             move(*config["starting_point"], 0)
-        elif current_hp < max_hp:
+        elif current_hp < max_hp - HEALING_THRESHOLD:
             heal()
 
         Wait(500)
