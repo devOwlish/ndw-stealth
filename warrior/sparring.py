@@ -86,7 +86,6 @@ if __name__ == "__main__":
                 cancel_targets()
                 WaitTargetObject(config["target"])
                 UseSkill("Anatomy")
-                Wait(500)
             attack = GetNow()
 
         current_hp = GetHP(Self())
