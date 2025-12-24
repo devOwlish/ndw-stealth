@@ -10,19 +10,12 @@ from helpers.general import (
 from helpers.config import get_character_config
 from helpers.items import ensure_equipped, ensure_item_from_ground
 from helpers.types import BANDAGE
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 CHEST = 0x13BF
 LEGGINGS = 0x13BE
 HELMET = 0x13BB
 HEALING_THRESHOLD = 10
-
-
-def run_every(last_run: datetime, seconds: int, action: callable) -> datetime:
-    if datetime.now() - last_run > timedelta(seconds=seconds) or last_run == None:
-        action()
-        return datetime.now()
-    return last_run
 
 
 def ensure_item_from_chest(item, chest: int) -> bool:
@@ -49,7 +42,7 @@ def heal():
         WaitTargetSelf()
         UseType(BANDAGE, 0xFFFF)
         WaitJournalLine(
-            started, "You fail|could not|the poison|full|You have healed|cured", 5 * GLOBAL_DELAY)
+            started, "You fail|could not|the poison|full|You have healed|cured", max_wait_ms=2 * GLOBAL_DELAY)
         Wait(500)
 
 
