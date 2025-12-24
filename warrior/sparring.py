@@ -15,7 +15,7 @@ from datetime import datetime, timedelta
 CHEST = 0x13BF
 LEGGINGS = 0x13BE
 HELMET = 0x13BB
-HEALING_THRESHOLD = 20
+HEALING_THRESHOLD = 10
 
 
 def ensure_item_from_chest(item, chest: int) -> bool:
