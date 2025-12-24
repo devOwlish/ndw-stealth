@@ -43,7 +43,6 @@ def heal():
         UseType(BANDAGE, 0xFFFF)
         WaitJournalLine(
             started, "You fail|could not|the poison|full|You have healed|cured", max_wait_ms=2 * GLOBAL_DELAY)
-        Wait(500)
 
 
 if __name__ == "__main__":
@@ -72,7 +71,7 @@ if __name__ == "__main__":
                 cancel_targets()
                 WaitTargetObject(config["target"])
                 UseSkill("Anatomy")
-                Wait(delay_ms=1000)
+                Wait(delay_ms=2000)
             anatomy = GetNow()
 
         ensure_item_from_ground(BANDAGE, 100, 100)
