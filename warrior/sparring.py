@@ -72,7 +72,7 @@ if __name__ == "__main__":
                 cancel_targets()
                 WaitTargetObject(config["target"])
                 UseSkill("Anatomy")
-                Wait(500)
+                Wait(delay_ms=1000)
             anatomy = GetNow()
 
         ensure_item_from_ground(BANDAGE, 100, 100)
