@@ -42,7 +42,7 @@ def heal():
         WaitTargetSelf()
         UseType(BANDAGE, 0xFFFF)
         WaitJournalLine(
-            started, "You fail|could not|the poison|full|You have healed|cured", 2 * GLOBAL_DELAY)
+            started, "You fail|could not|the poison|full|You have healed|cured", 5 * GLOBAL_DELAY)
 
 
 if __name__ == "__main__":
@@ -83,7 +83,6 @@ if __name__ == "__main__":
         if GetNow() - attack > timedelta(seconds=10):
             if IsObjectExists(config["target"]):
                 Attack(config["target"])
-                Wait(1000)
                 cancel_targets()
                 WaitTargetObject(config["target"])
                 UseSkill("Anatomy")
