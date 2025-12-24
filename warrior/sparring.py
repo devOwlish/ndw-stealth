@@ -76,7 +76,8 @@ if __name__ == "__main__":
         ensure_equipped(HELMET, HatLayer())
         ensure_equipped(CHEST, TorsoLayer())
         ensure_equipped(LEGGINGS, layer=PantsLayer())
-        ensure_equipped(config["weapon"], RhandLayer())
+        if not config["wrestling"]:
+            ensure_equipped(config["weapon"], RhandLayer())
         ensure_equipped(config["shield"], LhandLayer())
 
         if GetNow() - attack > timedelta(seconds=10):
