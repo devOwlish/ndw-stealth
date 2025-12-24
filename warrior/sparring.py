@@ -83,7 +83,7 @@ if __name__ == "__main__":
         if GetNow() - attack > timedelta(seconds=10):
             if IsObjectExists(config["target"]):
                 Attack(config["target"])
-                Wait(500)
+                Wait(1000)
                 cancel_targets()
                 WaitTargetObject(config["target"])
                 UseSkill("Anatomy")
