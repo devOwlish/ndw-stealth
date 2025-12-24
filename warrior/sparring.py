@@ -57,6 +57,7 @@ if __name__ == "__main__":
             exit(1)
 
     last_eat = GetNow()
+    anatomy = GetNow()
     attack = GetNow()
     move(*config["starting_point"], 0)
 
@@ -64,6 +65,20 @@ if __name__ == "__main__":
         if GetNow() - last_eat > timedelta(minutes=10):
             hungry(1, Ground())
             last_eat = GetNow()
+
+        if GetNow() - anatomy > timedelta(seconds=10):
+            if IsObjectExists(config["target"]):
+                Attack(config["target"])
+                cancel_targets()
+                WaitTargetObject(config["target"])
+                UseSkill("Anatomy")
+                Wait(1000)
+            anatomy = GetNow()
+
+        if GetNow() - attack > timedelta(seconds=15):
+            if IsObjectExists(config["target"]):
+                Attack(config["target"])
+            attack = GetNow()
 
         ensure_item_from_ground(BANDAGE, 100, 100)
 
@@ -79,15 +94,6 @@ if __name__ == "__main__":
         if not config["wrestling"]:
             ensure_equipped(config["weapon"], RhandLayer())
         ensure_equipped(config["shield"], LhandLayer())
-
-        if GetNow() - attack > timedelta(seconds=10):
-            if IsObjectExists(config["target"]):
-                # Attack(config["target"])
-                cancel_targets()
-                WaitTargetObject(config["target"])
-                UseSkill("Anatomy")
-                Wait(1000)
-            attack = GetNow()
 
         current_hp = GetHP(Self())
         max_hp = GetMaxHP(Self())
