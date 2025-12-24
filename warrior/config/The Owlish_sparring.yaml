@@ -4,7 +4,10 @@ starting_point: [2089, 1278]
 # [x,y]
 escape_point: [2090, 1278]
 
-weapon: 0x1440
+# Cutlass
+# weapon: 0x1440
+# Katana
+weapon: 0x13FE
 shield: 0x1B78
 weapon_chest: 0x674B1EE4
 armor_chest: 0x679F5ACA
