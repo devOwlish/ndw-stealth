@@ -19,7 +19,7 @@ HEALING_THRESHOLD = 10
 
 
 def run_every(last_run: datetime, seconds: int, action: callable) -> datetime:
-    if datetime.now() - last_run > timedelta(seconds=seconds) or last_run == None:
+    if datetime.now() - last_run > timedelta(seconds=seconds):
         action()
         return datetime.now()
     return last_run
@@ -72,7 +72,8 @@ if __name__ == "__main__":
             exit(1)
 
     move(*config["starting_point"], 0)
-
+    anatomy_timer = GetNow()
+    hungry_timer = GetNow()
     while not Dead():
         anatomy_timer = run_every(anatomy_timer, 12, anatomy)
         hungry_timer = run_every(
