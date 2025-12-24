@@ -42,10 +42,10 @@ def every(seconds: int = 0, minutes: int = 0):
 @every(seconds=12)
 def do_anatomy():
     if IsObjectExists(config["target"]):
-        Attack(config["target"]),
-        cancel_targets(),
-        WaitTargetObject(config["target"]),
-        UseSkill("Anatomy"),
+        Attack(config["target"])
+        cancel_targets()
+        WaitTargetObject(config["target"])
+        UseSkill("Anatomy")
 
 
 @every(minutes=10)
