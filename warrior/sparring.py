@@ -10,7 +10,7 @@ from helpers.general import (
 from helpers.config import get_character_config
 from helpers.items import ensure_equipped, ensure_item_from_ground
 from helpers.types import BANDAGE
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 CHEST = 0x13BF
 LEGGINGS = 0x13BE
@@ -83,9 +83,11 @@ if __name__ == "__main__":
         if GetNow() - attack > timedelta(seconds=10):
             if IsObjectExists(config["target"]):
                 Attack(config["target"])
+                Wait(500)
                 cancel_targets()
                 WaitTargetObject(config["target"])
                 UseSkill("Anatomy")
+                Wait(500)
             attack = GetNow()
 
         current_hp = GetHP(Self())
