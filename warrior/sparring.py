@@ -19,6 +19,10 @@ HELMET = 0x13BB
 HEALING_THRESHOLD = 10
 
 
+def hp_percentage(percent: int) -> float:
+    return GetMaxHP(Self()) / 100 * percent
+
+
 def ensure_item_from_chest(item, chest: int) -> bool:
     if not FindType(item, Backpack()):
         UseObject(chest)
@@ -47,11 +51,11 @@ def heal():
 
 
 async def totem_heal():
-    print(f"{GetHP(Self())}/{GetMaxHP(Self())}")
+    print(f"{GetHP(Self())}/{GetMaxHP(Self())} | {hp_percentage(50)}")
     while True:
-        # if HP() < MaxHP()/100 * 50:
-        #     log("HP below 50%, using totem to heal")
-        #     UOSay("heal")
+        if HP() <= hp_percentage(50):
+            log("HP below 50%, using totem to heal")
+            UOSay("heal")
         await asyncio.sleep(1)
 
 
@@ -104,7 +108,7 @@ if __name__ == "__main__":
             current_hp = GetHP(Self())
             max_hp = GetMaxHP(Self())
 
-            if current_hp < max_hp/100 * 80:
+            if current_hp < hp_percentage(80):
                 log(f"HP below 50% ({current_hp}/{max_hp}), retreating to heal")
                 move(*config["escape_point"], 0)
                 heal()
