@@ -47,8 +47,9 @@ def heal():
 
 
 async def totem_heal():
-    await asyncio.sleep(1)
     log("Firing once a sec")
+    await asyncio.sleep(1)
+
 
 if __name__ == "__main__":
     SetFindDistance(2)
@@ -64,7 +65,7 @@ if __name__ == "__main__":
     last_eat = GetNow()
     anatomy = GetNow()
     move(*config["starting_point"], 0)
-    asyncio.run(totem_heal())
+    asyncio.create_task(totem_heal())
 
     while True:
         while not Dead():
