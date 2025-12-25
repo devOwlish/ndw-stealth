@@ -77,8 +77,8 @@ async def run():
     asyncio.create_task(totem_heal())
 
     while True:
-        log("sync")
         while not Dead():
+            log("sync")
             if GetNow() - last_eat > timedelta(minutes=10):
                 hungry(1, Ground())
                 last_eat = GetNow()
