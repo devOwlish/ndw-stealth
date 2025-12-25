@@ -66,7 +66,7 @@ if __name__ == "__main__":
     last_eat = GetNow()
     anatomy = GetNow()
     move(*config["starting_point"], 0)
-    asyncio.create_task(totem_heal())
+    asyncio.run(totem_heal())
 
     while True:
         while not Dead():
