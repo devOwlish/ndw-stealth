@@ -1,3 +1,4 @@
+import asyncio
 from py_stealth import *
 from helpers.general import (
     log,
@@ -45,6 +46,10 @@ def heal():
             started, "You fail|could not|the poison|full|You have healed|cured", max_wait_ms=2 * GLOBAL_DELAY)
 
 
+async def totem_heal():
+    await Wait(1000)
+    log("Firing once a sec")
+
 if __name__ == "__main__":
     SetFindDistance(2)
     init()
@@ -59,6 +64,7 @@ if __name__ == "__main__":
     last_eat = GetNow()
     anatomy = GetNow()
     move(*config["starting_point"], 0)
+    asyncio.run(totem_heal())
 
     while True:
         while not Dead():
