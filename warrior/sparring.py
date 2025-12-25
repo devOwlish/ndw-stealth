@@ -59,7 +59,8 @@ async def totem_heal():
             await asyncio.sleep(10)
         await asyncio.sleep(1)
 
-if __name__ == "__main__":
+
+async def run():
     SetFindDistance(2)
     init()
     config = get_character_config()
@@ -125,3 +126,6 @@ if __name__ == "__main__":
             WaitGump(1)
             UOSay(".fogivethee")
             await asyncio.sleep(5)
+
+if __name__ == "__main__":
+    asyncio.run(run())
