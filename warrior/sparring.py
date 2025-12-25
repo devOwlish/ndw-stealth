@@ -1,4 +1,3 @@
-import asyncio
 from py_stealth import *
 from helpers.general import (
     log,
@@ -17,10 +16,6 @@ CHEST = 0x13BF
 LEGGINGS = 0x13BE
 HELMET = 0x13BB
 HEALING_THRESHOLD = 10
-
-
-def hp_percentage(percent: int) -> float:
-    return GetMaxHP(Self()) / 100 * percent
 
 
 def ensure_item_from_chest(item, chest: int) -> bool:
@@ -50,17 +45,7 @@ def heal():
             started, "You fail|could not|the poison|full|You have healed|cured", max_wait_ms=2 * GLOBAL_DELAY)
 
 
-async def totem_heal():
-    while True:
-        print(f"async {GetHP(Self())}/{GetMaxHP(Self())} | {hp_percentage(50)}")
-        if GetHP(Self()) <= hp_percentage(50):
-            log("HP below 50%, using totem to heal")
-            UOSay("heal")
-            await asyncio.sleep(10)
-        await asyncio.sleep(1)
-
-
-async def run():
+if __name__ == "__main__":
     SetFindDistance(2)
     init()
     config = get_character_config()
@@ -74,11 +59,9 @@ async def run():
     last_eat = GetNow()
     anatomy = GetNow()
     move(*config["starting_point"], 0)
-    asyncio.create_task(totem_heal())
 
     while True:
         while not Dead():
-            log("sync")
             if GetNow() - last_eat > timedelta(minutes=10):
                 hungry(1, Ground())
                 last_eat = GetNow()
@@ -110,7 +93,7 @@ async def run():
             current_hp = GetHP(Self())
             max_hp = GetMaxHP(Self())
 
-            if current_hp < hp_percentage(80):
+            if current_hp < max_hp/100 * 50:
                 log(f"HP below 50% ({current_hp}/{max_hp}), retreating to heal")
                 move(*config["escape_point"], 0)
                 heal()
@@ -118,14 +101,11 @@ async def run():
             elif current_hp < max_hp - HEALING_THRESHOLD:
                 heal()
 
-            await asyncio.sleep(1)
+            Wait(500)
 
         while Dead():
             SetWarMode(True)
             log("You are dead, waiting to respawn")
             WaitGump(1)
             UOSay(".fogivethee")
-            await asyncio.sleep(5)
-
-if __name__ == "__main__":
-    asyncio.run(run())
+            Wait(5000)
