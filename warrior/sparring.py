@@ -58,6 +58,7 @@ if __name__ == "__main__":
 
     last_eat = GetNow()
     anatomy = GetNow()
+    # StartScript()
     move(*config["starting_point"], 0)
 
     while True:
