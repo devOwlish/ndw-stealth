@@ -48,7 +48,7 @@ def heal():
 
 async def totem_heal():
     while True:
-        if HP() < MaxHP()/100 * 50:
+        if HP() < round(MaxHP()/100 * 50):
             log("HP below 50%, using totem to heal")
             UOSay("heal")
         await asyncio.sleep(1)
@@ -103,7 +103,7 @@ if __name__ == "__main__":
             current_hp = GetHP(Self())
             max_hp = GetMaxHP(Self())
 
-            if current_hp < max_hp/100 * 80:
+            if current_hp < round(max_hp/100 * 80):
                 log(f"HP below 80% ({current_hp}/{max_hp}), retreating to heal")
                 move(*config["escape_point"], 0)
                 heal()
