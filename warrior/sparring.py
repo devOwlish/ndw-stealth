@@ -60,51 +60,52 @@ if __name__ == "__main__":
     anatomy = GetNow()
     move(*config["starting_point"], 0)
 
-    while not Dead():
-        if GetNow() - last_eat > timedelta(minutes=10):
-            hungry(1, Ground())
-            last_eat = GetNow()
+    while True:
+        while not Dead():
+            if GetNow() - last_eat > timedelta(minutes=10):
+                hungry(1, Ground())
+                last_eat = GetNow()
 
-        if GetNow() - anatomy > timedelta(seconds=12):
-            if IsObjectExists(config["target"]):
-                Attack(config["target"])
-                cancel_targets()
-                WaitTargetObject(config["target"])
-                UseSkill("Anatomy")
-                Wait(delay_ms=2000)
-            anatomy = GetNow()
+            if GetNow() - anatomy > timedelta(seconds=12):
+                if IsObjectExists(config["target"]):
+                    Attack(config["target"])
+                    cancel_targets()
+                    WaitTargetObject(config["target"])
+                    UseSkill("Anatomy")
+                    Wait(delay_ms=2000)
+                anatomy = GetNow()
 
-        ensure_item_from_ground(BANDAGE, 100, 100)
+            ensure_item_from_ground(BANDAGE, 100, 100)
 
-        for item in [config["weapon"], config["shield"]]:
-            ensure_item_from_chest(item, config["weapon_chest"])
+            for item in [config["weapon"], config["shield"]]:
+                ensure_item_from_chest(item, config["weapon_chest"])
 
-        for item in [HELMET, CHEST, LEGGINGS]:
-            ensure_item_from_chest(item, config["armor_chest"])
+            for item in [HELMET, CHEST, LEGGINGS]:
+                ensure_item_from_chest(item, config["armor_chest"])
 
-        ensure_equipped(HELMET, HatLayer())
-        ensure_equipped(CHEST, TorsoLayer())
-        ensure_equipped(LEGGINGS, layer=PantsLayer())
-        if not config["wrestling"]:
-            ensure_equipped(config["weapon"], RhandLayer())
-        ensure_equipped(config["shield"], LhandLayer())
+            ensure_equipped(HELMET, HatLayer())
+            ensure_equipped(CHEST, TorsoLayer())
+            ensure_equipped(LEGGINGS, layer=PantsLayer())
+            if not config["wrestling"]:
+                ensure_equipped(config["weapon"], RhandLayer())
+            ensure_equipped(config["shield"], LhandLayer())
 
-        current_hp = GetHP(Self())
-        max_hp = GetMaxHP(Self())
+            current_hp = GetHP(Self())
+            max_hp = GetMaxHP(Self())
 
-        if current_hp < max_hp/100 * 50:
-            log(f"HP below 50% ({current_hp}/{max_hp}), retreating to heal")
-            move(*config["escape_point"], 0)
-            heal()
-            move(*config["starting_point"], 0)
-        elif current_hp < max_hp - HEALING_THRESHOLD:
-            heal()
+            if current_hp < max_hp/100 * 50:
+                log(f"HP below 50% ({current_hp}/{max_hp}), retreating to heal")
+                move(*config["escape_point"], 0)
+                heal()
+                move(*config["starting_point"], 0)
+            elif current_hp < max_hp - HEALING_THRESHOLD:
+                heal()
 
-        Wait(500)
+            Wait(500)
 
-    while Dead():
-        SetWarMode(True)
-        log("You are dead, waiting to respawn")
-        WaitGump(1)
-        UOSay(".fogivethee")
-        Wait(5000)
+        while Dead():
+            SetWarMode(True)
+            log("You are dead, waiting to respawn")
+            WaitGump(1)
+            UOSay(".fogivethee")
+            Wait(5000)
