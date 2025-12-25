@@ -74,7 +74,7 @@ async def run():
     last_eat = GetNow()
     anatomy = GetNow()
     move(*config["starting_point"], 0)
-    asyncio.asyncio.create_task(totem_heal())
+    asyncio.create_task(totem_heal())
 
     while True:
         log("sync")
