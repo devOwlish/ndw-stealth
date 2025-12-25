@@ -51,17 +51,13 @@ def heal():
 
 
 async def totem_heal():
-    print(f"{GetHP(Self())}/{GetMaxHP(Self())} | {hp_percentage(50)}")
     while True:
-        if Dead():
-            continue
-
+        print(f"async {GetHP(Self())}/{GetMaxHP(Self())} | {hp_percentage(50)}")
         if GetHP(Self()) <= hp_percentage(50):
             log("HP below 50%, using totem to heal")
             UOSay("heal")
-            Wait(10 * 1000)
+            await asyncio.sleep(10)
         await asyncio.sleep(1)
-
 
 if __name__ == "__main__":
     SetFindDistance(2)
@@ -80,6 +76,7 @@ if __name__ == "__main__":
     asyncio.run(totem_heal())
 
     while True:
+        log("sync")
         while not Dead():
             if GetNow() - last_eat > timedelta(minutes=10):
                 hungry(1, Ground())
@@ -120,11 +117,11 @@ if __name__ == "__main__":
             elif current_hp < max_hp - HEALING_THRESHOLD:
                 heal()
 
-            Wait(500)
+            await asyncio.sleep(1)
 
         while Dead():
             SetWarMode(True)
             log("You are dead, waiting to respawn")
             WaitGump(1)
             UOSay(".fogivethee")
-            Wait(5000)
+            await asyncio.sleep(5)
