@@ -33,7 +33,7 @@ def target_object(object: int) -> bool:
 
 if __name__ == "__main__":
     init()
-    SetFindVertical(3)
+    SetFindVertical(20)
     CancelMenu()
     AutoMenu('Select a Circle', f'Circle {CIRCLE} Spells')
     AutoMenu('Select a Spell', SPELL)
