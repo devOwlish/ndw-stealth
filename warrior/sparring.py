@@ -47,8 +47,9 @@ def heal():
 
 
 async def totem_heal():
-    log("Firing once a sec")
-    await asyncio.sleep(1)
+    while True:
+        log("Firing once a sec")
+        await asyncio.sleep(1)
 
 
 if __name__ == "__main__":
