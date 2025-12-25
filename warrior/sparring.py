@@ -53,7 +53,7 @@ def heal():
 async def totem_heal():
     print(f"{GetHP(Self())}/{GetMaxHP(Self())} | {hp_percentage(50)}")
     while True:
-        if HP() <= hp_percentage(50):
+        if GetHP(Self()) <= hp_percentage(50):
             log("HP below 50%, using totem to heal")
             UOSay("heal")
         await asyncio.sleep(1)
