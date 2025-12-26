@@ -1,5 +1,5 @@
 # [x,y]
-starting_point: [2500, 528]
+starting_point: [2410, 560]
 
 # [x,y]
 points:
@@ -10,6 +10,6 @@ points:
   - [2449, 397]
 
 boat:
-  plank: 0x670426FB
-  outside: [2533, 535]
-  inside: [2537, 535]
+  plank: 0x675766DA
+  outside: [2410, 560]
+  inside: [2410, 563]
