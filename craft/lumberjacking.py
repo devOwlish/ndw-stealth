@@ -148,6 +148,7 @@ def run(config: dict) -> None:
 
         for tile in find_tiles(TREE_TILES, 20):
             handle_death()
+            check_hostiles()
             drop_logs()
 
             if not ensure_equipped(HATCHET):
