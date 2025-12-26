@@ -133,7 +133,7 @@ def unload_to_boat(boat: dict) -> bool:
 
 
 def check_hostiles() -> None:
-    SetFindDistance(15)
+    SetFindDistance(30)
     if FindNotoriety(0xFFFF, 6):
         log(f"Found hostile target: {GetName(FindItem())}")
         UOSay(".guards")
