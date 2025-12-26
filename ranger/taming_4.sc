@@ -143,10 +143,12 @@ begin
 SetARStatus(true);
   Char[1]:='Ashe'; {Ник первого игрока }
   Char[2]:='Ecballium Elaterium'; {Ник второго игрока }
-   Zver[1]:= $0083761D; { Animal ID }
-   Zver[2]:= $00839879;
-   Zver[3]:= $008399AD;
-   Zver[4]:= $00839903;
+   Zver[1]:= $0083A9F2; { Animal ID }
+   Zver[2]:= $0083A892;
+   Zver[3]:= $00815614;
+   Zver[4]:= $0083AB6D;
+
+
 Case CharName Of
 Char[1] : First();
 Char[2] : Second();
