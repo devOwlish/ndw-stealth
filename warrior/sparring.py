@@ -63,7 +63,7 @@ if __name__ == "__main__":
 
     while True:
         while not Dead():
-            if GetNow() - last_eat > timedelta(minutes=10):
+            if GetNow() - last_eat > timedelta(minutes=5):
                 hungry(1, Ground())
                 last_eat = GetNow()
 
