@@ -75,7 +75,7 @@ Begin
     //check weapon
     WaitConnection(2000);
     CheckSave;
-    if (ObjAtLayer(RhandLayer) = 0) then begin
+    if (ObjAtLayer(LhandLayer) = 0) then begin
       if (GetDistance(WeaponBoxId) > 2) then begin
         SetARStatus(false);
         Disconnect;
@@ -84,9 +84,9 @@ Begin
       useobject(WeaponBoxId);
       wait(1000);
       if (findtype(WeaponType, backpack) > 0) then begin
-        Equip(RhandLayer, finditem);
+        Equip(LhandLayer, finditem);
       end else if (findtype(WeaponType, WeaponBoxId) > 0) then begin
-        Equip(RhandLayer, finditem);
+        Equip(LhandLayer, finditem);
       end else begin
         SetARStatus(false);
         Disconnect;
