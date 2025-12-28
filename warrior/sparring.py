@@ -100,8 +100,7 @@ if __name__ == "__main__":
                 log(f"HP below 50% ({current_hp}/{max_hp}), retreating to heal")
                 move(*config["escape_point"], 0)
 
-                while current_hp < GetMaxHP(Self()) - HEALING_THRESHOLD:
-                    log("Emergency healing...")
+                while GetHP(Self()) < GetMaxHP(Self()):
                     heal()
 
                 move(*config["starting_point"], 0)
