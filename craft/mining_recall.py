@@ -197,6 +197,9 @@ if __name__ == "__main__":
     init()
 
     config = get_character_config()
+
+    handle_overweight(config["boat"], config["runes"])
+    exit(1)
     if not recall(CharName(), config["runes"]["mine"]):
         log("Failed to recall to the mine")
         exit(1)
