@@ -60,6 +60,7 @@ if __name__ == "__main__":
     anatomy = GetNow()
     # StartScript()
     move(*config["starting_point"], 0)
+    anatomy_target = config.get("anatomy_target", config["target"])
 
     while True:
         while not Dead():
@@ -71,7 +72,7 @@ if __name__ == "__main__":
                 if IsObjectExists(config["target"]):
                     Attack(config["target"])
                     cancel_targets()
-                    WaitTargetObject(config["target"])
+                    WaitTargetObject(anatomy_target)
                     UseSkill("Anatomy")
                     Wait(delay_ms=2000)
                 anatomy = GetNow()
