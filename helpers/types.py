@@ -31,6 +31,7 @@ SAND: int = 0x0EED
 SULPHUR: int = 0x19B8
 GLASS: int = 0x1BF5
 EMPTY_BOTTLE: int = 0x0F0E
+GATE_TRAVEL_SCROLL: int = 0x1F60
 #
 ARROW: int = 0x0F3F
 # Reagents

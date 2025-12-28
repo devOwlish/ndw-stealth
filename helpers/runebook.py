@@ -1,12 +1,16 @@
 from .gumps import wait_for_gump
 from .general import log
+from .types import GATE_TRAVEL_SCROLL
 import re
 from py_stealth import (
     FindTypeEx,
     Backpack,
     GetTooltip,
     GetFoundList,
+    FindType,
     GetMana,
+    MoveItem,
+    FindItem,
     UseObject,
     Wait,
     GetX,
@@ -32,8 +36,32 @@ def find_runebook(name: str) -> int:
     return 0
 
 
-def get_charges(runebook: int) -> int:
+def recharge_runebook(runebook_name: str, amount: int) -> bool:
+    if not FindType(GATE_TRAVEL_SCROLL, Backpack()):
+        log("No Gate Travel Scrolls found in backpack to recharge runebook")
+        return False
+
+    scrolls = FindItem()
+    runebook = find_runebook(runebook_name)
+
+    if not runebook:
+        return False
+
+    MoveItem(scrolls, amount, runebook, 0, 0, 0)
+    Wait(1000)
+
+    log("Runebook recharged")
+    return True
+
+
+def get_charges(runebook_name: int) -> int:
     charges_pattern = r'^\w+\s\(charges:\s(\d+)\)$'
+    runebook = find_runebook(runebook_name)
+
+    if not runebook:
+        log("Runebook not found")
+        return 0
+
     tooltip = GetTooltip(runebook)
     match = re.search(charges_pattern, tooltip)
     if not match:

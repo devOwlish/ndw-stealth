@@ -10,13 +10,19 @@ from helpers.general import (
     GLOBAL_DELAY
 )
 from helpers.gathering import find_tiles
-from helpers.items import ensure_equipped, stack_on_ground, drop_here, statistics_from_container
-from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, TINKER_TOOL
+from helpers.items import (
+    ensure_equipped,
+    stack_on_ground,
+    ensure_item_from_ground,
+    drop_here,
+    statistics_from_container
+)
+from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, TINKER_TOOL, GATE_TRAVEL_SCROLL
 from helpers.colors import COPPER
 from helpers.skills import arms_lore
 from helpers.craft import tinker_item
 from helpers.boat import enter_boat, exit_boat
-from helpers.runebook import find_runebook, recall
+from helpers.runebook import get_charges, recall, recharge_runebook
 from datetime import timedelta
 
 IGNORE_ORE_COLORS = [
@@ -119,6 +125,11 @@ def unload_to_boat(boat: dict) -> bool:
     if not restock(PICKAXE):
         log("Failed to restock pickaxes")
         return False
+
+    ensure_item_from_ground(GATE_TRAVEL_SCROLL, 10)
+
+    if get_charges(CharName()) < 10:
+        recharge_runebook(CharName(), 10)
 
     statistics_from_container(ORE, Ground())
     log("Unloaded all ore to the boat")
