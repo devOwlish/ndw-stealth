@@ -91,11 +91,14 @@ def handle_overweight(boat: dict, runes: dict) -> bool:
         return False
 
     if not unload_to_boat(boat):
+        log("Failed to unload to the boat")
         return False
 
     if not recall(CharName(), runes["mine"]):
         log("Failed to recall to the mine")
         return False
+
+    return True
 
 
 def unload_to_boat(boat: dict) -> bool:
