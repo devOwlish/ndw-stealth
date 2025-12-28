@@ -62,11 +62,11 @@ def recall(runebook_name: str, rune_index: int) -> bool:
         Wait(1000)
         wait_for_gump(Self(), 600+rune_index)
 
+        Wait(10000)
+
         if (GetX(Self()), GetY(Self()), GetZ(Self())) != original_coordinates:
             log("Recall successful")
             return True
-
-        Wait(10000)
 
     log("Recall failed after multiple attempts")
     return False
