@@ -7,6 +7,6 @@ points:
   - [2395, 910]
 
 boat:
-  plank: 0x676F8558
-  outside: [1626, 3509]
-  inside: [1626, 3506]
+  plank: 0x670426FB
+  outside: [2533, 535]
+  inside: [2537, 535]
