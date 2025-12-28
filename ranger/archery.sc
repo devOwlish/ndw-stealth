@@ -53,6 +53,7 @@ Begin
     WaitConnection(2000);
     while not dead and ((GetHP(EnemyId) * 100.0 / GetMaxHP(EnemyId)) < MinHp) do begin
       //wait and use skills only
+      AddToSystemJournal('Low target HP, waiting...');
       disarm;
       applySkill;
     end;
