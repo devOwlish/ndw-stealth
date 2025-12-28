@@ -61,6 +61,7 @@ if __name__ == "__main__":
     # StartScript()
     move(*config["starting_point"], 0)
     anatomy_target = config.get("anatomy_target", config["target"])
+    log(f"Anatomy target: {GetName(anatomy_target)}")
 
     while True:
         while not Dead():
