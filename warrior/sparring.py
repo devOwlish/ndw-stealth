@@ -84,12 +84,14 @@ if __name__ == "__main__":
             for item in [HELMET, CHEST, LEGGINGS]:
                 ensure_item_from_chest(item, config["armor_chest"])
 
-            ensure_equipped(HELMET, HatLayer())
-            ensure_equipped(CHEST, TorsoLayer())
-            ensure_equipped(LEGGINGS, layer=PantsLayer())
+            if config["armor"]:
+                ensure_equipped(HELMET, HatLayer())
+                ensure_equipped(CHEST, TorsoLayer())
+                ensure_equipped(LEGGINGS, layer=PantsLayer())
+                ensure_equipped(config["shield"], LhandLayer())
+
             if not config["wrestling"]:
                 ensure_equipped(config["weapon"], RhandLayer())
-            ensure_equipped(config["shield"], LhandLayer())
 
             current_hp = GetHP(Self())
             max_hp = GetMaxHP(Self())

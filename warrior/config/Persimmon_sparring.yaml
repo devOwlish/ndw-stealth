@@ -10,3 +10,4 @@ weapon_chest: 0x674B1EE4
 armor_chest: 0x679F5ACA
 target: 0x0081DD3E
 wrestling: true
+armor: true
