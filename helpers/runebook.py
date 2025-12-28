@@ -45,8 +45,8 @@ def get_charges(runebook: int) -> int:
 
 def recall(runebook_name: str, rune_index: int) -> bool:
     while GetMana(Self()) < 70:
-        log("Not enough mana to recall, waiting...")
-        Wait(1000)
+        log(f"Waiting for >= 70 mana to recall, current: {GetMana(Self())}")
+        Wait(10000)
 
     original_coordinates = (GetX(Self()), GetY(Self()), GetZ(Self()))
     attemps = 0
