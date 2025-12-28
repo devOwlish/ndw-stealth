@@ -96,10 +96,13 @@ if __name__ == "__main__":
             current_hp = GetHP(Self())
             max_hp = GetMaxHP(Self())
 
-            while current_hp < max_hp/100 * 50:
+            if current_hp < max_hp/100 * 50:
                 log(f"HP below 50% ({current_hp}/{max_hp}), retreating to heal")
                 move(*config["escape_point"], 0)
-                heal()
+
+                while current_hp < GetHP(Self()):
+                    heal()
+
                 move(*config["starting_point"], 0)
             if current_hp < max_hp - HEALING_THRESHOLD:
                 heal()
