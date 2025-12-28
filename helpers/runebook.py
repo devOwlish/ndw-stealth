@@ -60,13 +60,13 @@ def recall(runebook_name: str, rune_index: int) -> bool:
             f"Attempting to recall using rune index {rune_index}, attempt {attemps + 1}")
         UseObject(runebook_id)
         Wait(1000)
-        wait_for_gump(Self(), rune_index)
+        wait_for_gump(Self(), 600+rune_index)
 
         if (GetX(Self()), GetY(Self()), GetZ(Self())) != original_coordinates:
             log("Recall successful")
             return True
 
-        Wait(2000)
+        Wait(10000)
 
     log("Recall failed after multiple attempts")
     return False
