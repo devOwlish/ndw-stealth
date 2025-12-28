@@ -6,6 +6,7 @@ from py_stealth import (
     Backpack,
     GetTooltip,
     GetFoundList,
+    GetMana,
     UseObject,
     Wait,
     GetX,
@@ -43,6 +44,10 @@ def get_charges(runebook: int) -> int:
 
 
 def recall(runebook_name: str, rune_index: int) -> bool:
+    while GetMana(Self()) < 70:
+        log("Not enough mana to recall, waiting...")
+        Wait(1000)
+
     original_coordinates = (GetX(Self()), GetY(Self()), GetZ(Self()))
     attemps = 0
     runebook_id = find_runebook(runebook_name)
