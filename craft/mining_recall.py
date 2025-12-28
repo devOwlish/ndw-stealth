@@ -201,5 +201,7 @@ if __name__ == "__main__":
         log("Failed to recall to the mine")
         exit(1)
 
+    move(*config["points"][1], 0)
+
     while True:
         run(config)
