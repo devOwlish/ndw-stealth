@@ -55,7 +55,7 @@ def recharge_runebook(runebook_name: str, amount: int) -> bool:
 
 
 def get_charges(runebook_name: int) -> int:
-    charges_pattern = r'^\w+\s\(charges:\s(\d+)\)$'
+    charges_pattern = r'\w+\s\(charges:\s(\d+)\)'
     runebook = find_runebook(runebook_name)
 
     if not runebook:
