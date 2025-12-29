@@ -13,7 +13,7 @@ from helpers.general import (
 from helpers.gathering import find_tiles
 from helpers.items import ensure_equipped, stack_on_ground, drop_here, statistics_from_container
 from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, TINKER_TOOL
-from helpers.colors import COPPER
+from helpers.colors import COPPER, STEEL, ANRA
 from helpers.skills import arms_lore
 from helpers.craft import tinker_item
 from helpers.boat import enter_boat, exit_boat
@@ -22,7 +22,8 @@ from datetime import timedelta
 IGNORE_ORE_COLORS = [
     COPPER,
     0x0000,
-    # 0x05D7  # Gem
+    STEEL,
+    ANRA
 ]
 
 NEXT_TILE_MESSAGES = [
