@@ -1,0 +1,11 @@
+runes:
+  boat: 2
+  mine: 4
+
+points:
+  - [1371, 2716]
+
+boat:
+  plank: 0x670426FB
+  outside: [2533, 535]
+  inside: [2537, 535]
