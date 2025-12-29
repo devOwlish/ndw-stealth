@@ -48,7 +48,7 @@ NEXT_TILE_MESSAGES = [
 
 JOURNAL_TIMEOUT_MS = 2 * 60 * 1000
 WEIGHT_MARGIN = 40
-TOOLS_TO_KEEP = 5
+TOOLS_TO_KEEP = 6
 
 
 def get_max_weight() -> int:
@@ -120,11 +120,11 @@ def unload_to_boat(boat: dict) -> bool:
     SetFindDistance(3)
     hungry(1, Ground())
 
-    if not restock(TINKER_TOOL):
+    if not restock(TINKER_TOOL, 2):
         log("Failed to restock tinker tools")
         return False
 
-    if not restock(PICKAXE):
+    if not restock(PICKAXE, TOOLS_TO_KEEP):
         log("Failed to restock pickaxes")
         return False
 
@@ -143,13 +143,13 @@ def unload_to_boat(boat: dict) -> bool:
     return True
 
 
-def restock(type: int) -> bool:
+def restock(type: int, amount: int) -> bool:
     count = Count(type)
-    if count >= TOOLS_TO_KEEP:
+    if count >= amount:
         return True
 
     log(f"Restocking {type}, current count: {count}")
-    for _ in range(TOOLS_TO_KEEP - count):
+    for _ in range(amount - count):
         tinker_item(type)
         Wait(GLOBAL_DELAY)
 
