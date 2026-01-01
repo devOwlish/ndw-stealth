@@ -4,10 +4,10 @@ starting_point: [2084, 1279]
 # [x,y]
 escape_point: [2080, 1279]
 
-weapon: 0x0F51
+weapon: 0x13FE
 shield: 0x1B78
 weapon_chest: 0x674B1EE4
 armor_chest: 0x679F5ACA
 target: 0x0082DCBE
-wrestling: true
+wrestling: false
 armor: true
