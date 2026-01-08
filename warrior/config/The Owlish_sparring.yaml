@@ -11,5 +11,5 @@ armor_chest: 0x679F5ACA
 # Kreker
 # target: 0x0082DCBE
 target: 0x00823631
-wrestling: true
+wrestling: false
 armor: true
