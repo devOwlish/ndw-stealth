@@ -71,7 +71,7 @@ def handle_death():
     log("You are dead, pausing script")
 
     SetWarMode(True)
-    while Dead() or GetStam() < 20:
+    while Dead() or GetStam(Self()) < 20:
         Wait(GLOBAL_DELAY)
 
     SetWarMode(False)
