@@ -46,6 +46,8 @@ def heal():
 
 
 if __name__ == "__main__":
+    print(GetBuffBarInfo())
+    exit(1)
     SetFindDistance(2)
     init()
     config = get_character_config()
