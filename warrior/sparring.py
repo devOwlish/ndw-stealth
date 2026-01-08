@@ -46,7 +46,6 @@ def heal():
 
 
 if __name__ == "__main__":
-    print(GetBuffBarInfo())
     exit(1)
     SetFindDistance(2)
     init()
@@ -67,6 +66,11 @@ if __name__ == "__main__":
 
     while True:
         while not Dead():
+            if len(GetBuffBarInfo()) < 1:
+                log("No buffs detected, reapplying")
+                UOSay("cast")
+                Wait(delay_ms=2000)
+
             if GetNow() - last_eat > timedelta(minutes=5):
                 hungry(1, Ground())
                 last_eat = GetNow()
