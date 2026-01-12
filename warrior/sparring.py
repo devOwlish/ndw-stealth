@@ -119,7 +119,7 @@ if __name__ == "__main__":
 
         while Dead():
             SetWarMode(True)
-            log("You are dead, waiting to respawn")
-            WaitGump(1)
             UOSay(".fogivethee")
             Wait(5000)
+            SetARStatus(False)
+            Disconnect()

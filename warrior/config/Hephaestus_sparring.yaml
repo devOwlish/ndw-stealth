@@ -1,0 +1,16 @@
+# [x,y]
+starting_point: [2085, 1279]
+
+# [x,y]
+escape_point: [2087, 1279]
+
+weapon: 0x13B3
+shield: 0x1B78
+weapon_chest: 0x674B1EE4
+armor_chest: 0x679F5ACA
+# Owlish
+# target: 0x0081DD3E
+target: 0x00823631
+anatomy_target: 0x007D4F99
+wrestling: false
+armor: true
