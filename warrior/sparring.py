@@ -59,7 +59,7 @@ if __name__ == "__main__":
     last_eat = GetNow()
     anatomy = GetNow()
     # StartScript()
-    move(*config["starting_point"], 0)
+    move(*config["starting_point"], 0, False)
     anatomy_target = config.get("anatomy_target", config["target"])
     log(f"Anatomy target: {GetName(anatomy_target)}")
 
@@ -106,12 +106,12 @@ if __name__ == "__main__":
             if current_hp < max_hp/100 * 50:
                 heal()
                 log(f"HP below 50% ({current_hp}/{max_hp}), retreating to heal")
-                move(*config["escape_point"], 0)
+                move(*config["escape_point"], 0, False)
 
                 while GetHP(Self()) < GetMaxHP(Self()):
                     heal()
 
-                move(*config["starting_point"], 0)
+                move(*config["starting_point"], 0, False)
 
             if current_hp < max_hp - HEALING_THRESHOLD:
                 heal()

@@ -52,12 +52,12 @@ def cancel_targets() -> None:
     CancelWaitTarget()
 
 
-def move(x, y: int, accuracy: int = 1) -> bool:
+def move(x, y: int, accuracy: int = 1, wait_stamina: bool = True) -> bool:
     if GetX(Self()) == x and GetY(Self()) == y:
         log(f"Already at {x}, {y}")
         return True
 
-    while not Dead() and GetStam(Self()) < 20:
+    while not Dead() and GetStam(Self()) < 20 and wait_stamina:
         Wait(GLOBAL_DELAY)
         log(f"Waiting to recover stamina before moving: {GetStam(Self())}/20")
 
