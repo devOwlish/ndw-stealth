@@ -8,6 +8,8 @@ weapon: 0x13B3
 shield: 0x1B78
 weapon_chest: 0x674B1EE4
 armor_chest: 0x679F5ACA
-target: 0x0081DD3E
+# Owlish
+# target: 0x0081DD3E
+target: 0x008222E6
 wrestling: true
 armor: false
