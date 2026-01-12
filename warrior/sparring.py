@@ -104,6 +104,7 @@ if __name__ == "__main__":
             max_hp = GetMaxHP(Self())
 
             if current_hp < max_hp/100 * 50:
+                heal()
                 log(f"HP below 50% ({current_hp}/{max_hp}), retreating to heal")
                 move(*config["escape_point"], 0)
 
