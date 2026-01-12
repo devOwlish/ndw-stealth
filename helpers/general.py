@@ -71,11 +71,9 @@ def handle_death():
     log("You are dead, pausing script")
 
     SetWarMode(True)
-    while Dead() or GetStam(Self()) < 20:
-        Wait(GLOBAL_DELAY)
-
-    SetWarMode(False)
-    log("You are alive, resuming script")
+    SetARStatus(False)
+    Disconnect()
+    exit(1)
 
 
 def init():

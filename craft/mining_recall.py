@@ -165,8 +165,6 @@ def run(config: dict) -> None:
             continue
 
         for tile in find_tiles(CAVE_TILES, 5):
-            handle_death()
-
             if not ensure_equipped(PICKAXE, RhandLayer()):
                 log("No pickaxes to continue mining")
                 exit(1)
@@ -214,14 +212,15 @@ if __name__ == "__main__":
 
     config = get_character_config()
 
-    # handle_overweight(config["boat"], config["runes"])
-    # exit(1)
-
     if not recall(CharName(), config["runes"]["mine"]):
         log("Failed to recall to the mine")
         exit(1)
 
     move(*config["points"][0], 0)
 
-    while True:
+    while not Dead():
         run(config)
+
+    if Dead():
+        log("Character is dead, stopping the script")
+        handle_death()

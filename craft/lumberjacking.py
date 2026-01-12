@@ -147,7 +147,6 @@ def run(config: dict) -> None:
             continue
 
         for tile in find_tiles(TREE_TILES, 20):
-            handle_death()
             check_hostiles()
             drop_logs()
 
@@ -181,5 +180,9 @@ if __name__ == "__main__":
         log("Failed to reach starting point")
         exit(1)
 
-    while True:
+    while not Dead():
         run(config)
+
+    if Dead():
+        log("Character is dead, stopping the script")
+        handle_death()
