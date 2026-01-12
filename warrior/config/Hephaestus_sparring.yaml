@@ -4,8 +4,8 @@ starting_point: [2085, 1279]
 # [x,y]
 escape_point: [2087, 1279]
 
-# weapon: 0x13B3
-weapon: 0x0F51
+weapon: 0x13B3
+# weapon: 0x0F51
 shield: 0x1B78
 weapon_chest: 0x674B1EE4
 armor_chest: 0x679F5ACA
