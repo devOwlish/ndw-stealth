@@ -101,6 +101,7 @@ if __name__ == "__main__":
 
         current_hp = GetHP(Self())
         max_hp = GetMaxHP(Self())
+        log(GetHP(config["target"]))
 
         if GetHP(config["target"]) < 50:
             log("Target is below 50% HP, retreating")
