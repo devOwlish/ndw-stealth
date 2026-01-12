@@ -107,6 +107,7 @@ if __name__ == "__main__":
             move(*config["escape_point"], 0, False)
             while (GetHP(config["target"]) < 600 and not Dead()):
                 Wait(1000)
+            move(*config["starting_point"], 0, False)
 
         if current_hp < max_hp/100 * 50:
             heal()
