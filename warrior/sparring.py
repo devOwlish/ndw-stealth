@@ -63,64 +63,69 @@ if __name__ == "__main__":
     anatomy_target = config.get("anatomy_target", config["target"])
     log(f"Anatomy target: {GetName(anatomy_target)}")
 
-    while True:
-        while not Dead():
-            if len(GetBuffBarInfo()) < 1:
-                log("No buffs detected, reapplying")
-                UOSay("cast")
+    while not Dead():
+        if len(GetBuffBarInfo()) < 1:
+            log("No buffs detected, reapplying")
+            UOSay("cast")
+            Wait(delay_ms=2000)
+
+        if GetNow() - last_eat > timedelta(minutes=5):
+            hungry(1, Ground())
+            last_eat = GetNow()
+
+        if GetNow() - anatomy > timedelta(seconds=12):
+            if IsObjectExists(config["target"]):
+                Attack(config["target"])
+                cancel_targets()
+                WaitTargetObject(anatomy_target)
+                UseSkill("Anatomy")
                 Wait(delay_ms=2000)
+            anatomy = GetNow()
 
-            if GetNow() - last_eat > timedelta(minutes=5):
-                hungry(1, Ground())
-                last_eat = GetNow()
+        ensure_item_from_ground(BANDAGE, 100, 100)
 
-            if GetNow() - anatomy > timedelta(seconds=12):
-                if IsObjectExists(config["target"]):
-                    Attack(config["target"])
-                    cancel_targets()
-                    WaitTargetObject(anatomy_target)
-                    UseSkill("Anatomy")
-                    Wait(delay_ms=2000)
-                anatomy = GetNow()
+        for item in [config["weapon"], config["shield"]]:
+            ensure_item_from_chest(item, config["weapon_chest"])
 
-            ensure_item_from_ground(BANDAGE, 100, 100)
+        for item in [HELMET, CHEST, LEGGINGS]:
+            ensure_item_from_chest(item, config["armor_chest"])
 
-            for item in [config["weapon"], config["shield"]]:
-                ensure_item_from_chest(item, config["weapon_chest"])
+        if config["armor"]:
+            ensure_equipped(HELMET, HatLayer())
+            ensure_equipped(CHEST, TorsoLayer())
+            ensure_equipped(LEGGINGS, layer=PantsLayer())
+            ensure_equipped(config["shield"], LhandLayer())
 
-            for item in [HELMET, CHEST, LEGGINGS]:
-                ensure_item_from_chest(item, config["armor_chest"])
+        if not config["wrestling"]:
+            ensure_equipped(config["weapon"], RhandLayer())
 
-            if config["armor"]:
-                ensure_equipped(HELMET, HatLayer())
-                ensure_equipped(CHEST, TorsoLayer())
-                ensure_equipped(LEGGINGS, layer=PantsLayer())
-                ensure_equipped(config["shield"], LhandLayer())
+        current_hp = GetHP(Self())
+        max_hp = GetMaxHP(Self())
 
-            if not config["wrestling"]:
-                ensure_equipped(config["weapon"], RhandLayer())
+        if GetHP(config["target"]) < 50:
+            log("Target is below 50% HP, retreating")
+            move(*config["escape_point"], 0, False)
+            Wait(20 * 1000)
 
-            current_hp = GetHP(Self())
-            max_hp = GetMaxHP(Self())
+        if current_hp < max_hp/100 * 50:
+            heal()
+            log(f"HP below 50% ({current_hp}/{max_hp}), retreating to heal")
+            move(*config["escape_point"], 0, False)
 
-            if current_hp < max_hp/100 * 50:
-                heal()
-                log(f"HP below 50% ({current_hp}/{max_hp}), retreating to heal")
-                move(*config["escape_point"], 0, False)
-
-                while GetHP(Self()) < GetMaxHP(Self()):
-                    heal()
-
-                move(*config["starting_point"], 0, False)
-
-            if current_hp < max_hp - HEALING_THRESHOLD:
+            while GetHP(Self()) < GetMaxHP(Self()):
                 heal()
 
-            Wait(500)
+            move(*config["starting_point"], 0, False)
 
-        while Dead():
-            SetWarMode(True)
-            UOSay(".fogivethee")
-            Wait(5000)
-            SetARStatus(False)
-            Disconnect()
+        if current_hp < max_hp - HEALING_THRESHOLD:
+            heal()
+
+        Wait(500)
+
+    if Dead():
+        SetWarMode(True)
+        UOSay(".fogivethee")
+        Wait(5000)
+        SetARStatus(False)
+        Disconnect()
+        exit(1)
