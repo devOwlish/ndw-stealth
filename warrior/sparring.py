@@ -105,7 +105,8 @@ if __name__ == "__main__":
         if GetHP(config["target"]) < 600:
             log("Target is below 50% HP, retreating")
             move(*config["escape_point"], 0, False)
-            Wait(20 * 1000)
+            while (GetHP(config["target"]) < 600 and not Dead()):
+                Wait(1000)
 
         if current_hp < max_hp/100 * 50:
             heal()
