@@ -13,4 +13,4 @@ armor_chest: 0x679F5ACA
 target: 0x00823631
 anatomy_target: 0x007D4F99
 wrestling: false
-armor: true
+armor: false
