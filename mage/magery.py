@@ -20,7 +20,7 @@ if __name__ == "__main__":
 
         WaitTargetObject(TARGET)
         Cast(SPELL)
-        Wait(7000)
+        Wait(5000)
 
         if Mana() < MaxMana() - MANA_THRESHOLD:
             hungry(1, Backpack())
