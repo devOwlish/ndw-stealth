@@ -122,7 +122,7 @@ if __name__ == "__main__":
         if current_hp < max_hp - HEALING_THRESHOLD:
             heal()
 
-        Wait(500)
+        Wait(1000)
 
     if Dead():
         SetWarMode(True)
