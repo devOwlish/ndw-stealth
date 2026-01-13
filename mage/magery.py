@@ -4,7 +4,7 @@ from helpers.types import MANDRAKE_ROOT, SULFUROUS_ASH, GARLIC, NIGHTSHADE
 from py_stealth import *
 
 TARGET = 0x67B0A536
-MANA_THRESHOLD = 20
+MANA_THRESHOLD = 30
 SPELL = "Poison"
 REAGENTS = [NIGHTSHADE]
 
