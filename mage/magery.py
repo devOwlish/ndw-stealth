@@ -10,6 +10,7 @@ REAGENTS = [BLACK_PEARL, BLOOD_MOSS, MANDRAKE_ROOT]
 
 
 if __name__ == "__main__":
+    SetFindVertical(20)
     while not Dead():
         for reagent in REAGENTS:
             if not ensure_item_from_ground(reagent, 100):
