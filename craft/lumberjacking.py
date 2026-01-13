@@ -104,11 +104,10 @@ def unload_to_boat(boat: dict) -> bool:
         log("Failed to reach outside of the boat")
         return False
 
+    check_hostiles()
     if not enter_boat(*boat["inside"], boat["plank"]):
         log("Failed to enter the boat")
         return False
-
-    check_hostiles()
 
     while FindType(LOGS):
         stack_on_ground(LOGS, GetColor(FindItem()))
@@ -128,6 +127,7 @@ def unload_to_boat(boat: dict) -> bool:
     if not exit_boat(*boat["outside"], boat["plank"]):
         log("Failed to exit the boat")
         return False
+    check_hostiles()
 
     return True
 

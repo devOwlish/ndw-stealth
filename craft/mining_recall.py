@@ -58,6 +58,14 @@ def get_max_weight() -> int:
     return MaxWeight()
 
 
+def check_hostiles() -> None:
+    SetFindDistance(30)
+    if FindNotoriety(0xFFFF, 6):
+        log(f"Found hostile target: {GetName(FindItem())}")
+        UOSay(".guards")
+    SetFindDistance(3)
+
+
 def harvest(tile: tuple[int, int, int, int]) -> bool:
     log(f"Harvesting tile at {tile}")
 
@@ -110,6 +118,7 @@ def handle_overweight(boat: dict, runes: dict) -> bool:
 
 
 def unload_to_boat(boat: dict) -> bool:
+    check_hostiles()
     if not enter_boat(*boat["inside"], boat["plank"]):
         log("Failed to enter the boat")
         return False
@@ -139,7 +148,7 @@ def unload_to_boat(boat: dict) -> bool:
     if not exit_boat(*boat["outside"], boat["plank"]):
         log("Failed to exit the boat")
         return False
-
+    check_hostiles()
     return True
 
 
