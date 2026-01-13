@@ -1,11 +1,11 @@
 from helpers.general import hungry
 from helpers.items import ensure_item_from_ground
-from helpers.types import MANDRAKE_ROOT, SULFUROUS_ASH, GARLIC, NIGHTSHADE
+from helpers.types import BLACK_PEARL, BLOOD_MOSS, MANDRAKE_ROOT
 from py_stealth import *
 
 TARGET = 0x67B0A536
-MANA_THRESHOLD = 30
-SPELL = "Poison"
+MANA_THRESHOLD = 50
+SPELL = "Recall"
 REAGENTS = [NIGHTSHADE]
 
 
@@ -20,7 +20,7 @@ if __name__ == "__main__":
 
         WaitTargetObject(TARGET)
         Cast(SPELL)
-        Wait(5000)
+        Wait(7000)
 
         if Mana() < MaxMana() - MANA_THRESHOLD:
             hungry(1, Backpack())
