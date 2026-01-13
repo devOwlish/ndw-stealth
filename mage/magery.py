@@ -6,7 +6,7 @@ from py_stealth import *
 TARGET = 0x67B0A536
 MANA_THRESHOLD = 50
 SPELL = "Recall"
-REAGENTS = [NIGHTSHADE]
+REAGENTS = [BLACK_PEARL, BLOOD_MOSS, MANDRAKE_ROOT]
 
 
 if __name__ == "__main__":
