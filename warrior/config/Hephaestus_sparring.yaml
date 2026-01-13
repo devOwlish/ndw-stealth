@@ -6,8 +6,7 @@ escape_point: [2087, 1279]
 
 # Club
 # weapon: 0x13B3
-# Dagger
-weapon: 0x0F51
+weapon: 0x13FE
 shield: 0x1B78
 weapon_chest: 0x674B1EE4
 armor_chest: 0x679F5ACA
