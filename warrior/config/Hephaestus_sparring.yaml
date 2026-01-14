@@ -13,6 +13,6 @@ armor_chest: 0x679F5ACA
 # Owlish
 # target: 0x0081DD3E
 target: 0x0082DCBE
-anatomy_target: 0x008479FB
+anatomy_target: 0x0081DD3E
 wrestling: false
 armor: true
