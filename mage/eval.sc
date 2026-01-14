@@ -5,7 +5,7 @@ var t : Integer;
 {$Include 'all.inc'}
 
 Begin
-  Enemy := $0082C208; {ИД объекта на чем качаем}
+  Enemy := $00847A6A; {ИД объекта на чем качаем}
   SetARStatus(true);
   hungry(1,backpack);
   clearjournal;
