@@ -4,15 +4,15 @@ from helpers.general import log, cancel_targets
 from helpers.types import GARLIC, MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS, SULFUROUS_ASH, BLANK_SCROLL, SPELLBOOK, NIGHTSHADE
 from py_stealth import *
 
-REAGENTS: list[int] = [NIGHTSHADE]
-SPELL: str = "Poison"
-CIRCLE: int = 3
-SCROLL: int = 0x1F40
+# REAGENTS: list[int] = [NIGHTSHADE]
+# SPELL: str = "Poison"
+# CIRCLE: int = 3
+# SCROLL: int = 0x1F40
 
-# REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS]
-# SPELL: str = "Recall"
-# CIRCLE: int = 4
-# SCROLL: int = 0x1F4C
+REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS]
+SPELL: str = "Recall"
+CIRCLE: int = 4
+SCROLL: int = 0x1F4C
 
 # REAGENTS: list[int] = [MANDRAKE_ROOT, SULFUROUS_ASH, GARLIC]
 # SPELL: str = "Dispel"
