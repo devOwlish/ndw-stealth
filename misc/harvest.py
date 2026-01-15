@@ -34,5 +34,6 @@ def run():
 
 
 if __name__ == "__main__":
+    SetFindDistance(20)
     while not Dead():
         run()
