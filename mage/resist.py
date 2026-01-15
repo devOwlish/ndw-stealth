@@ -5,6 +5,10 @@ from py_stealth import *
 
 
 PLAGUE_BEAST: int = 0x0307
+TOTEM: int = 0x0084DDA6
+
+EVAL: bool = True
+ITEM_ID: bool = True
 
 
 def check_hp():
@@ -37,6 +41,14 @@ if __name__ == "__main__":
             UseSkill("Spirit Speak")
             spiritspeak_timer = GetNow()
 
-        WaitTargetType(DAGGER)
-        UseSkill("Item Identification")
-        Wait(1200)
+        if ITEM_ID:
+            WaitTargetType(DAGGER)
+            UseSkill("Item Identification")
+            Wait(1200)
+
+        if EVAL:
+            WaitTargetObject(TOTEM)
+            UseSkill("Evaluate Intelligence")
+            Wait(1100)
+
+        Wait(1000)
