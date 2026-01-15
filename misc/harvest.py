@@ -9,6 +9,8 @@ def check_gump() -> None:
     gumps = GetGumpsCount()
     if gumps > 0:
         print(f"Gumps detected: {gumps}, closing them")
+        for idx in range(0, gumps):
+            CloseSimpleGump(idx)
         WaitGump(0)
 
 
@@ -24,6 +26,7 @@ def harvest_plant(plant_id: int) -> None:
 
 
 def run():
+    check_gump()
     FindTypesArrayEx(PLANTS, [0x0000], [Ground()], False)
     for plant in GetFoundList():
         x, y = GetX(plant), GetY(plant)
@@ -38,5 +41,6 @@ def run():
 
 if __name__ == "__main__":
     SetFindDistance(20)
+    check_gump()
     while not Dead():
         run()
