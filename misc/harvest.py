@@ -1,4 +1,5 @@
 from py_stealth import *
+from helpers.general import hungry
 
 PLANTS = [
     0x18E0,  # Mandrake Root
@@ -37,6 +38,7 @@ def run():
         check_gump()
 
     Wait(2 * 60 * 1000)
+    hungry(1, Backpack())
 
 
 if __name__ == "__main__":
