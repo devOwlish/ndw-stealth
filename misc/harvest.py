@@ -18,7 +18,7 @@ def harvest_plant(plant_id: int) -> None:
     UseObject(plant_id)
 
     WaitJournalLine(
-        started, "Harvest again to destroy", max_wait_ms=30 * 1000)
+        started, "Harvest again to destroy|That has already", max_wait_ms=30 * 1000)
 
 
 def run():
