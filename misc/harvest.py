@@ -18,19 +18,19 @@ def harvest_plant(plant_id: int) -> None:
     UseObject(plant_id)
 
     WaitJournalLine(
-        started, "Harvest again to destroy", 10 * 1000)
+        started, "Harvest again to destroy", max_wait_ms=30 * 1000)
 
 
 def run():
     FindTypesArrayEx(PLANTS, [0x0000], [Ground()], False)
     for plant in GetFoundList():
         x, y = GetX(plant), GetY(plant)
-        print("Harvesting plant at", x, y)
+        print(f"Harvesting plant at {x}, {y}")
         newMoveXY(x, y, True, 0, 0)
         harvest_plant(plant)
         check_gump()
         Wait(1000)
-    Wait(60 * 1000)
+    Wait(2 * 60 * 1000)
 
 
 if __name__ == "__main__":
