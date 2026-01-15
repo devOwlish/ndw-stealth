@@ -47,7 +47,7 @@ if __name__ == "__main__":
             if not ensure_item_from_ground(reagent, 100):
                 exit(1)
 
-        if Mana() < 40:
+        if Mana() < 60:
             hungry(1, Ground())
             while Mana() < MaxMana():
                 UseSkill("Meditation")
