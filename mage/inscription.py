@@ -60,7 +60,7 @@ if __name__ == "__main__":
             log("Failed to target blank scroll")
             continue
 
-        if not target_object(FindType(SPELLBOOK, Backpack())):
+        if not target_object(FindTypeEx(SPELLBOOK, 0x0000, Backpack())):
             log("Failed to target self")
             continue
 
