@@ -11,7 +11,7 @@ def check_gump() -> None:
 
 
 def harvest_plant(plant_id: int) -> None:
-    log(f"Harvesting plant: {hex(plant_id)}")
+    print(f"Harvesting plant: {hex(plant_id)}")
 
     started = GetNow()
 
