@@ -5,9 +5,9 @@ from helpers.types import GARLIC, MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS, SULFUR
 from py_stealth import *
 
 REAGENTS: list[int] = [NIGHTSHADE]
-SPELL: str = "Recall"
-CIRCLE: int = 4
-SCROLL: int = 0x1F4C
+SPELL: str = "Poison"
+CIRCLE: int = 3
+SCROLL: int = 0x1F40
 
 # REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS]
 # SPELL: str = "Recall"
