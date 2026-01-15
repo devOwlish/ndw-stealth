@@ -1,4 +1,5 @@
 from helpers.general import hungry, init, log
+from helpers.types import DAGGER
 from datetime import timedelta
 from py_stealth import *
 
@@ -36,4 +37,6 @@ if __name__ == "__main__":
             UseSkill("Spirit Speak")
             spiritspeak_timer = GetNow()
 
-        Wait(1000)
+        WaitTargetType(DAGGER)
+        UseSkill("Item Identification")
+        Wait(1200)
