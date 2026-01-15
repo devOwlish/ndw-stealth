@@ -6,7 +6,9 @@ PLANTS = [
 
 
 def check_gump() -> None:
-    if GetGumpsCount() > 0:
+    gumps = GetGumpsCount():
+    if gumps > 0:
+        print(f"Gumps detected: {gumps}, closing them")
         WaitGump(0)
 
 
@@ -28,8 +30,9 @@ def run():
         print(f"Harvesting plant at {x}, {y}")
         newMoveXY(x, y, True, 0, 0)
         harvest_plant(plant)
+        Wait(2000)
         check_gump()
-        Wait(1000)
+
     Wait(2 * 60 * 1000)
 
 
