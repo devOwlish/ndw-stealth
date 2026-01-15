@@ -20,7 +20,6 @@ def check_hp():
 if __name__ == "__main__":
     init()
     eat_timer = GetNow()
-    spiritspeak_timer = GetNow()
     attack_timer = GetNow()
     SetFindDistance(20)
     while not Dead():
@@ -37,9 +36,8 @@ if __name__ == "__main__":
             hungry(1, Backpack())
             eat_timer = GetNow()
 
-        if GetNow() - spiritspeak_timer > timedelta(seconds=10):
-            UseSkill("Spirit Speak")
-            spiritspeak_timer = GetNow()
+        UseSkill("Spirit Speak")
+        Wait(10000)
 
         if ITEM_ID:
             WaitTargetType(DAGGER)
