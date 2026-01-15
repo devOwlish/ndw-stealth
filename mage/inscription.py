@@ -1,23 +1,28 @@
 from helpers.general import hungry, init
 from helpers.items import ensure_item_from_ground, stack_on_ground, statistics_from_container
 from helpers.general import log, cancel_targets
-from helpers.types import GARLIC, MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS, SULFUROUS_ASH, BLANK_SCROLL, SPELLBOOK
+from helpers.types import GARLIC, MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS, SULFUROUS_ASH, BLANK_SCROLL, SPELLBOOK, NIGHTSHADE
 from py_stealth import *
+
+REAGENTS: list[int] = [NIGHTSHADE]
+SPELL: str = "Recall"
+CIRCLE: int = 4
+SCROLL: int = 0x1F4C
 
 # REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, BLOOD_MOSS]
 # SPELL: str = "Recall"
 # CIRCLE: int = 4
 # SCROLL: int = 0x1F4C
-#
-REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, SULFUROUS_ASH]
-SPELL: str = "Gate Travel"
-CIRCLE: int = 7
-SCROLL: int = 0x1F60
 
 # REAGENTS: list[int] = [MANDRAKE_ROOT, SULFUROUS_ASH, GARLIC]
 # SPELL: str = "Dispel"
 # CIRCLE: int = 6
 # SCROLL: int = 0x1F55
+
+# REAGENTS: list[int] = [MANDRAKE_ROOT, BLACK_PEARL, SULFUROUS_ASH]
+# SPELL: str = "Gate Travel"
+# CIRCLE: int = 7
+# SCROLL: int = 0x1F60
 
 
 def target_object(object: int) -> bool:
