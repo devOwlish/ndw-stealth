@@ -6,7 +6,7 @@ PLANTS = [
 
 
 def check_gump() -> None:
-    gumps = GetGumpsCount():
+    gumps = GetGumpsCount()
     if gumps > 0:
         print(f"Gumps detected: {gumps}, closing them")
         WaitGump(0)
