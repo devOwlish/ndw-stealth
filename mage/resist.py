@@ -49,6 +49,6 @@ if __name__ == "__main__":
         if EVAL:
             WaitTargetObject(TOTEM)
             UseSkill("Evaluate Intelligence")
-            Wait(1100)
+            Wait(11000)
 
         Wait(1000)
