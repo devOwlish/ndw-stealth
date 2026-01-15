@@ -1,0 +1,38 @@
+from py_stealth import *
+
+PLANTS = [
+    0x18E0,  # Mandrake Root
+]
+
+
+def check_gump() -> None:
+    if GetGumpsCount() > 0:
+        WaitGump(0)
+
+
+def harvest_plant(plant_id: int) -> None:
+    log(f"Harvesting plant: {hex(plant_id)}")
+
+    started = GetNow()
+
+    UseObject(plant_id)
+
+    WaitJournalLine(
+        started, "Harvest again to destroy", 10 * 1000)
+
+
+def run():
+    FindTypesArrayEx(PLANTS, [0x0000], [Ground()], False)
+    for plant in GetFoundList():
+        x, y = GetX(plant), GetY(plant)
+        print("Harvesting plant at", x, y)
+        newMoveXY(x, y, True, 0, 0)
+        harvest_plant(plant)
+        check_gump()
+        Wait(1000)
+    Wait(60 * 1000)
+
+
+if __name__ == "__main__":
+    while not Dead():
+        run()
