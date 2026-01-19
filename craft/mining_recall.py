@@ -176,7 +176,8 @@ def run(config: dict) -> None:
         for tile in find_tiles(CAVE_TILES, 5):
             if not ensure_equipped(PICKAXE, RhandLayer()):
                 log("No pickaxes to continue mining")
-                continue
+
+                handle_overweight(config["boat"], config["runes"])
 
             if not handle_overweight(config["boat"], config["runes"]):
                 log("Failed to handle overweight situation")
