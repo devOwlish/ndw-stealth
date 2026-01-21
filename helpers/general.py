@@ -79,10 +79,10 @@ def handle_death():
 def init():
     ClearSystemJournal()
     SetARStatus(True)
-    SetPauseScriptOnDisconnectStatus(False)
+    SetPauseScriptOnDisconnectStatus(True)
     SetWarMode(False)
     SetMoveThroughNPC(True)
-    SetMoveCheckStamina(True)
+    SetMoveCheckStamina(False)
 
 
 def hungry(needed_level: int, container: int) -> None:
