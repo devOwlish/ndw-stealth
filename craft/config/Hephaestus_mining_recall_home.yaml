@@ -1,0 +1,10 @@
+runes:
+  home: 5
+  mine: 3
+
+points:
+  - [2383, 907]
+  - [2395, 910]
+
+home:
+  unload: [4268, 735]
