@@ -28,6 +28,10 @@ def tinker_item(gump_button: int) -> bool:
     return craft_item(TINKER_TOOL, gump_button, INGOT, COPPER)
 
 
+def tinker_item_colored(gump_button: int, color: int) -> bool:
+    return craft_item(TINKER_TOOL, gump_button, INGOT, color)
+
+
 def craft_item(tool: int, gump_button: int, resource: int, color: int) -> bool:
     if not FindTypeEx(resource, color, Ground(), False):
         log(f"No {hex(color)} {hex(resource)} on the ground to tinker")
