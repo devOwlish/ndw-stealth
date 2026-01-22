@@ -73,8 +73,10 @@ def heal() -> None:
 
 def check_hostile() -> None:
     if FindNotoriety(0xFFFF, 6):
-        log(f"Found hostile target: {GetName(FindItem())}")
-        kill_hostile(FindItem())
+        enemy = FindItem()
+        log(f"Found hostile target: {GetName(enemy)}")
+        newMoveXY(GetX(enemy), GetY(enemy), True, 1, True)
+        kill_hostile(enemy)
 
 
 def kill_hostile(enemy: int) -> None:
