@@ -238,6 +238,7 @@ if __name__ == "__main__":
     init()
 
     config = get_character_config()
+    log("Fight mode is " + ("enabled" if config.get("fight", False) else "disabled"))
 
     if not recall(CharName(), config["runes"]["mine"]):
         log("Failed to recall to the mine")
