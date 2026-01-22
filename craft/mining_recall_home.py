@@ -77,8 +77,8 @@ def overweight() -> bool:
     return Weight() >= get_max_weight() - WEIGHT_MARGIN
 
 
-def handle_overweight(unload_point: list[int], runes: dict) -> bool:
-    if not overweight():
+def handle_overweight(unload_point: list[int], runes: dict, force: bool = False) -> bool:
+    if not overweight() and not force:
         return True
 
     if COPPER not in IGNORE_ORE_COLORS:
@@ -158,8 +158,8 @@ def run(config: dict) -> None:
         for tile in find_tiles(CAVE_TILES, 5):
             if not ensure_equipped(PICKAXE, RhandLayer()):
                 log("No pickaxes to continue mining")
-
-                handle_overweight(config["home"]["unload"], config["runes"])
+                handle_overweight(
+                    config["home"]["unload"], config["runes"], True)
 
             if not handle_overweight(config["home"]["unload"], config["runes"]):
                 log("Failed to handle overweight situation")
