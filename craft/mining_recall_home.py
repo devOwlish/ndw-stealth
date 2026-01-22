@@ -47,7 +47,7 @@ NEXT_TILE_MESSAGES = [
 
 JOURNAL_TIMEOUT_MS = 2 * 60 * 1000
 WEIGHT_MARGIN = 40
-TOOLS_TO_KEEP = 3
+TOOLS_TO_KEEP = 6
 
 
 def get_max_weight() -> int:
