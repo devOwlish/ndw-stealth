@@ -426,7 +426,7 @@ nameCreature :=GetName(Creature);
 distanceCreature :=GetDistance(Creature);
 life_Creature := Round(100 * GetHP(Creature) / GetMaxHP(Creature));
 ResultCreature:=inttostr(life_Creature);
-addtosystemjournal( + nameCreature + ', $'  + idCreature  + ', Distance: ' + inttostr(distanceCreature) + ', Life: ' +  ResultCreature  +  '%');
+addtosystemjournal(nameCreature + ', $'  + idCreature  + ', Distance: ' + inttostr(distanceCreature) + ', Life: ' +  ResultCreature  +  '%');
 wait(100);
 Ignore(self);
 if dead then exit;
