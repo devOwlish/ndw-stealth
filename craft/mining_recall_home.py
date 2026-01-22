@@ -68,15 +68,21 @@ def heal():
             started, "You fail|could not|the poison|full|You have healed|cured", max_wait_ms=10 * 1000)
 
 
-def check_hostile() -> int:
-    SetFindDistance(5)
+def check_hostile() -> None:
     if FindNotoriety(0xFFFF, 6):
         log(f"Found hostile target: {GetName(FindItem())}")
-        return FindItem()
+        kill_hostile(FindItem())
     return []
 
 
-def harvest(tile: tuple[int, int, int, int]) -> bool:
+def kill_hostile(enemy: int) -> None:
+    while IsObjectExists(enemy) and not Dead():
+        heal()
+        Attack(enemy)
+        Wait(1000)
+
+
+def harvest(tile: tuple[int, int, int, int], fight: bool = False) -> bool:
     started = GetNow()
     cancel_targets()
 
@@ -87,9 +93,13 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
 
     WaitTargetTile(*tile)
 
-    res = WaitJournalLine(started, "|".join(
-        NEXT_TILE_MESSAGES), JOURNAL_TIMEOUT_MS)
-    return res
+    return wait_journal_line_callback(
+        started,
+        "|".join(NEXT_TILE_MESSAGES),
+        JOURNAL_TIMEOUT_MS,
+        False,
+        check_hostile if fight else None
+    )
 
 
 def overweight() -> bool:
@@ -132,7 +142,6 @@ def handle_overweight(
 
 
 def unload_to_home(bandages: bool = False) -> bool:
-    SetFindDistance(2)
     hungry(1, Ground())
 
     while FindType(ORE):
@@ -203,20 +212,13 @@ def run(config: dict) -> None:
                 log(f"Failed to reach tile {tile}, moving to next one")
                 continue
 
-            if not harvest(tile):
+            if not harvest(tile, config["fight"]):
                 log(f"Failed to harvest {tile}, moving to next one")
 
-            if (enemy := check_hostile()) and config["fight"]:
-                log(f"Engaging hostile: {GetName(enemy)}")
-                while IsObjectExists(enemy) and not Dead():
-                    heal()
-                    Attack(enemy)
-                    Wait(1000)
             grab_ore()
 
 
 def grab_ore():
-    SetFindDistance(1)
     while FindType(ORE, Ground()):
         item = FindItem()
 
