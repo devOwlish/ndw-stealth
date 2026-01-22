@@ -57,7 +57,7 @@ def get_max_weight() -> int:
     return MaxWeight()
 
 
-def heal():
+def heal() -> None:
     if GetHP(Self()) < GetMaxHP(Self()):
         started = GetNow()
         cancel_targets()
@@ -72,7 +72,6 @@ def check_hostile() -> None:
     if FindNotoriety(0xFFFF, 6):
         log(f"Found hostile target: {GetName(FindItem())}")
         kill_hostile(FindItem())
-    return []
 
 
 def kill_hostile(enemy: int) -> None:
