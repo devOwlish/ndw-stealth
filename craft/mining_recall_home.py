@@ -75,8 +75,6 @@ def check_hostile() -> int:
 
 
 def harvest(tile: tuple[int, int, int, int]) -> bool:
-    log(f"Harvesting tile at {tile}")
-
     started = GetNow()
     cancel_targets()
 
@@ -220,16 +218,13 @@ def grab_ore():
         item = FindItem()
 
         if overweight():
-            log("Overweight, cannot grab more ore")
             return
 
         if GetColor(item) in IGNORE_ORE_COLORS:
-            log(f"Ignoring {GetTooltip(item)} with color {hex(GetColor(item))}")
             Ignore(item)
             continue
 
         if IsObjectExists(item):
-            log(f"Grabbing {GetTooltip(item)} from ground")
             Grab(item, 10)
             Wait(100)
 
