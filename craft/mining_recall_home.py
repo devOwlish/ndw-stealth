@@ -65,7 +65,10 @@ def heal() -> None:
         WaitTargetSelf()
         UseType(BANDAGE, 0xFFFF)
         WaitJournalLine(
-            started, "You fail|could not|the poison|full|You have healed|cured", max_wait_ms=10 * 1000)
+            started,
+            "You fail|could not|the poison|full|You have healed|cured",
+            max_wait_ms=10 * 1000
+        )
 
 
 def check_hostile() -> None:
