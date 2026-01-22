@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta
 from py_stealth import (
     SetARStatus,
     SetPauseScriptOnDisconnectStatus,
@@ -13,9 +14,9 @@ from py_stealth import (
     GetStam,
     GetX,
     GetY,
-    SetFindDistance,
     ClearSystemJournal,
     Self,
+    LineName,
     Connected,
     GetNow,
     UOSay,
@@ -138,3 +139,24 @@ def hungry(needed_level: int, container: int) -> None:
 
     if FindType(COOKED_STEAK, container) == 0:
         AddToSystemJournal('No Food')
+
+
+def wait_journal_line_callback(
+    start_time: datetime,
+        text: str,
+        max_wait_ms: int,
+        check_system: bool,
+        callback: callable
+) -> bool:
+    if max_wait_ms:
+        stop_time = start_time + timedelta(milliseconds=max_wait_ms)
+    else:
+        stop_time = datetime.max
+
+    while datetime.now() <= stop_time:
+        if InJournalBetweenTimes(text, start_time, stop_time) >= 0:
+            if not check_system or LineName() == 'System':
+                return True
+        callback()
+        Wait(10)
+    return False

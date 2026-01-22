@@ -6,6 +6,7 @@ from helpers.general import (
     move,
     handle_death,
     init,
+    wait_journal_line_callback,
     hungry,
     GLOBAL_DELAY
 )
@@ -68,6 +69,7 @@ def heal():
 
 
 def check_hostile() -> int:
+    SetFindDistance(5)
     if FindNotoriety(0xFFFF, 6):
         log(f"Found hostile target: {GetName(FindItem())}")
         return FindItem()
@@ -84,6 +86,7 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
         return False
 
     WaitTargetTile(*tile)
+
     res = WaitJournalLine(started, "|".join(
         NEXT_TILE_MESSAGES), JOURNAL_TIMEOUT_MS)
     return res
