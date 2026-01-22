@@ -67,7 +67,7 @@ def heal():
             started, "You fail|could not|the poison|full|You have healed|cured", max_wait_ms=10 * 1000)
 
 
-def check_hostiles() -> list[int]:
+def check_hostile() -> int:
     if FindNotoriety(0xFFFF, 6):
         log(f"Found hostile target: {GetName(FindItem())}")
         return FindItem()
@@ -205,7 +205,7 @@ def run(config: dict) -> None:
             if not harvest(tile):
                 log(f"Failed to harvest {tile}, moving to next one")
 
-            if enemy := check_hostiles() and config["fight"]:
+            if (enemy := check_hostile()) and config["fight"]:
                 log(f"Engaging hostile: {GetName(enemy)}")
                 while IsObjectExists(enemy) and not Dead():
                     heal()
