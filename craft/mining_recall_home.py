@@ -17,7 +17,7 @@ from helpers.items import (
     drop_here,
     statistics_from_container
 )
-from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, TINKER_TOOL, GATE_TRAVEL_SCROLL
+from helpers.types import CAVE_TILES, PICKAXE, ORE, DAGGER, TINKER_TOOL, GATE_TRAVEL_SCROLL, BANDAGE
 from helpers.colors import COPPER, STEEL, ANRA
 from helpers.skills import arms_lore
 from helpers.craft import tinker_item
@@ -56,6 +56,24 @@ def get_max_weight() -> int:
     return MaxWeight()
 
 
+def heal():
+    if GetHP(Self()) < GetMaxHP(Self()):
+        started = GetNow()
+        cancel_targets()
+
+        WaitTargetSelf()
+        UseType(BANDAGE, 0xFFFF)
+        WaitJournalLine(
+            started, "You fail|could not|the poison|full|You have healed|cured", max_wait_ms=10 * 1000)
+
+
+def check_hostiles() -> list[int]:
+    if FindNotoriety(0xFFFF, 6):
+        log(f"Found hostile target: {GetName(FindItem())}")
+        return FindItem()
+    return []
+
+
 def harvest(tile: tuple[int, int, int, int]) -> bool:
     log(f"Harvesting tile at {tile}")
 
@@ -77,7 +95,12 @@ def overweight() -> bool:
     return Weight() >= get_max_weight() - WEIGHT_MARGIN
 
 
-def handle_overweight(unload_point: list[int], runes: dict, force: bool = False) -> bool:
+def handle_overweight(
+    unload_point: list[int],
+        runes: dict,
+        force: bool = False,
+        bandages: bool = False
+) -> bool:
     if not overweight() and not force:
         return True
 
@@ -96,7 +119,7 @@ def handle_overweight(unload_point: list[int], runes: dict, force: bool = False)
         log("Failed to reach the home")
         return False
 
-    if not unload_to_home():
+    if not unload_to_home(bandages):
         log("Failed to unload to the home")
         return False
 
@@ -107,7 +130,7 @@ def handle_overweight(unload_point: list[int], runes: dict, force: bool = False)
     return True
 
 
-def unload_to_home() -> bool:
+def unload_to_home(bandages: bool = False) -> bool:
     SetFindDistance(2)
     hungry(1, Ground())
 
@@ -123,6 +146,9 @@ def unload_to_home() -> bool:
         return False
 
     ensure_item_from_ground(GATE_TRAVEL_SCROLL, 10)
+
+    if bandages:
+        ensure_item_from_ground(BANDAGE, 20)
 
     if get_charges(CharName()) < 10:
         recharge_runebook(CharName(), 10)
@@ -161,7 +187,11 @@ def run(config: dict) -> None:
                 handle_overweight(
                     config["home"]["unload"], config["runes"], True)
 
-            if not handle_overweight(config["home"]["unload"], config["runes"]):
+            if not handle_overweight(
+                config["home"]["unload"],
+                config["runes"],
+                bandages=config["fight"]
+            ):
                 log("Failed to handle overweight situation")
 
             if GetNow() - lore_time > timedelta(seconds=10):
@@ -174,8 +204,13 @@ def run(config: dict) -> None:
 
             if not harvest(tile):
                 log(f"Failed to harvest {tile}, moving to next one")
-                continue
 
+            if enemy := check_hostiles() and config["fight"]:
+                log(f"Engaging hostile: {GetName(enemy)}")
+                while IsObjectExists(enemy) and not Dead():
+                    heal()
+                    Attack(enemy)
+                    Wait(1000)
             grab_ore()
 
 

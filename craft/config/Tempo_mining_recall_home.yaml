@@ -8,3 +8,5 @@ points:
 
 home:
   unload: [4268, 735]
+
+fight: false
