@@ -102,7 +102,7 @@ def harvest(tile: tuple[int, int, int, int], fight: bool = False) -> bool:
         "|".join(NEXT_TILE_MESSAGES),
         JOURNAL_TIMEOUT_MS,
         False,
-        check_hostile if fight else None
+        check_hostile if fight else (lambda *a, **k: None)
     )
 
 
