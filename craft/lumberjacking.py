@@ -6,6 +6,7 @@ from helpers.general import (
     move,
     handle_death,
     init,
+    wait_journal_line_callback,
     hungry,
     GLOBAL_DELAY
 )
@@ -64,7 +65,13 @@ def harvest(tile: tuple[int, int, int, int]) -> bool:
         return False
 
     WaitTargetTile(*tile)
-    return WaitJournalLine(started, "|".join(NEXT_TILE_MESSAGES), JOURNAL_TIMEOUT_MS)
+    return wait_journal_line_callback(
+        started,
+        "|".join(NEXT_TILE_MESSAGES),
+        JOURNAL_TIMEOUT_MS,
+        False,
+        check_hostiles
+    )
 
 
 def handle_overweight(boat: dict) -> bool:
