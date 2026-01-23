@@ -147,7 +147,7 @@ end;
 
 procedure InitWaiting;
 begin
-if Bard_Level = 0 then Wait(13000);
+if Bard_Level = 0 then Wait(15000);
 if Bard_Level = 1 then Wait(10000);
 if Bard_Level = 2 then Wait(8000);
 if Bard_Level = 3 then Wait(7000);
@@ -261,12 +261,12 @@ begin
 
   if a >= 0 then
   begin
-    InitWaiting;        // wait because we're busy
-    Result := PeaceMan; // retry after waiting
+    InitWaiting;
+    Result := PeaceMan;
   end
   else
   begin
-    Result := True;     // no "busy" message => proceed/success
+    Result := True;
   end;
 end;
 
