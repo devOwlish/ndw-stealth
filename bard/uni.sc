@@ -147,7 +147,7 @@ end;
 
 procedure InitWaiting;
 begin
-if Bard_Level = 0 then Wait(15000);
+if Bard_Level = 0 then Wait(30000);
 if Bard_Level = 1 then Wait(10000);
 if Bard_Level = 2 then Wait(8000);
 if Bard_Level = 3 then Wait(7000);
