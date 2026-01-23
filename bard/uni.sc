@@ -147,7 +147,7 @@ end;
 
 procedure InitWaiting;
 begin
-if Bard_Level = 0 then Wait(30000);
+if Bard_Level = 0 then Wait(13000);
 if Bard_Level = 1 then Wait(10000);
 if Bard_Level = 2 then Wait(8000);
 if Bard_Level = 3 then Wait(7000);
@@ -238,36 +238,20 @@ Crook := finditem;
  end;
 end;
 
-function PeaceMan: Boolean;
+function PeaceMan:boolean;
 var
-  atime: TDateTime;
-  a: Integer;
+atime : TDateTime;
 begin
-  get_item;
-  atime := Now;
-
-  UseSkill('Peacemaking');
-  Wait(1000);
-  CheckSave;
-
-  if TargetPresent then
-    CancelTarget;
-
-  a := InJournalBetweenTimes(
-         'I am already performing another action',
-         atime,
-         Now
-       );
-
-  if a >= 0 then
-  begin
-    InitWaiting;
-    Result := PeaceMan;
-  end
-  else
-  begin
-    Result := True;
-  end;
+get_item;
+atime:=Now;
+UseSkill('Peacemaking');
+wait(1000);
+Checksave;
+if TargetPresent = true then CancelTarget;
+ a := InJournalBetweenTimes('I am already performing another action', atime, Now);
+  if (a>=0) then begin
+   Result:=PeaceMan;
+  end else begin InitWaiting; end;
 end;
 
 Procedure EnticeAction;
