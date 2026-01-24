@@ -12,9 +12,28 @@ ITEM_ID: bool = False
 
 
 def check_hp():
-    if GetHP(Self()) < (MaxHP()/2):
+    current_hp = GetHP(Self())
+    max_hp = GetMaxHP(Self())
+    if current_hp < (max_hp / 2):
+        heal()
+
+    if GetHP(Self()) < (MaxHP()/3):
         UOSay("heal")
         Wait(5000)
+
+
+def heal() -> None:
+    if GetHP(Self()) < GetMaxHP(Self()):
+        started = GetNow()
+        cancel_targets()
+
+        WaitTargetSelf()
+        UseType(BANDAGE, 0xFFFF)
+        WaitJournalLine(
+            started,
+            "You fail|could not|the poison|full|You have healed|cured",
+            max_wait_ms=10 * 1000
+        )
 
 
 if __name__ == "__main__":
