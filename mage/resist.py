@@ -14,10 +14,10 @@ ITEM_ID: bool = False
 def check_hp():
     current_hp = GetHP(Self())
     max_hp = GetMaxHP(Self())
-    if current_hp < (max_hp / 2):
+    if current_hp < (max_hp / 3):
         heal()
 
-    if GetHP(Self()) < (MaxHP()/3):
+    if GetHP(Self()) < (MaxHP()/2):
         UOSay("heal")
         Wait(5000)
 
