@@ -1,5 +1,5 @@
 Program Universal_02;
-const                                 NeedSkillName = 'Provocation';  {Copy and Paste}
+const                                 NeedSkillName = 'Enticement';  {Copy and Paste}
                         {Begging , Taste Identification , Herding , Peacemaking , Enticement ,
                              Provocation , Cartography , Musicianship}
 
