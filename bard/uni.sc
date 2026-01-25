@@ -1,11 +1,11 @@
 program Universal_02;
 
 const
-  NeedSkillName = 'Enticement';  {Copy and Paste}
+  NeedSkillName = 'Peacemaking';  {Copy and Paste}
                         {Begging , Taste Identification , Herding , Peacemaking , Enticement ,
                              Provocation , Cartography , Musicianship}
 
-  //==== Scripts for the Bard skills [Universal], Crafted by Mary © for -=New Dream World=- shard.
+  //==== Scripts for the Bard skills [Universal], Crafted by Mary ï¿½ for -=New Dream World=- shard.
 {
  ??????? ? ???????: ?????? ?????? ??? ?????? ?????.
 
@@ -687,7 +687,7 @@ var
 
 begin
   {--------SET UP WORLD BEGIN------------------------------}
-  addtosystemjournal('Scripts for the Bard skills [Universal], Crafted by Mary © for -=New Dream World=- shard.');
+  addtosystemjournal('Scripts for the Bard skills [Universal], Crafted by Mary ï¿½ for -=New Dream World=- shard.');
   Setarstatus(True);
   OpenBox(BackPack);
   SetupSkills;
