@@ -12,7 +12,7 @@ IngotsColor      = $07DF;
 JointingPlane    = $10E5;
 TynkType         = $1EB9;
 TypeItem         = $0EB4;      // lute
-Trash            = $519108B5;
+Trash            = $689FE28F;
 WeightLimit      = 150;
 
 {$Include 'all.inc'}
