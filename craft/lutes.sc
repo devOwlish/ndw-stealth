@@ -30,20 +30,6 @@ ETimer := GetTickCount;
 End;
 End;
 
-procedure armslore;
-begin
-        if TargetPresent then CancelTarget;
-        CheckTargetError(2,2);
-//        CheckSave;
-          {arms lore}
-       WaitTargetobject(FindType($0F51, Backpack));
-       UseSkill('Arms Lore');
-       CheckLag (30000);
-       Wait(100);
-       {/ arms lore}
-end;
-
-
 procedure movetrash;
   begin
     Eat;
