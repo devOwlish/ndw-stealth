@@ -9,7 +9,7 @@ const
 Logs             = $1BDD;
 LogsColor        = $0000;     //
 IngotsColor      = $07DF;
-JointingPlane    = $10E5;
+JointingPlane    = $1030;
 TynkType         = $1EB9;
 TypeItem         = $0EB4;      // lute
 Trash            = $689FE28F;
