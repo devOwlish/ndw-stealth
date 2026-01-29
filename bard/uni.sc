@@ -449,7 +449,7 @@ var
     if (a >= 0) then
     begin
       Result := UseActionToItem;
-      Wait(500);
+      Wait(2000);
       exit;
     end else
     begin
