@@ -448,13 +448,11 @@ var
       'You must wait to perform another action|I am already performing another action', ItTime, Now);
     if (a >= 0) then
     begin
-      AddToSystemJournal('Meh..');
       Result := UseActionToItem;
       Wait(2000);
       exit;
     end else
     begin
-      AddToSystemJournal('Waiting 10s');
       wait(10000);
 
     end;
