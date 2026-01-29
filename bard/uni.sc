@@ -475,11 +475,11 @@ var
     if (a >= 0) then
     begin
       Result := UseActionToCreature;
-      Wait(500);
+      Wait(2000);
       exit;
     end else
     begin
-      wait(7000);
+      wait(10000);
     end;
   end;
 
