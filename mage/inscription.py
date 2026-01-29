@@ -48,7 +48,6 @@ if __name__ == "__main__":
                 exit(1)
 
         if Mana() < 30:
-            hungry(1, Ground())
             while Mana() < MaxMana():
                 UseSkill("Meditation")
                 Wait(10000)
@@ -69,3 +68,4 @@ if __name__ == "__main__":
         if FindType(SCROLL, Backpack()) and Count(SCROLL) > 20:
             stack_on_ground(SCROLL, 0x0000)
             statistics_from_container(SCROLL, Ground())
+            hungry(1, Ground())
