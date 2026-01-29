@@ -714,7 +714,7 @@ begin
           'Provisioner', 'Bowyer', 'Blacksmith', 'Tinker', 'Carpentner', 'Fisherman',
           'butcher', 'Farmer', 'baker', 'LeatherWorker', 'Scribe', 'jeweler', 'Armorer',
           'Innkeeper', 'barkeep', 'Plaster Architect', 'Thief', 'LeatherWorker',
-          'Cartographer', 'Shipwright'];
+          'Cartographer', 'Shipwright', 'Caster'];
       end else
       begin
         if (skill[i].world = 2) then
