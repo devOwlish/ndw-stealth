@@ -453,7 +453,7 @@ var
       exit;
     end else
     begin
-      wait(7000);
+      wait(10000);
     end;
   end;
 
