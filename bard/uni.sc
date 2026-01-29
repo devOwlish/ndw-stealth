@@ -769,7 +769,7 @@ begin
         addtosystemjournal('Done.');
       end;
       {-------SET UP WORLD END-------------------------------}
-      hungry(1, -1);
+      hungry(1, ground);
       while True do
       begin
         ressurrect;
@@ -779,7 +779,7 @@ begin
         if timer(h, 20) then
         begin
           FindDistance := 2;
-          hungry(1, -1);
+          hungry(1, ground);
           FindDistance := ActionDistance;
         end;
         if timer(l, 100) then
