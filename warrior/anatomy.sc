@@ -6,7 +6,7 @@ enemy : Cardinal;
 {$Include 'all.inc'}
 
 Begin
-Enemy := $00856C8C;
+Enemy := $00858DEA;
 SetARStatus(true);
 Finddistance := 2;
 hungry(1,-1);
@@ -20,7 +20,7 @@ begin
  begin
        if TargetPresent then CancelTarget;
        CheckSave;
-       //NewMoveXY(GetX(enemy), GetY(enemy), True, 1, True);
+       NewMoveXY(GetX(enemy), GetY(enemy), True, 1, True);
        UseSkill('Anatomy');
        WaitTargetObject(enemy);
        Wait(10000);
