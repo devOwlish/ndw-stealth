@@ -14,7 +14,7 @@ for t:= 0 to 30 do
 begin
 CheckSave;
 UseSkill('Hiding');
-Wait(4000);
+Wait(11000);
 end;
 CheckSave;
 Hungry(1,ground);
