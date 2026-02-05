@@ -64,7 +64,7 @@ if __name__ == "__main__":
     log(f"Anatomy target: {GetName(anatomy_target)}")
 
     while not Dead():
-        if len(GetBuffBarInfo()) < 1:
+        if len(GetBuffBarInfo()) < 1 and config["cast"]:
             log("No buffs detected, reapplying")
             UOSay("cast")
             Wait(delay_ms=2000)
