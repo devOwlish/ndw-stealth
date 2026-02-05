@@ -46,6 +46,7 @@ def item_report():
 
 
 if __name__ == "__main__":
+    SetFindDistance(1)
     target = get_craft_item()
 
     while not Dead():
