@@ -4,7 +4,7 @@ from helpers.general import (
     cancel_targets,
     GLOBAL_DELAY
 )
-from helpers.types import LOGS, INGOT, TINKER_TOOL, LOCKPICK, BLANK_SCROLL, GLASS, EMPTY_BOTTLE
+from helpers.types import LOGS, INGOT, TINKER_TOOL, LOCKPICK, BLANK_SCROLL, GLASS, EMPTY_BOTTLE, BLANK_MAP
 from helpers.colors import COPPER
 from helpers.general import hungry
 from helpers.items import stack_on_ground, statistics_from_container
@@ -24,6 +24,12 @@ MATERIAL = LOGS
 MATERIAL_COLOR = 0x0000
 CRAFTED_ITEM = BLANK_SCROLL
 STACK = True
+
+MATERIAL = LOGS
+MATERIAL_COLOR = 0x0000
+CRAFTED_ITEM = BLANK_MAP
+STACK = True
+
 
 # MATERIAL = GLASS
 # MATERIAL_COLOR = 0x0609
