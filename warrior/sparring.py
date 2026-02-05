@@ -103,7 +103,7 @@ if __name__ == "__main__":
         max_hp = GetMaxHP(Self())
 
         if GetHP(config["target"]) < 600:
-            log("Target is below 50% HP, retreating")
+            log(f"Target is below 50% HP{GetHP(config["target"])}, retreating")
             move(*config["escape_point"], 0, False)
             while (GetHP(config["target"]) < 600 and not Dead()):
                 Wait(1000)
