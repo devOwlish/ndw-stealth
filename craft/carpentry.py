@@ -8,7 +8,7 @@ from helpers.types import LOGS, BOARDS
 from helpers.craft import craft_item
 from datetime import datetime as dt
 
-TRASH: int = 0x674B56EC
+TRASH: int = 0x689FE28F
 TOOL: int = 0x10E5
 RESOURCE: int = BOARDS
 
