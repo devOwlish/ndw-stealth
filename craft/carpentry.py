@@ -4,8 +4,8 @@ from helpers.general import (
     cancel_targets,
     hungry,
 )
-from helpers.types import LOGS, BOARDS
-from helpers.craft import craft_item
+from helpers.types import LOGS, TINKER_TOOL
+from helpers.craft import craft_item, ensure_tools
 from datetime import datetime as dt
 
 TRASH: int = 0x689FE28F
@@ -55,6 +55,8 @@ if __name__ == "__main__":
 
         now = dt.now()
         cancel_targets()
+        ensure_tools(TINKER_TOOL)
+        ensure_tools(TOOL)
         craft_item(TOOL, target["item"], RESOURCE, target["color"])
 
         if FindType(target["item"], Backpack()) and FindCount() >= 10:
