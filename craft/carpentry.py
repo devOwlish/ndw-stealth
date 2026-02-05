@@ -10,7 +10,7 @@ from datetime import datetime as dt
 
 TRASH: int = 0x689FE28F
 TOOL: int = 0x10E5
-RESOURCE: int = BOARDS
+RESOURCE: int = LOGS
 
 
 def get_craft_item() -> dict:
