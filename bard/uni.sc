@@ -1,7 +1,7 @@
 program Universal_02;
 
 const
-  NeedSkillName = 'Cartography';  {Copy and Paste}
+  NeedSkillName = 'Begging';  {Copy and Paste}
                         {Begging , Taste Identification , Herding , Peacemaking , Enticement ,
                              Provocation , Cartography , Musicianship}
 
