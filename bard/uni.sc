@@ -423,13 +423,13 @@ var
     if (a >= 0) then
     begin
       Result := False;
-      Wait(2000);
+      Wait(11000);
       exit;
     end;
     if (b >= 0) then
     begin
       Result := True;
-      Wait(10000);
+      Wait(11000);
     end;
     if timer(e, 10) then
       Addtosystemjournal('Maps: ' + IntToStr(CountEx($14EB, $FFFF, Ground)) + '!');
