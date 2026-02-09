@@ -416,7 +416,7 @@ var
       ch := 'Sea';
 
     AddToSystemJournal('Crafting: '+ch);
-    AutoMenu('What', '1');
+    AutoMenu('What', '(1)');
     UseSkill('Cartography');
     WaitTargetGround($14EB);
 
