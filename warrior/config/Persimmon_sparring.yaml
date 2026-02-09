@@ -4,11 +4,11 @@ starting_point: [4261, 720]
 # [x,y]
 escape_point: [4258, 720]
 
-weapon: 0x0F51
+weapon: 0x13B3
 shield: 0x1B78
 weapon_chest: 0x674B1EE4
 armor_chest: 0x67A6001B
 target: 0x00820D26
-wrestling: false
-armor: true
+wrestling: true
+armor: false
 cast: false
