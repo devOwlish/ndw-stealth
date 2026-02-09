@@ -415,8 +415,7 @@ var
     if (GetSkillValue('Cartography') >= 125) then
       ch := 'Sea';
 
-    WaitMenu('to create?', ch);
-
+    WaitMenu('What', ch);
     UseSkill('Cartography');
     WaitTargetGround($14EB);
 
