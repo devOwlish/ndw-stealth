@@ -694,6 +694,7 @@ begin
   Setarstatus(True);
   OpenBox(BackPack);
   SetupSkills;
+  AddToSystemJournal("here3");
   for i := 1 to 8 do
   begin
     if (skill[i].name = NeedSkillName) then
