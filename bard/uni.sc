@@ -415,7 +415,8 @@ var
     if (GetSkillValue('Cartography') >= 125) then
       ch := 'Sea';
 
-    WaitMenu('What', ch);
+    AddToSystemJournal('Crafting: '+ch);
+    AutoMenu('What you you want to create?', ch);
     UseSkill('Cartography');
     WaitTargetGround($14EB);
 
