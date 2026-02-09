@@ -528,6 +528,7 @@ var
               begin
                 if (sa = 7) then
                 begin
+                  AddToSystemJournal('here2');
                   MakeMap;
                   MoveMakedMap;
                 end else
