@@ -403,20 +403,20 @@ var
     ch: string;
     MapTime: TDateTime;
   begin
-    CancelMenu();
     MapTime := Now;
     if TargetPresent = True then
       CancelTarget;
-    ch := 'Local Map';
+    ch := '(1)';
     if (GetSkillValue('Cartography') >= 70) and (GetSkillValue('Cartography') < 100) then
-      ch := 'Regional';
+      ch := '(2)';
     if (GetSkillValue('Cartography') >= 100) and (GetSkillValue('Cartography') < 125) then
-      ch := 'World';
+      ch := '(3)';
     if (GetSkillValue('Cartography') >= 125) then
-      ch := 'Sea';
+      ch := '(4)';
 
-    AddToSystemJournal('Crafting: '+ch);
-    AutoMenu('(any)', '(1)');
+    CloseMenu();
+    CancelMenu();
+    AutoMenu('What', '(1)');
     UseSkill('Cartography');
     WaitTargetGround($14EB);
 
