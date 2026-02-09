@@ -696,7 +696,6 @@ begin
   {--------SET UP WORLD BEGIN------------------------------}
   addtosystemjournal('Scripts for the Bard skills [Universal], Crafted by Mary � for -=New Dream World=- shard.');
   Setarstatus(True);
-  OpenBox(BackPack);
   SetupSkills;
   AddToSystemJournal("here3");
   for i := 1 to 8 do
