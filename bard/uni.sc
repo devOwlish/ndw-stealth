@@ -85,6 +85,7 @@ var
       wait(10);
     while (FindType($FFFF, ObjID) = 0) do
     begin
+      AddToSystemJournal("Stuck");
       if not flag then
       begin
         flag := True;
@@ -696,6 +697,7 @@ begin
   {--------SET UP WORLD BEGIN------------------------------}
   addtosystemjournal('Scripts for the Bard skills [Universal], Crafted by Mary � for -=New Dream World=- shard.');
   Setarstatus(True);
+  OpenBox(BackPack);
   SetupSkills;
   AddToSystemJournal("here3");
   for i := 1 to 8 do
