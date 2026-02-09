@@ -403,13 +403,13 @@ var
     ch: string;
     MapTime: TDateTime;
   begin
-    AddToSystemJournal('Here');
+    CancelMenu();
     MapTime := Now;
     UseSkill('Cartography');
     WaitTargetGround($14EB);
     if TargetPresent = True then
       CancelTarget;
-    ch := 'Local';
+    ch := 'Local Map';
     if (GetSkillValue('Cartography') >= 70) and (GetSkillValue('Cartography') < 100) then
       ch := 'Regional';
     if (GetSkillValue('Cartography') >= 100) and (GetSkillValue('Cartography') < 125) then
