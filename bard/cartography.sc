@@ -22,7 +22,6 @@ var k : Integer;
    end
    else
    begin
-    UOSay('У меня мало Maps! Подкиньте кто-то Maps!');
     k := 0;
     CheckLag (30000);
     while (k < 19) and (findquantity < 1) do
@@ -61,7 +60,7 @@ procedure dropmap;
     CheckLag (30000);
     getmap;
     ClearJournal;
-    WaitMenu('to create?','Local Map');
+    WaitMenu('What you','Local Map');
     // Укажи название карты, которую ты будешь делать ('to create?','1') World Map  Sea Chart
     WaitTargetObject(FindType(maptype, backpack));
     UseSkill('Cartography');
