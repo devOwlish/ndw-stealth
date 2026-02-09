@@ -416,7 +416,7 @@ var
       ch := '(3)';
     if (GetSkillValue('Cartography') >= 125) then
       ch := '(4)';
-    AutoMenu('create', ch);
+    AutoMenu('What do you want', ch);
     WaitJournalLine(Now, 'You must wait|You successfully|You are not familiar', 3000);
     a := InJournalBetweenTimes('You must wait', MapTime, Now);
     b := InJournalBetweenTimes('You successfully|You are not familiar', MapTime, Now);
