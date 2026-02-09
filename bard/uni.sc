@@ -85,7 +85,6 @@ var
       wait(10);
     while (FindType($FFFF, ObjID) = 0) do
     begin
-      AddToSystemJournal("Stuck");
       if not flag then
       begin
         flag := True;
@@ -533,7 +532,6 @@ var
               begin
                 if (sa = 7) then
                 begin
-                  AddToSystemJournal('here2');
                   MakeMap;
                   MoveMakedMap;
                 end else
@@ -699,7 +697,6 @@ begin
   Setarstatus(True);
   OpenBox(BackPack);
   SetupSkills;
-  AddToSystemJournal("here3");
   for i := 1 to 8 do
   begin
     if (skill[i].name = NeedSkillName) then
