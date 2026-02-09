@@ -405,8 +405,6 @@ var
   begin
     CancelMenu();
     MapTime := Now;
-    UseSkill('Cartography');
-    WaitTargetGround($14EB);
     if TargetPresent = True then
       CancelTarget;
     ch := 'Local Map';
@@ -416,6 +414,8 @@ var
       ch := 'World';
     if (GetSkillValue('Cartography') >= 125) then
       ch := 'Sea';
+    UseSkill('Cartography');
+    WaitTargetGround($14EB);
     AutoMenu('What you', ch);
     WaitJournalLine(Now, 'You must wait|You successfully|You are not familiar', 3000);
     a := InJournalBetweenTimes('You must wait', MapTime, Now);
