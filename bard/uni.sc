@@ -1,7 +1,7 @@
 program Universal_02;
 
 const
-  NeedSkillName = 'Begging';  {Copy and Paste}
+  NeedSkillName = 'Cartography';  {Copy and Paste}
                         {Begging , Taste Identification , Herding , Peacemaking , Enticement ,
                              Provocation , Cartography , Musicianship}
 
@@ -403,6 +403,7 @@ var
     ch: string;
     MapTime: TDateTime;
   begin
+    AddToSystemJournal('Here');
     MapTime := Now;
     UseSkill('Cartography');
     WaitTargetGround($14EB);
