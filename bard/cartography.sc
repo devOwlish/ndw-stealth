@@ -53,6 +53,8 @@ procedure dropmap;
  end;
 
  Begin
+    CancelMenu();
+    AutoMenu('What you','Local Map');
   while not Dead do
    begin
     CheckSave;
@@ -60,8 +62,6 @@ procedure dropmap;
     CheckLag (30000);
     getmap;
     ClearJournal;
-    WaitMenu('What you','Local Map');
-    // Укажи название карты, которую ты будешь делать ('to create?','1') World Map  Sea Chart
     WaitTargetObject(FindType(maptype, backpack));
     UseSkill('Cartography');
     CheckLag (30000);
