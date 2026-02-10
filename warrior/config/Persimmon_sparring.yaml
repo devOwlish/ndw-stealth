@@ -9,6 +9,6 @@ shield: 0x1B78
 weapon_chest: 0x674B1EE4
 armor_chest: 0x67A6001B
 target: 0x00820D26
-wrestling: false
+wrestling: true
 armor: true
 cast: false
