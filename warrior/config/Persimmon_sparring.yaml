@@ -11,4 +11,4 @@ armor_chest: 0x67A6001B
 target: 0x00820D26
 wrestling: false
 armor: true
-cast: true
+cast: false
